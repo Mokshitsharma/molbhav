@@ -2,10 +2,10 @@ import "server-only";
 import { SarvamAIError } from "sarvamai";
 import { allow, visitor } from "./rate-limit";
 
-export type ErrorCode = "bad_request" | "expired" | "rate_limited" | "too_large" | "no_credits" | "busy" | "not_configured" | "upstream";
+export type ErrorCode = "bad_request" | "expired" | "rate_limited" | "too_large" | "no_credits" | "busy" | "not_configured" | "upstream" | "bad_file" | "unreadable";
 
 const STATUS: Record<ErrorCode, number> = {
-  bad_request: 400, expired: 410, rate_limited: 429, too_large: 413, no_credits: 503, busy: 503, not_configured: 503, upstream: 502,
+  bad_request: 400, expired: 410, rate_limited: 429, too_large: 413, no_credits: 503, busy: 503, not_configured: 503, upstream: 502, bad_file: 415, unreadable: 422,
 };
 
 export function fail(code: ErrorCode): Response {
