@@ -9,6 +9,7 @@ export type Tactic = (typeof TACTICS)[number];
 export interface Shopkeeper {
   id: ShopkeeperId;
   name: string;
+  gender: "f" | "m";
   style: string;
   patience: number;
   /** Hidden floor as a share of the asking price. */
@@ -18,6 +19,23 @@ export interface Shopkeeper {
   /** Each concession is this fraction of the size of the one before. */
   decay: number;
   favourites: Tactic[];
+  /** How often they say "final" while they still have room. */
+  bluffRate: number;
+  /** The pressure this shopkeeper falls back on. */
+  habit: Exclude<Tell, "calm">;
+}
+
+/** How a "final" is delivered. Pressure is more common in a bluff, but not certain. */
+export const TELLS = ["calm", "hurry", "loss", "rapport"] as const;
+export type Tell = (typeof TELLS)[number];
+
+/** One time the shopkeeper said "this is final". */
+export interface FinalClaim {
+  round: number;
+  price: number;
+  /** Server-only until the deal closes: they still had room to go lower. */
+  bluff: boolean;
+  tell: Tell;
 }
 
 export type Status = "open" | "deal" | "shopkeeper_left" | "buyer_left";
@@ -30,6 +48,9 @@ export interface DealState {
   targetPrice: number;
   /** Server-only. Must not reach the browser or the language model. */
   floor: number;
+  /** Drives when the shopkeeper bluffs, so a deal can be replayed exactly. */
+  seed: number;
+  claims: FinalClaim[];
   currentPrice: number;
   patience: number;
   round: number;
@@ -59,7 +80,10 @@ export interface Decision {
   action: Action;
   /** The only price the shopkeeper may say. Null means say no price. */
   price: number | null;
+  /** The shopkeeper says this is their last price. It may be a bluff. */
   isFinal: boolean;
+  /** Set only when isFinal. */
+  tell: Tell | null;
   reason:
     | "met_price" | "good_offer" | "conceded" | "called_back" | "too_low" | "went_backwards" | "at_limit"
     | "name_a_price" | "confirm_amount" | "small_talk" | "out_of_patience" | "out_of_rounds" | "buyer_walked";

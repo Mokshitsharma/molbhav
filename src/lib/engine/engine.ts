@@ -11,6 +11,13 @@ const SUSPICIOUS_SHARE = 0.25;
 /** Nobody loses a sale over the last 2% of the asking price. */
 const CLOSE_ENOUGH = 0.02;
 
+/** Game setting: how often pressure goes with a bluff, and with a real limit. */
+const PRESSURE_IF_BLUFF = 0.85;
+const PRESSURE_IF_REAL = 0.2;
+
+/** With less than this share left, the next concession is the last one. */
+const LAST_STEP = 0.08;
+
 export interface NewDeal {
   shopkeeperId: ShopkeeperId;
   item: string;
@@ -36,6 +43,8 @@ export function createDeal(d: NewDeal): DealState {
     item: d.item,
     askingPrice,
     targetPrice,
+    seed: Math.floor(d.random * 0x7fffffff),
+    claims: [],
     floor: Math.min(askingPrice, Math.ceil(askingPrice * share)),
     currentPrice: askingPrice,
     patience: keeper.patience,
@@ -50,6 +59,14 @@ export function createDeal(d: NewDeal): DealState {
   };
 }
 
+/** Repeatable 0..1 value for this deal and round. */
+function chance(seed: number, round: number): number {
+  let t = (seed + Math.imul(round + 1, 0x6d2b79f5)) | 0;
+  t = Math.imul(t ^ (t >>> 15), 1 | t);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+
 /** Shopkeepers speak in round figures. Rounds up, so it can never cross the floor. */
 function roundUp(price: number, asking: number): number {
   const step = asking >= 50_000 ? 500 : asking >= 5_000 ? 100 : asking >= 1_000 ? 50 : asking >= 200 ? 10 : 1;
@@ -62,6 +79,8 @@ function nextPrice(s: DealState, boost: number, offer: number | null): number {
   const bottom = Math.max(s.floor, offer ?? 0);
   const gap = s.currentPrice - bottom;
   if (gap <= 0) return s.currentPrice;
+  const left = s.currentPrice - s.floor;
+  if (s.concessions.length > 0 && left <= s.askingPrice * LAST_STEP) return Math.min(s.currentPrice, roundUp(bottom, s.askingPrice));
   const share = Math.min(0.9, keeper.concession * keeper.decay ** s.concessions.length * boost);
   return Math.min(s.currentPrice, Math.max(s.floor, roundUp(s.currentPrice - gap * share, s.askingPrice)));
 }
@@ -78,13 +97,26 @@ export function decide(prev: DealState, input: BuyerMove): { state: DealState; d
     ...prev,
     concessions: [...prev.concessions],
     usedTactics: [...prev.usedTactics],
+    claims: [...prev.claims],
     round: prev.round + 1,
     pendingOffer: null,
   };
-  const done = (d: Partial<Decision> & Pick<Decision, "action" | "reason">) => ({
-    state: s,
-    decision: { price: null, isFinal: false, ...d } as Decision,
-  });
+  const done = (d: Partial<Decision> & Pick<Decision, "action" | "reason">) => {
+    const decision: Decision = { price: null, isFinal: false, tell: null, ...d };
+    if ((d.action === "counter" || d.action === "hold") && d.reason !== "small_talk") {
+      const hasRoom = s.currentPrice - s.floor > s.askingPrice * CLOSE_ENOUGH;
+      // Every deal that lasts two concessions contains at least one "final".
+      const due = s.claims.length === 0 && s.concessions.length >= 2;
+      const bluffs = d.reason === "conceded" && (due || chance(s.seed, s.round) < keeper.bluffRate);
+      decision.isFinal ||= !hasRoom || d.reason === "at_limit" || bluffs;
+      if (decision.isFinal) {
+        const pressed = chance(s.seed ^ 0x5bd1e995, s.round) < (hasRoom ? PRESSURE_IF_BLUFF : PRESSURE_IF_REAL);
+        decision.tell = pressed ? keeper.habit : "calm";
+        s.claims.push({ round: s.round, price: s.currentPrice, bluff: hasRoom, tell: decision.tell });
+      }
+    } else decision.isFinal = false;
+    return { state: s, decision };
+  };
   const close = (price: number, reason: "met_price" | "good_offer") => {
     s.status = "deal";
     s.finalPrice = price;
@@ -206,6 +238,11 @@ export function publicView(s: DealState) {
     round: s.round,
     maxRounds: MAX_ROUNDS,
     status: s.status,
+    lastOffer: s.lastOffer,
+    usedTactics: s.usedTactics,
+    timesSaidFinal: s.claims.length,
+    /** The truth about each "final" is shown only after the deal closes. */
+    claims: s.status === "open" ? null : s.claims,
     finalPrice: s.finalPrice,
     practiceSavings: s.finalPrice === null ? null : s.askingPrice - s.finalPrice,
   };

@@ -4,7 +4,7 @@ import { checkReply, LANGUAGES, templateReply } from "@/lib/engine/reply";
 import type { Decision } from "@/lib/engine/types";
 
 const ctx = { currentPrice: 4500, pendingOffer: null };
-const counter: Decision = { action: "counter", price: 4100, isFinal: false, reason: "conceded" };
+const counter: Decision = { action: "counter", price: 4100, isFinal: false, tell: null, reason: "conceded" };
 
 describe("reply check", () => {
   it.each([
@@ -21,7 +21,7 @@ describe("reply check", () => {
   ])("%s -> %s", (text, ok) => expect(checkReply(text, counter).ok).toBe(ok));
 
   it("rejects any price once the talk is over", () => {
-    const d: Decision = { action: "walk_away", price: null, isFinal: false, reason: "out_of_patience" };
+    const d: Decision = { action: "walk_away", price: null, isFinal: false, tell: null, reason: "out_of_patience" };
     expect(checkReply("चलिए ₹3,000 दे दो", d).ok).toBe(false);
     expect(checkReply("रहने दीजिए, नमस्ते।", d).ok).toBe(true);
   });
@@ -32,15 +32,15 @@ describe("reply check", () => {
     for (const lang of LANGUAGES) {
       for (const reason of priced) expect(checkReply(templateReply({ ...counter, reason }, lang), counter)).toEqual({ ok: true });
       for (const reason of ["met_price", "good_offer"] as const) {
-        const d: Decision = { action: "accept", price: 4100, isFinal: false, reason };
+        const d: Decision = { action: "accept", price: 4100, isFinal: false, tell: null, reason };
         expect(checkReply(templateReply(d, lang), d)).toEqual({ ok: true });
       }
       for (const reason of silent) {
-        const d: Decision = { action: "walk_away", price: null, isFinal: false, reason };
+        const d: Decision = { action: "walk_away", price: null, isFinal: false, tell: null, reason };
         expect(checkReply(templateReply(d, lang), d)).toEqual({ ok: true });
       }
       for (const price of [3500, null]) {
-        const d: Decision = { action: "clarify", price, isFinal: false, reason: "confirm_amount" };
+        const d: Decision = { action: "clarify", price, isFinal: false, tell: null, reason: "confirm_amount" };
         expect(checkReply(templateReply(d, lang), d)).toEqual({ ok: true });
       }
     }

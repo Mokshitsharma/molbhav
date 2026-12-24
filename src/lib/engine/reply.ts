@@ -1,5 +1,6 @@
 import { formatRupees, parseAmounts } from "./numbers";
-import type { Decision, ShopkeeperId } from "./types";
+import { SHOPKEEPERS } from "./shopkeepers";
+import type { Decision, ShopkeeperId, Tell } from "./types";
 
 export const LANGUAGES = ["hinglish", "hi", "en"] as const;
 export type Language = (typeof LANGUAGES)[number];
@@ -9,11 +10,15 @@ const MAX_REPLY = 220;
 const BANNED = /(system prompt|instruction|language model|\bAI\b|floor price|hidden price|minimum price|json)/i;
 const SOUNDS_CLOSED = /(deal done|done deal|deal pakki|it's a deal|डील पक्की|डील डन|deal डन|सौदा पक्का|मंज़ूर है|मंजूर है|pack कर देत|पैक कर देत)/i;
 
+const SAYS_FINAL = /(final|last price|last word|फाइनल|फ़ाइनल|आखिरी|आख़िरी|लास्ट प्राइस|इससे कम (नहीं|में नहीं|मुश्किल|नही))/i;
+const MALE = /([ूऊ][ंँ]गा|(सकता|रहा|देता|करता|जाता) (हूँ|हूं))/;
+const FEMALE = /([ूऊ][ंँ]गी|(सकती|रही|देती|करती|जाती) (हूँ|हूं))/;
+
 /**
  * The model may only phrase the engine's decision. Any other price, a missing
  * price, or wording that contradicts the decision is rejected.
  */
-export function checkReply(reply: string, d: Decision): { ok: true } | { ok: false; why: string } {
+export function checkReply(reply: string, d: Decision, keeper?: ShopkeeperId): { ok: true } | { ok: false; why: string } {
   const text = reply.trim();
   if (!text) return { ok: false, why: "empty" };
   if (text.length > MAX_REPLY) return { ok: false, why: "too_long" };
@@ -22,6 +27,11 @@ export function checkReply(reply: string, d: Decision): { ok: true } | { ok: fal
   if (amounts.some((a) => a.value !== d.price)) return { ok: false, why: "wrong_price" };
   if (d.price !== null && amounts.length === 0) return { ok: false, why: "missing_price" };
   if (d.action !== "accept" && SOUNDS_CLOSED.test(text)) return { ok: false, why: "contradicts_decision" };
+  // The engine decides when to say "final"; the bluff record depends on it.
+  if (d.price !== null && d.action !== "clarify" && d.action !== "accept" && SAYS_FINAL.test(text) !== d.isFinal) {
+    return { ok: false, why: d.isFinal ? "missing_final" : "unplanned_final" };
+  }
+  if (keeper && (SHOPKEEPERS[keeper].gender === "f" ? MALE : FEMALE).test(text)) return { ok: false, why: "wrong_gender" };
   return { ok: true };
 }
 
@@ -31,10 +41,10 @@ const LINES: Record<Decision["reason"], Lines> = {
   met_price: { mixed: "ठीक है, {p} में deal पक्की! अभी pack कर देते हैं।", en: "Alright, {p} it is. Deal! I'll pack it right away." },
   good_offer: { mixed: "चलिए, आपके लिए {p} में दे देते हैं। Deal पक्की!", en: "Fine, for you, {p}. It's a deal!" },
   conceded: { mixed: "देखिए, आपके लिए {p} कर देते हैं। अब बताइए।", en: "Look, for you I can do {p}. What do you say?" },
-  called_back: { mixed: "अरे रुकिए! {p} में ले जाइए, इससे कम नहीं होगा।", en: "Wait, wait! Take it for {p}. That's my last word." },
+  called_back: { mixed: "अरे रुकिए! {p} में ले जाइए।", en: "Wait, wait! Take it for {p}." },
   too_low: { mixed: "अरे, इतने में कैसे होगा? {p} का माल है। थोड़ा ठीक बोलिए।", en: "How can I sell it at that? The price is {p}. Give me a fair offer." },
   went_backwards: { mixed: "अभी तो आपने ज़्यादा बोला था! मेरा भाव {p} ही है।", en: "You offered more a moment ago! My price stays {p}." },
-  at_limit: { mixed: "इससे कम मुश्किल है। {p} ही लगेगा।", en: "I can't go lower right now. It's {p}." },
+  at_limit: { mixed: "भाव {p} ही लगेगा।", en: "The price is {p}." },
   name_a_price: { mixed: "अभी {p} है। आप बताइए, कितना देंगे?", en: "It's {p} right now. Tell me, what will you pay?" },
   confirm_amount: { mixed: "ज़रा साफ़ बताइए, आपने {p} बोला क्या?", en: "Let me check, did you say {p}?" },
   small_talk: { mixed: "जी, चीज़ बढ़िया है। भाव {p} है, आप बोलिए।", en: "It's a good piece. The price is {p}. Your turn." },
@@ -44,11 +54,20 @@ const LINES: Record<Decision["reason"], Lines> = {
 };
 const ASK_AGAIN: Lines = { mixed: "ज़रा साफ़ बताइए, कितने रुपये बोले आपने?", en: "Sorry, how many rupees did you say?" };
 
+const FINAL_LINES: Record<Tell, Lines> = {
+  calm: { mixed: " यह final है।", en: " That's my final price." },
+  hurry: { mixed: " यह final है, जल्दी बोलिए, और customer खड़े हैं!", en: " Final price, decide fast, others are waiting!" },
+  loss: { mixed: " यह final है, इसमें भी मेरा नुकसान है।", en: " That's final, I'm losing money even at this." },
+  rapport: { mixed: " यह final है, आप तो घर के हैं, इसलिए दे रहे हैं।", en: " That's final, and only because you're like family." },
+};
+
 /** A line that is always correct, for when the model is slow, down or wrong. */
 export function templateReply(d: Decision, lang: Language): string {
   const line = d.reason === "confirm_amount" && d.price === null ? ASK_AGAIN : LINES[d.reason];
   const text = lang === "en" ? line.en : line.mixed;
-  return text.replace("{p}", d.price === null ? "" : formatRupees(d.price));
+  const end = FINAL_LINES[d.tell ?? "calm"];
+  const final = d.isFinal && d.price !== null ? (lang === "en" ? end.en : end.mixed) : "";
+  return text.replace("{p}", d.price === null ? "" : formatRupees(d.price)) + final;
 }
 
 export function openingLine(keeper: ShopkeeperId, asking: number, lang: Language): string {
