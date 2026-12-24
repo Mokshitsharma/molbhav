@@ -63,8 +63,8 @@ export function toMove(transcript: string, raw: RawIntent, ctx: { currentPrice: 
   if (!spoken) return { ...move, offerUnclear: true };
 
   const mismatch = raw.offer !== null && raw.offer !== spoken.value;
-  // Repeating a literal amount after "did you say 2,500?" means it was literal.
-  const mayRescale = ctx.pendingOffer === null || spoken.ambiguous;
+  // Only "35" or "saadhe teen" can be missing a scale. "Dhai sau" is a full amount.
+  const mayRescale = spoken.ambiguous || (spoken.value < 100 && ctx.pendingOffer === null);
   const scaled = mayRescale && spoken.value < ctx.currentPrice * 0.1 ? suggestScaled(spoken.value, ctx.currentPrice) : null;
   if (scaled !== null) return { ...move, offer: scaled, offerUnclear: true };
   if (spoken.ambiguous || mismatch) return { ...move, offer: spoken.ambiguous ? null : spoken.value, offerUnclear: true };

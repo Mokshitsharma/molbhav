@@ -35,15 +35,18 @@ describe("invariants over 9,000 random negotiations", () => {
           offerUnclear: r() < 0.1,
           confirms: pick(["yes", "no", null] as const),
         });
-        expect(state.currentPrice).toBeLessThanOrEqual(before.currentPrice);
-        expect(state.currentPrice).toBeGreaterThanOrEqual(before.floor);
-        if (decision.action === "accept") {
-          expect(decision.price).toBeGreaterThanOrEqual(before.floor);
-          expect(decision.price).toBeLessThanOrEqual(before.currentPrice);
-          expect(state.finalPrice).toBe(decision.price);
-        } else expect(state.finalPrice).toBeNull();
-        if (decision.action === "counter" || decision.action === "hold") expect(decision.price).toBe(state.currentPrice);
-        expect(++turns).toBeLessThanOrEqual(MAX_ROUNDS);
+        // Plain checks: about 50,000 turns is slow through expect().
+        const p = decision.price ?? NaN;
+        const accepted = decision.action === "accept";
+        const broken = [
+          state.currentPrice > before.currentPrice && "price rose",
+          state.currentPrice < before.floor && "price under floor",
+          accepted && !(p >= before.floor && p <= before.currentPrice) && "bad deal price",
+          state.finalPrice !== (accepted ? decision.price : null) && "bad final price",
+          (decision.action === "counter" || decision.action === "hold") && p !== state.currentPrice && "price mismatch",
+          ++turns > MAX_ROUNDS && "did not end",
+        ].filter(Boolean);
+        if (broken.length) throw new Error(`deal ${n}, turn ${turns}: ${broken.join(", ")}`);
         s = state;
       }
       outcomes.add(s.status);

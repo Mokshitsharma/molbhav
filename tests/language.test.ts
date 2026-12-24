@@ -60,9 +60,14 @@ describe("offers must have been spoken", () => {
   it("asks about 'saadhe teen'", () => {
     expect(toMove("saadhe teen", { intent: "offer", tactic: "none", offer: 3.5 }, ctx)).toMatchObject({ offer: 3500, offerUnclear: true });
   });
-  it("takes a repeated amount literally", () => {
-    const m = toMove("dhai sau", { intent: "offer", tactic: "none", offer: 250 }, { ...ctx, pendingOffer: 2500 });
-    expect(m.offer).toBe(250);
+  it("never rescales a full amount", () => {
+    const m = toMove("भैया, ₹250 दूँगा।", { intent: "offer", tactic: "none", offer: 250 }, ctx);
+    expect(m).toMatchObject({ offer: 250 });
+    expect(m.offerUnclear).toBeFalsy();
+  });
+  it("takes a repeated short amount literally", () => {
+    const m = toMove("35", { intent: "offer", tactic: "none", offer: 35 }, { ...ctx, pendingOffer: 3500 });
+    expect(m.offer).toBe(35);
   });
 });
 
