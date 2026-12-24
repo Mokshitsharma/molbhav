@@ -1,26 +1,48 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-ink: #2a1712;
+  --color-cloth: #fbe9d0;
+  --color-teal: #0b4f4a;
+  --color-marigold: #f5ae1c;
+  --color-chilli: #b3203a;
+  --color-chilli-light: #ff7a6b;
+  --font-sans: var(--font-mukta), sans-serif;
+  --font-display: var(--font-baloo), sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #0b4f4a;
+  color: var(--color-ink);
+  font-family: var(--font-mukta), sans-serif;
 }
+:focus-visible { outline: 3px solid var(--color-teal); outline-offset: 2px; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.6; }
+
+/* Striped shop awning with a scalloped edge */
+.awning {
+  height: 34px;
+  background: repeating-linear-gradient(90deg, #b3203a 0 32px, #fff6e6 32px 64px);
+  mask: linear-gradient(#000 0 0) 0 0 / 100% 18px no-repeat, radial-gradient(circle at 16px 0, #000 15.5px, #0000 16px) 0 18px / 32px 16px repeat-x;
+}
+.signboard { background: #0b4f4a; color: #fff6e6; margin-top: -34px; padding-top: 36px; position: relative; z-index: -1; }
+main { isolation: isolate; }
+.counter { background: #6b3a22; color: #fff6e6; border-top: 5px solid #8a4e30; }
+
+/* Hand-cut price tag */
+.tag { background: var(--color-marigold); clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%); }
+
+.btn { background: var(--color-chilli); color: #fff; font-family: var(--font-display); font-weight: 700; border-radius: 10px; box-shadow: 0 4px 0 #7a1226; }
+.btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #7a1226; }
+.mic { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--color-chilli); color: #fff; box-shadow: 0 5px 0 #7a1226; }
+.mic-live { background: var(--color-teal); box-shadow: 0 5px 0 #06312e; animation: pulse 1.2s ease-out infinite; }
+
+@keyframes pulse { from { outline: 0 solid #0b4f4a80; } to { outline: 18px solid #0b4f4a00; } }
+@keyframes talk { 50% { transform: scaleY(0.35); } }
+@keyframes blink { 0%, 95%, 100% { transform: none; } 97% { transform: scaleY(0.1); } }
+@keyframes look { 0%, 100% { transform: translate(-2px, -3px); } 50% { transform: translate(3px, -3px); } }
+.talk { transform-origin: 100px 95px; animation: talk 0.28s infinite; }
+.blink { transform-origin: 100px 70px; animation: blink 4s infinite; }
+.look { animation: look 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
