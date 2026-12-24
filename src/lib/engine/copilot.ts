@@ -1,0 +1,66 @@
+import { nextOffer } from "./coach";
+import { formatRupees, parseAmounts } from "./numbers";
+
+/** A real shop. Prices here are what the user typed or what was heard. */
+export interface CopilotState {
+  item: string;
+  quoted: number;
+  target: number;
+  /** Hard ceiling. No suggestion may go above it. */
+  max: number;
+  current: number;
+  lastOffer: number | null;
+  /** The last suggested offer, until the user says they used it. */
+  suggested: number | null;
+  heard: string[];
+  openers: number;
+}
+
+export type CopilotAction = "offer" | "accept" | "hold" | "walk";
+export interface CopilotMove { action: CopilotAction; price: number | null; why: string; line: string }
+
+const OPENERS = ["{p} में दे दीजिए, अभी payment कर देंगे।", "थोड़ा और कम कीजिए, {p} में final करते हैं।", "{p} में बात बन सकती है?"];
+
+export function copilotMove(s: CopilotState): CopilotMove {
+  const say = (t: string, p: number) => t.replace("{p}", formatRupees(p));
+  if (s.current <= s.target) {
+    return { action: "accept", price: s.current, why: "This is at or below your target.", line: say("ठीक है, {p} में दे दीजिए।", s.current) };
+  }
+  if (s.lastOffer === null || s.lastOffer < s.target) {
+    const p = Math.min(s.max, nextOffer({ currentPrice: s.current, targetPrice: s.target, lastOffer: s.lastOffer, usedTactics: [] }));
+    return { action: "offer", price: p, why: "Below your target, so you have room to move up.", line: say(OPENERS[s.openers % OPENERS.length], p) };
+  }
+  if (s.lastOffer < s.max) {
+    const r = s.max >= 5000 ? 100 : s.max >= 1000 ? 50 : s.max >= 200 ? 10 : 1;
+    const half = Math.ceil((s.lastOffer + (Math.min(s.max, s.current) - s.lastOffer) / 2) / r) * r;
+    const p = Math.min(s.max, s.current, Math.max(s.lastOffer, half));
+    if (p > s.lastOffer) return { action: "offer", price: p, why: "Above your target but within your maximum.", line: say("आप भी थोड़ा कम कीजिए, {p} में कर लेते हैं।", p) };
+  }
+  if (s.current <= s.max) return { action: "accept", price: s.current, why: "Within your maximum. Your call.", line: say("चलिए, {p} में कर दीजिए।", s.current) };
+  return { action: "walk", price: null, why: "Still above your maximum. Walking away is a good move.", line: "रहने दीजिए, फिर कभी आएँगे। धन्यवाद।" };
+}
+
+/**
+ * Things the shopper cannot honestly say: invented quotes or faults, threats,
+ * and "this is my limit" while they still have room below their maximum.
+ */
+const LIES = /(दूसर[ीे] (दुकान|shop)|बगल वाल|other shop|another shop|online|amazon|flipkart|खराब|scratch|police|पुलिस|complaint)/i;
+const LIMIT = /(बस इतना|इतना ही|इससे ज़्यादा|इससे ज्यादा|इससे ऊपर|से ज़्यादा नहीं|से ज्यादा नहीं|budget|बजट|last price|आख़िरी|आखिरी|मेरे पास|हमारे पास|can't go|only have|maximum|limit)/i;
+
+export function honestLine(line: string, move: CopilotMove, max: number): boolean {
+  if (LIES.test(line)) return false;
+  return !LIMIT.test(line) || (move.price !== null && move.price >= max);
+}
+
+/**
+ * The seller's new price from their words. Returns "unclear" instead of
+ * guessing, and null when they named no price.
+ */
+export function heardPrice(text: string, s: Pick<CopilotState, "current" | "quoted">): number | null | "unclear" {
+  const found = parseAmounts(text);
+  if (!found.length) return null;
+  const likely = found.filter((a) => !a.ambiguous && a.value <= s.quoted * 1.5 && a.value >= s.quoted * 0.2);
+  const unique = [...new Set(likely.map((a) => Math.round(a.value)))];
+  if (unique.length === 1 && likely.length === found.length) return unique[0];
+  return "unclear";
+}

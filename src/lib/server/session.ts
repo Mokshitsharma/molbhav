@@ -1,4 +1,5 @@
 import type { Language } from "@/lib/engine/reply";
+import type { TurnRecord } from "@/lib/engine/score";
 import type { DealState, ShopkeeperId } from "@/lib/engine/types";
 
 export interface Session {
@@ -6,11 +7,14 @@ export interface Session {
   lang: Language;
   /** Last few lines only, to keep the model in context. */
   recent: { who: "buyer" | "shopkeeper"; text: string }[];
+  /** What each buyer line did, for the scorecard. */
+  turns: TurnRecord[];
 }
 
 export interface SpeechTicket {
   text: string;
-  keeper: ShopkeeperId;
+  /** "whisper" is the copilot speaking to the shopper. */
+  keeper: ShopkeeperId | "whisper";
   lang: Language;
 }
 

@@ -1,13 +1,13 @@
 import "server-only";
 import type { SarvamAI } from "sarvamai";
 import type { SpeechTicket } from "@/lib/server/session";
-import type { ShopkeeperId } from "@/lib/engine/types";
 import { sarvam } from "./client";
 
-const VOICES: Record<ShopkeeperId, { speaker: SarvamAI.TextToSpeechSpeaker; pace: number }> = {
+const VOICES: Record<SpeechTicket["keeper"], { speaker: SarvamAI.TextToSpeechSpeaker; pace: number }> = {
   friendly: { speaker: "roopa_hi_market", pace: 1 },
   stubborn: { speaker: "ashok_hi_character", pace: 0.95 },
   fast: { speaker: "tarun_hi_sales", pace: 1.2 },
+  whisper: { speaker: "sanchita_hi_assistant", pace: 1 },
 };
 
 /** Bulbul v4 Flash over HTTP streaming, so playback can start before synthesis ends. */

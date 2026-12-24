@@ -1,0 +1,179 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { codeOf, errorText, post, warmUp } from "@/lib/client/api";
+import { logReal } from "@/lib/client/history";
+import type { Player } from "@/lib/client/player";
+import { startRecording, type Recording } from "@/lib/client/recorder";
+import type { CopilotMove } from "@/lib/engine/copilot";
+import { formatRupees } from "@/lib/engine/numbers";
+import type { FromBill } from "./BillFlow";
+import { Frame } from "./ui";
+
+interface Advice { state: "ok"; token: string; speech: string; move: CopilotMove; current: number; lastOffer: number | null; heard?: string; tactic: string | null }
+type Reply = Advice | { state: "silence" } | { state: "confirm"; heard: string; token: string };
+type Phase = "idle" | "listening" | "thinking";
+const HEAD: Record<CopilotMove["action"], string> = { offer: "Say this", accept: "You can close here", hold: "Ask again", walk: "Time to walk away" };
+/** How to answer each kind of pressure Prism can name. */
+const ANSWER: Record<string, string> = {
+  final_price: "Sounds like “final price” talk. Make one more polite offer, or stay quiet for a moment.",
+  hurry: "Sounds like hurry. You can take your time.",
+  loss: "Sounds like “I'm losing money”. Stay polite and repeat your price.",
+  rapport: "Sounds like friendly pressure. Be warm back and keep your price.",
+  quality: "Sounds like praise for the product. Agree, then return to the price.",
+};
+const num = (s: string) => Number(s.replace(/\D/g, "").slice(0, 8));
+
+export function Copilot({ from, player, onBack }: { from: FromBill | null; player: Player; onBack: () => void }) {
+  const [item, setItem] = useState(from?.item ?? "");
+  const [quoted, setQuoted] = useState(from ? String(from.askingPrice) : "");
+  const [target, setTarget] = useState(from ? String(from.targetPrice) : "");
+  const [max, setMax] = useState("");
+  const [agreed, setAgreed] = useState(false);
+  const [advice, setAdvice] = useState<Advice | null>(null);
+  const [confirm, setConfirm] = useState<string | null>(null);
+  const [phase, setPhase] = useState<Phase>("idle");
+  const [error, setError] = useState<string | null>(null);
+  const [said, setSaid] = useState(true);
+  const [typed, setTyped] = useState("");
+  const [price, setPrice] = useState("");
+  const [paid, setPaid] = useState("");
+  const [closing, setClosing] = useState(false);
+  const [saved, setSaved] = useState<number | null>(null);
+  const token = useRef("");
+  const recording = useRef<Recording | null>(null);
+  const alive = useRef(true);
+  useEffect(() => {
+    alive.current = true;
+    return () => { alive.current = false; recording.current?.cancel(); player.stop(); };
+  }, [player]);
+
+  const q = num(quoted), t = num(target), m = num(max);
+  const problem = !item.trim() || !q || !t || !m ? "Fill in all four boxes." : q < 10 ? "The quoted price must be at least ₹10." : t >= q ? "Your target must be below the quoted price." : m < t || m > q ? "Your maximum must be between your target and the quoted price." : null;
+
+  async function send(fill: (f: FormData) => void) {
+    setPhase("thinking");
+    setError(null);
+    try {
+      const r = await post<Reply>("/api/copilot", () => { const f = new FormData(); fill(f); return f; });
+      if (!alive.current) return;
+      if (r.state === "silence") setError("silence");
+      else if (r.state === "confirm") { token.current = r.token; setConfirm(r.heard); setPrice(""); }
+      else { token.current = r.token; setAdvice(r); setConfirm(null); setSaid(true); setTyped(""); }
+    } catch (e) {
+      if (alive.current) setError(codeOf(e));
+    } finally {
+      if (alive.current) setPhase("idle");
+    }
+  }
+  const next = (f: FormData) => { f.set("token", token.current); if (said) f.set("used", "yes"); };
+
+  async function finish() {
+    const rec = recording.current;
+    if (!rec) return;
+    recording.current = null;
+    const { audio, spoke } = await rec.stop();
+    if (!alive.current) return;
+    if (spoke) return void send((f) => { next(f); f.set("audio", audio, "seller"); });
+    setPhase("idle");
+    setError("silence");
+  }
+  async function listen() {
+    if (phase === "listening") return finish();
+    if (phase === "thinking") return;
+    player.stop();
+    setError(null);
+    warmUp();
+    try {
+      const rec = await startRecording(() => void finish());
+      if (!alive.current) return rec.cancel();
+      recording.current = rec;
+      setPhase("listening");
+    } catch (e) {
+      setError(typeof e === "string" ? e : "unsupported");
+    }
+  }
+
+  if (saved !== null) {
+    return (
+      <Frame scroll>
+        <div className="flex flex-1 flex-col justify-center gap-4 px-5 text-center">
+          <p className="font-display text-5xl font-extrabold">{formatRupees(saved)}</p>
+          <p>less than the quoted price. Saved on this phone as your own report.</p>
+          <button onClick={onBack} className="btn py-3 text-lg">Done</button>
+        </div>
+      </Frame>
+    );
+  }
+  if (!advice) {
+    return (
+      <Frame scroll>
+        <form className="flex flex-1 flex-col gap-4 px-5 pt-5 pb-8" onSubmit={(e) => { e.preventDefault(); if (!problem && agreed) { player.unlock(); void send((f) => f.set("setup", JSON.stringify({ item: item.trim(), quoted: q, target: t, max: m }))); } }}>
+          <h1 className="font-display text-3xl leading-tight font-extrabold">Help me at the shop</h1>
+          <p className="text-ink/80">After the shopkeeper speaks, you get one line to say back. It never goes above your maximum.</p>
+          <div className="grid grid-cols-3 gap-3 text-sm font-semibold">
+            <label className="col-span-3">Item<input className="field" value={item} maxLength={80} onChange={(e) => setItem(e.target.value)} /></label>
+            <label>Quoted (₹)<input className="field" inputMode="numeric" value={quoted} onChange={(e) => setQuoted(e.target.value.replace(/\D/g, ""))} /></label>
+            <label>Target (₹)<input className="field" inputMode="numeric" value={target} onChange={(e) => setTarget(e.target.value.replace(/\D/g, ""))} /></label>
+            <label>Maximum (₹)<input className="field" inputMode="numeric" value={max} onChange={(e) => setMax(e.target.value.replace(/\D/g, ""))} /></label>
+          </div>
+          <div className="rounded-xl border-[3px] border-chilli bg-white px-4 py-3">
+            <p className="font-display text-xl font-bold">Ask the shopkeeper before listening</p>
+            <p className="mt-1 text-sm">Say: &ldquo;भैया, phone से बात समझने में help ले रहे हैं, ठीक है?&rdquo; The phone listens only when you tap. The clip goes to Sarvam AI to be written down. This app does not store it.</p>
+            <label className="mt-2 flex items-start gap-3 font-semibold"><input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-1 size-5 accent-[#b3203a]" />I will ask first, and use typing if they say no.</label>
+          </div>
+          <button disabled={Boolean(problem) || !agreed || phase !== "idle"} className="btn py-4 text-xl">{phase === "thinking" ? "Getting your first line…" : "Start"}</button>
+          {problem && (item || quoted) && <p className="text-sm text-ink/80">{problem}</p>}
+          {error && <p role="alert" className="text-chilli">{errorText(error)}</p>}
+          <button type="button" onClick={onBack} className="self-start font-semibold underline">Back</button>
+        </form>
+      </Frame>
+    );
+  }
+
+  const mv = advice.move;
+  return (
+    <Frame>
+      {phase === "listening" && <p role="status" className="animate-pulse bg-chilli py-2 text-center font-bold text-white">● Listening to the shopkeeper</p>}
+      <section className="counter flex justify-between px-5 py-2.5 text-sm font-semibold"><span>Their price {formatRupees(advice.current)}</span><span>Target {formatRupees(t)}</span><span>Max {formatRupees(m)}</span></section>
+      <section className="flex min-h-0 flex-1 flex-col justify-center gap-3 overflow-y-auto px-5 py-4" aria-live="polite">
+        {closing ? (
+          <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); const n = num(paid); if (n > 0 && n <= q) { logReal({ item: item.trim(), quoted: q, paid: n }); setSaved(q - n); } }}>
+            <label className="font-display text-2xl font-bold">What did you pay? (₹)<input autoFocus className="field text-xl" inputMode="numeric" value={paid} onChange={(e) => setPaid(e.target.value.replace(/\D/g, ""))} /></label>
+            <button disabled={!num(paid) || num(paid) > q} className="btn w-full py-3 text-lg">Save</button>
+            <button type="button" onClick={() => setClosing(false)} className="font-semibold underline">Keep bargaining</button>
+          </form>
+        ) : confirm !== null ? (
+          <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); const n = num(price); if (n) void send((f) => { next(f); f.set("text", confirm); f.set("price", String(n)); }); }}>
+            <p className="text-ink/80">I heard: &ldquo;{confirm}&rdquo;</p>
+            <label className="font-display text-2xl font-bold">What is their price now? (₹)<input autoFocus className="field text-xl" inputMode="numeric" value={price} onChange={(e) => setPrice(e.target.value.replace(/\D/g, ""))} /></label>
+            <button disabled={!num(price) || phase !== "idle"} className="btn w-full py-3 text-lg">Use this price</button>
+            <button type="button" onClick={() => send((f) => { next(f); f.set("text", confirm); f.set("price", String(advice.current)); })} className="font-semibold underline">Their price did not change</button>
+          </form>
+        ) : (
+          <>
+            {advice.heard && <p className="text-ink/75">They said: &ldquo;{advice.heard}&rdquo;</p>}
+            <p className="font-display text-xl font-bold text-teal">{HEAD[mv.action]}</p>
+            <p className="text-[2rem] leading-snug font-bold text-balance">{mv.line}</p>
+            <p className="text-ink/80">{mv.why}</p>
+            {advice.tactic && ANSWER[advice.tactic] && <p className="rounded-lg bg-marigold/30 px-3 py-2 text-sm">{ANSWER[advice.tactic]}</p>}
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <button onClick={() => void player.play(advice.speech, { start: () => {}, end: (ok) => !ok && setError("no_voice") })} className="font-semibold underline">Play in earphones</button>
+              {mv.action === "offer" && <label className="flex items-center gap-2 font-semibold"><input type="checkbox" checked={said} onChange={(e) => setSaid(e.target.checked)} className="size-5 accent-[#0b4f4a]" />I said this offer</label>}
+            </div>
+          </>
+        )}
+        {error && <p role="alert" className="rounded-lg bg-chilli/10 px-4 py-2 text-sm text-chilli">{errorText(error)}</p>}
+      </section>
+      {!closing && confirm === null && (
+        <footer className="border-t border-ink/10 px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <button onClick={listen} disabled={phase === "thinking"} className={`btn w-full py-4 text-xl ${phase === "listening" ? "!bg-teal" : ""}`}>{phase === "listening" ? "Stop listening" : phase === "thinking" ? "Thinking…" : "Hear the shopkeeper"}</button>
+          <form className="mt-2.5 flex gap-2" onSubmit={(e) => { e.preventDefault(); if (typed.trim() && phase === "idle") void send((f) => { next(f); f.set("text", typed.trim()); }); }}>
+            <input className="field mt-0 min-w-0 flex-1" value={typed} maxLength={300} aria-label="Type what they said" placeholder="Or type what they said" onChange={(e) => setTyped(e.target.value)} /><button disabled={!typed.trim() || phase !== "idle"} className="btn px-5">Go</button>
+          </form>
+          <div className="mt-2 flex justify-between text-sm font-semibold"><button onClick={() => { player.stop(); setPaid(String(Math.min(advice.current, q))); setClosing(true); }} className="py-2 underline">I bought it</button><button onClick={onBack} className="py-2 underline">I walked away</button></div>
+        </footer>
+      )}
+    </Frame>
+  );
+}
