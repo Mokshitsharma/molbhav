@@ -51,7 +51,7 @@ describe("a voice turn", () => {
 
     mocks.transcribe.mockResolvedValue("साढ़े तीन हज़ार दूंगा");
     mocks.readIntent.mockResolvedValue({ intent: "offer", tactic: "none", offer: 3500 });
-    mocks.phrase.mockImplementation(async (d: { price: number }) => `चलिए ₹${d.price} कर देते हैं।`);
+    mocks.phrase.mockImplementation(async (d: { price: number; isFinal: boolean }) => `चलिए ₹${d.price} कर देते हैं।${d.isFinal ? " यह final है।" : ""}`);
     const r = await (await say(s.token, { audio: new Blob(["x"], { type: "audio/webm" }) })).json();
     expect(r).toMatchObject({ heard: true, action: "counter", debug: { intentBy: "model", replyBy: "model" } });
     expect(r.view.currentPrice).toBeLessThan(4500);

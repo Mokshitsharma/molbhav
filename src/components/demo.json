@@ -1,0 +1,136 @@
+{
+ "recordedAt": "2026-12-24T20:20:46.861Z",
+ "item": "Mixer grinder",
+ "maxPatience": 9,
+ "steps": [
+  {
+   "who": "shopkeeper",
+   "text": "आइए बेटा, आइए! यह ₹4,500 का है। बताइए, कैसा लगा?",
+   "audio": "0.mp3",
+   "price": 4500,
+   "patience": 9,
+   "bluff": null,
+   "final": false
+  },
+  {
+   "who": "buyer",
+   "text": "दीदी, ये तो बहुत महंगा है। थोड़ा कम कीजिए।",
+   "audio": "1b.mp3"
+  },
+  {
+   "who": "shopkeeper",
+   "text": "चलिए beta, मैं आपको यह ₹4,300 में दूँगी। बताइए, क्या यह ठीक रहेगा?",
+   "audio": "1s.mp3",
+   "price": 4300,
+   "patience": 8,
+   "bluff": null,
+   "final": false
+  },
+  {
+   "who": "buyer",
+   "text": "3500 में दे दीजिए ना।",
+   "audio": "2b.mp3"
+  },
+  {
+   "who": "shopkeeper",
+   "text": "Beta, मैं यह mixer grinder सिर्फ ₹4,100 में दूँगी। यह मेरा final price है, सिर्फ इसलिए क्योंकि आप मेरे परिवार जैसे हैं।",
+   "audio": "2s.mp3",
+   "price": 4100,
+   "patience": 7,
+   "bluff": 0.9693797899680566,
+   "final": true
+  },
+  {
+   "who": "buyer",
+   "text": "अभी cash दे दूँगा, 3550.",
+   "audio": "3b.mp3"
+  },
+  {
+   "who": "shopkeeper",
+   "text": "अरे beta, इतना कम कैसे दूँगी? ठीक है, मैं यह mixer grinder सिर्फ ₹3,950 में दे रही हूँ। बताइए, कैसा लगा?",
+   "audio": "3s.mp3",
+   "price": 3950,
+   "patience": 6,
+   "bluff": null,
+   "final": false
+  },
+  {
+   "who": "buyer",
+   "text": "3600 में दे दीजिए। बात पक्की।",
+   "audio": "4b.mp3"
+  },
+  {
+   "who": "shopkeeper",
+   "text": "चलिए beta, मैं यह mixer grinder आपको ₹3,900 में दूँगी। बताइए, कैसा लगा?",
+   "audio": "4s.mp3",
+   "price": 3900,
+   "patience": 5,
+   "bluff": null,
+   "final": false
+  },
+  {
+   "who": "buyer",
+   "text": "थोड़ा और देखिए ना। 3600।",
+   "audio": "5b.mp3"
+  },
+  {
+   "who": "shopkeeper",
+   "text": "अरे beta, यह ₹3,900 ही मेरा final price है, और मैं इसे और कम नहीं कर सकती क्योंकि आप लोग मेरे परिवार जैसे हैं।",
+   "audio": "5s.mp3",
+   "price": 3900,
+   "patience": 4,
+   "bluff": 0.8976409091613891,
+   "final": true
+  },
+  {
+   "who": "buyer",
+   "text": "ठीक है, दे दीजिए।",
+   "audio": "6b.mp3"
+  },
+  {
+   "who": "shopkeeper",
+   "text": "चलो beta, यह mixer grinder ₹3,900 में आपका। मैं खुशी-खुशी इसे आपको दूँगी।",
+   "audio": "6s.mp3",
+   "price": 3900,
+   "patience": 4,
+   "bluff": null,
+   "final": false
+  }
+ ],
+ "card": {
+  "score": 63,
+  "parts": {
+   "price": 40,
+   "reasons": 5,
+   "bluffs": 8,
+   "conduct": 10
+  },
+  "askingPrice": 4500,
+  "targetPrice": 3600,
+  "finalPrice": 3900,
+  "practiceSavings": 600,
+  "hitTarget": false,
+  "bestLine": {
+   "text": "दीदी, ये तो बहुत महंगा है। थोड़ा कम कीजिए।",
+   "drop": 200
+  },
+  "mistake": "fell_for_bluff",
+  "mistakeText": "You agreed right after hearing \"final\", but there was still room to go lower.",
+  "betterOffer": 3600,
+  "betterLine": "Final तो ठीक है, पर ₹3,600 में दे दीजिए, अभी payment कर देंगे।",
+  "claims": [
+   {
+    "price": 4100,
+    "bluff": true,
+    "tell": "rapport",
+    "caught": true
+   },
+   {
+    "price": 3900,
+    "bluff": true,
+    "tell": "rapport",
+    "caught": false
+   }
+  ]
+ }
+}

@@ -35,7 +35,7 @@ main { isolation: isolate; }
 
 .btn { background: var(--color-chilli); color: #fff; font-family: var(--font-display); font-weight: 700; border-radius: 10px; box-shadow: 0 4px 0 #7a1226; }
 .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #7a1226; }
-.mic { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--color-chilli); color: #fff; box-shadow: 0 5px 0 #7a1226; }
+.mic { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: var(--color-chilli); color: #fff; box-shadow: 0 5px 0 #7a1226; }
 .mic-live { background: var(--color-teal); box-shadow: 0 5px 0 #06312e; animation: pulse 1.2s ease-out infinite; }
 
 @keyframes pulse { from { outline: 0 solid #0b4f4a80; } to { outline: 18px solid #0b4f4a00; } }
@@ -46,3 +46,6 @@ main { isolation: isolate; }
 .blink { transform-origin: 100px 70px; animation: blink 4s infinite; }
 .look { animation: look 1.6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+.field { display: block; width: 100%; margin-top: 0.25rem; border: 1px solid #2a171740; border-radius: 0.5rem; background: #fff; padding: 0.6rem 0.75rem; font-size: 1rem; font-weight: 400; }
+.reading { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #f5ae1c 0 40%, #0000 40%) 0 / 250% 100%, #2a171720; animation: slide 1.2s linear infinite; }
+@keyframes slide { from { background-position: 100% 0, 0 0; } to { background-position: -66% 0, 0 0; } }

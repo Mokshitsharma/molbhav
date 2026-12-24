@@ -1,0 +1,30 @@
+import { parseAmounts } from "@/lib/engine/numbers";
+import { scoreDeal } from "@/lib/engine/score";
+import { betterLine } from "@/lib/sarvam/chat";
+import { fail, limited, sarvamFailure } from "@/lib/server/http";
+import type { Session } from "@/lib/server/session";
+import { open } from "@/lib/server/token";
+
+/** Score in code first; Sarvam 105B may only reword the suggested line. */
+export async function POST(req: Request) {
+  if (limited(req, "coach", 10, 100)) return fail("rate_limited");
+  const { token } = (await req.json().catch(() => ({}))) as { token?: unknown };
+  const session = typeof token === "string" ? open<Session>("deal", token) : null;
+  if (!session) return fail("expired");
+  if (session.deal.status === "open") return fail("bad_request");
+
+  const card = scoreDeal(session.deal, session.turns);
+  let lineBy: "model" | "template" = "template";
+  try {
+    const said = await betterLine(card, session);
+    const amounts = parseAmounts(said, { strict: true });
+    const priceOk = card.betterOffer === null ? amounts.length === 0 : amounts.length > 0 && amounts.every((a) => a.value === card.betterOffer);
+    if (said && said.length <= 160 && priceOk) {
+      card.betterLine = said;
+      lineBy = "model";
+    }
+  } catch (e) {
+    sarvamFailure("coach", e);
+  }
+  return Response.json({ card, lineBy });
+}

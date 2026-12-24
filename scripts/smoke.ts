@@ -32,7 +32,7 @@ async function main() {
 
   for (const [i, line] of LINES.entries()) {
     const deal = createDeal({ shopkeeperId: "friendly", item: "Mixer grinder", askingPrice: 4500, targetPrice: 3600, random: 0.5 });
-    const session: Session = { deal, lang: "hinglish", recent: [{ who: "shopkeeper", text: "आइए! यह ₹4,500 का है।" }] };
+    const session: Session = { deal, lang: "hinglish", recent: [{ who: "shopkeeper", text: "आइए! यह ₹4,500 का है।" }], turns: [] };
 
     let first = 0;
     const [mp3, tts] = await timed(async () => {

@@ -1,5 +1,6 @@
 import { decide, publicView } from "@/lib/engine/engine";
 import { heuristicIntent, toMove, type RawIntent } from "@/lib/engine/interpret";
+import { recordTurn } from "@/lib/engine/score";
 import { checkReply, templateReply } from "@/lib/engine/reply";
 import { phrase, readIntent } from "@/lib/sarvam/chat";
 import { hasKey } from "@/lib/sarvam/client";
@@ -64,7 +65,8 @@ export async function POST(req: Request) {
   }
 
   // 3. The engine alone sets the price.
-  const { state, decision } = await timed("engine", () => decide(session.deal, toMove(transcript, raw, session.deal)));
+  const move = toMove(transcript, raw, session.deal);
+  const { state, decision } = await timed("engine", () => decide(session.deal, move));
 
   // 4. The model phrases it; the check rejects any other price.
   const recent = [...session.recent, { who: "buyer" as const, text: transcript }].slice(-5);
@@ -73,7 +75,7 @@ export async function POST(req: Request) {
   let rejected: string | null = null;
   try {
     const said = await timed("phrase", () => phrase(decision, { ...session, recent }, state.shopkeeperId));
-    const check = checkReply(said, decision);
+    const check = checkReply(said, decision, state.shopkeeperId);
     if (check.ok) {
       reply = said;
       replyBy = "model";
@@ -83,7 +85,7 @@ export async function POST(req: Request) {
     rejected = "model_error";
   }
 
-  const next: Session = { ...session, deal: state, recent: [...recent, { who: "shopkeeper" as const, text: reply }].slice(-6) };
+  const next: Session = { ...session, deal: state, turns: [...session.turns, recordTurn(session.deal, state, move, decision, transcript)], recent: [...recent, { who: "shopkeeper" as const, text: reply }].slice(-6) };
   const ticket: SpeechTicket = { text: reply, keeper: state.shopkeeperId, lang: session.lang };
   return Response.json({
     heard: true,
@@ -92,6 +94,7 @@ export async function POST(req: Request) {
     transcript,
     reply,
     action: decision.action,
+    saidFinal: decision.isFinal,
     view: publicView(state),
     debug: { intent: raw.intent, tactic: raw.tactic, intentBy, replyBy, rejected },
     ms,

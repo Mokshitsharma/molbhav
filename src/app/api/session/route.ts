@@ -24,7 +24,7 @@ export async function POST(req: Request) {
 
   const deal = createDeal({ ...input, random: randomInt(0, 1_000_000) / 1_000_000 });
   const reply = openingLine(deal.shopkeeperId, deal.askingPrice, lang);
-  const session: Session = { deal, lang, recent: [{ who: "shopkeeper", text: reply }] };
+  const session: Session = { deal, lang, recent: [{ who: "shopkeeper", text: reply }], turns: [] };
   const ticket: SpeechTicket = { text: reply, keeper: deal.shopkeeperId, lang };
   return Response.json({
     token: seal("deal", session, SESSION_TTL),
