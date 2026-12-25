@@ -1,16 +1,12 @@
-import { decide, publicView } from "@/lib/engine/engine";
-import { heuristicIntent, understand, type RawIntent } from "@/lib/engine/interpret";
-import { recordTurn } from "@/lib/engine/score";
-import { inScript, isRegional } from "@/lib/engine/languages";
-import { checkReply, templateReply } from "@/lib/engine/reply";
-import { phrase, readIntent } from "@/lib/sarvam/chat";
+import { publicView } from "@/lib/engine/engine";
+import { isRegional } from "@/lib/engine/languages";
 import { hasKey } from "@/lib/sarvam/client";
 import { transcribe } from "@/lib/sarvam/stt";
 import { toEnglish } from "@/lib/sarvam/translate";
 import { fail, limited, sarvamFailure } from "@/lib/server/http";
-import type { Decision } from "@/lib/engine/types";
 import { SESSION_TTL, SPEECH_TTL, type Session, type SpeechTicket } from "@/lib/server/session";
 import { open, seal } from "@/lib/server/token";
+import { takeTurn } from "@/lib/server/turn";
 
 export const maxDuration = 30;
 
@@ -59,48 +55,9 @@ export async function POST(req: Request) {
   transcript = transcript.slice(0, MAX_TEXT);
 
   english = english?.slice(0, MAX_TEXT) || null;
-  const rules = () => heuristicIntent(english ?? transcript);
-
-  // 2. What did they mean? Keyword rules guess at once, so the reply can be
-  // worded while the model reads the line. Rules also take over if it fails.
-  const recent = [...session.recent, { who: "buyer" as const, text: transcript }].slice(-5);
-  const word = (d: Decision) => phrase(d, { ...session, recent }, session.deal.shopkeeperId);
-  const guess = decide(session.deal, understand(transcript, english, rules(), session.deal)).decision;
-  const early = word(guess);
-  early.catch(() => {});
-  let raw: RawIntent;
-  let intentBy: "model" | "rules" = "model";
-  try {
-    raw = await timed("intent", () => readIntent(transcript, session));
-  } catch (e) {
-    sarvamFailure("intent", e);
-    raw = rules();
-    intentBy = "rules";
-  }
-
-  // 3. The engine alone sets the price.
-  const move = understand(transcript, english, raw, session.deal);
-  const { state, decision } = await timed("engine", () => decide(session.deal, move));
-
-  // 4. The model phrases it; the check rejects any other price.
-  const guessed = JSON.stringify(guess) === JSON.stringify(decision);
-  let reply = templateReply(decision, session.lang, state.shopkeeperId);
-  let replyBy: "model" | "template" = "template";
-  let rejected: string | null = null;
-  try {
-    const said = await timed("phrase", () => (guessed ? early : word(decision)));
-    const check = checkReply(said, decision, state.shopkeeperId);
-    if (check.ok && !inScript(said, session.lang)) rejected = "wrong_language";
-    else if (check.ok) {
-      reply = said;
-      replyBy = "model";
-    } else rejected = check.why;
-  } catch (e) {
-    sarvamFailure("phrase", e);
-    rejected = "model_error";
-  }
-
-  const next: Session = { ...session, deal: state, turns: [...session.turns, recordTurn(session.deal, state, move, decision, transcript)], recent: [...recent, { who: "shopkeeper" as const, text: reply }].slice(-6) };
+  // 2. What did they mean, what does the engine decide, and how is it said?
+  const { next, decision, reply, debug } = await takeTurn(session, transcript, english, timed);
+  const state = next.deal;
   const ticket: SpeechTicket = { text: reply, keeper: state.shopkeeperId, lang: session.lang };
   return Response.json({
     heard: true,
@@ -111,7 +68,7 @@ export async function POST(req: Request) {
     action: decision.action,
     saidFinal: decision.isFinal,
     view: publicView(state),
-    debug: { intent: raw.intent, tactic: raw.tactic, intentBy, replyBy, rejected, guessed },
+    debug,
     ms,
   });
 }
