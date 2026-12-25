@@ -12,8 +12,8 @@ import { Keeper, KEEPER_NAMES } from "./Keeper";
 import lab from "./lab.json";
 import { Frame } from "./ui";
 
-export function Result({ token, item, keeper, onRetry, onChange }: {
-  token: string; item: string; keeper: ShopkeeperId; onRetry: () => void; onChange: () => void;
+export function Result({ token, item, keeper, onRetry, onChange, onSavings }: {
+  token: string; item: string; keeper: ShopkeeperId; onRetry: () => void; onChange: () => void; onSavings: () => void;
 }) {
   const [card, setCard] = useState<Scorecard | null>(null);
   const [earlier, setEarlier] = useState<Attempt[]>([]);
@@ -35,6 +35,7 @@ export function Result({ token, item, keeper, onRetry, onChange }: {
     <div className="grid grid-cols-2 gap-3">
       <button onClick={onRetry} className="btn py-3 text-lg">Try again</button>
       <button onClick={onChange} className="rounded-[10px] border-2 border-ink/30 bg-white py-3 font-display text-lg font-bold">Change deal</button>
+      <button onClick={onSavings} className="col-span-2 py-1 font-semibold underline">See my habits and savings goal</button>
     </div>
   );
   if (!card) {

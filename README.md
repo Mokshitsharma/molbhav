@@ -13,7 +13,8 @@ Shopkeepers say "final price" all the time. Often it is not final. MolBhav lets 
 3. **Check a bill**: photograph a quote. It finds add-on charges and checks the adding up, then gives you three things to say. You confirm every number.
 4. **At the shop now**: with the shopkeeper's permission, tap to hear their line and get one line to say back. It never goes above your maximum and never suggests a lie.
 5. **Skip the typing**: say "saree, he wants 2,000, I want it for 1,500" in your language, or photograph the price tag, and the form fills itself. You check it before you start.
-6. **Strategy Lab**: 7,500 simulated bargains that compare five ways to bargain.
+6. **Keep a New Year savings goal**: report what you really paid and watch it add up through the year. Practice deals never count. The app also remembers which tricks you fall for, such as being hurried, and picks the next shopkeeper and tip to match. This stays in your browser.
+7. **Strategy Lab**: 7,500 simulated bargains that compare five ways to bargain.
 
 ## How it works
 

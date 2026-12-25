@@ -22,8 +22,8 @@ const TACTIC_TEXT: Record<string, string> = {
   final_price: "“final price” pressure", quality: "praising quality", loss: "“I'm losing money”", rapport: "warmth and guilt", hurry: "hurrying you", plain: "plain talk",
 };
 
-export function Deal({ first, player, onClosed, onQuit, onDemo }: {
-  first: SessionReply; player: Player; onClosed: (token: string) => void; onQuit: () => void; onDemo: () => void;
+export function Deal({ first, focus, player, onClosed, onQuit, onDemo }: {
+  first: SessionReply; /** What to practise, from earlier deals. */ focus: string | null; player: Player; onClosed: (token: string) => void; onQuit: () => void; onDemo: () => void;
 }) {
   const [view, setView] = useState(first.view);
   const [phase, setPhase] = useState<Phase>("ready");
@@ -224,6 +224,7 @@ export function Deal({ first, player, onClosed, onQuit, onDemo }: {
       </section>
 
       <section className="min-h-0 flex-1 space-y-2.5 overflow-y-auto px-5 py-3" aria-label="Conversation" aria-live="polite">
+        {focus && <p className="rounded-lg bg-marigold/40 px-4 py-2 text-sm"><b>Practise this:</b> {focus}</p>}
         {lines.map((l, i) => (
           <Bubble key={i} who={l.who} name={view.shopkeeperName}>
             {l.text}

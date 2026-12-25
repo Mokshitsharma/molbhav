@@ -10,6 +10,7 @@ import native from "@/lib/engine/native-lines.json";
 import type { CopilotMove } from "@/lib/engine/copilot";
 import { formatRupees } from "@/lib/engine/numbers";
 import type { FromBill } from "./BillFlow";
+import { GoalBar } from "./GoalBar";
 import { LanguagePicker } from "./LanguagePicker";
 import { QuickFill } from "./QuickFill";
 import { Frame } from "./ui";
@@ -28,7 +29,7 @@ const ANSWER: Record<string, string> = {
 };
 const num = (s: string) => Number(s.replace(/\D/g, "").slice(0, 8));
 
-export function Copilot({ from, startLang, player, onBack }: { from: FromBill | null; startLang: Language; player: Player; onBack: () => void }) {
+export function Copilot({ from, startLang, player, onBack, onSavings }: { from: FromBill | null; startLang: Language; player: Player; onBack: () => void; onSavings: () => void }) {
   const [lang, setLang] = useState(startLang);
   const [item, setItem] = useState(from?.item ?? "");
   const [quoted, setQuoted] = useState(from ? String(from.askingPrice) : "");
@@ -105,7 +106,9 @@ export function Copilot({ from, startLang, player, onBack }: { from: FromBill | 
         <div className="flex flex-1 flex-col justify-center gap-4 px-5 text-center">
           <p className="font-display text-5xl font-extrabold">{formatRupees(saved)}</p>
           <p>less than the quoted price. Saved on this phone as your own report.</p>
-          <button onClick={onBack} className="btn py-3 text-lg">Done</button>
+          <GoalBar />
+          <button onClick={onSavings} className="btn py-3 text-lg">See my savings goal</button>
+          <button onClick={onBack} className="font-semibold underline">Done</button>
         </div>
       </Frame>
     );

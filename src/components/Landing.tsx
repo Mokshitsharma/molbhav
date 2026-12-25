@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import type { Filled, Quote } from "@/lib/client/api";
-import { realDeals } from "@/lib/client/history";
+import { useHistory } from "@/lib/client/history";
 import { formatRupees } from "@/lib/engine/numbers";
 import type { Language } from "@/lib/engine/reply";
 import type { ShopkeeperId } from "@/lib/engine/types";
+import { totalSaved } from "@/lib/engine/progress";
+import { GoalBar } from "./GoalBar";
 import { Keeper, KEEPER_NAMES } from "./Keeper";
 import { LanguagePicker } from "./LanguagePicker";
 import { QuickFill } from "./QuickFill";
@@ -15,10 +17,8 @@ import { Frame } from "./ui";
 export const SAMPLE: Quote = { item: "Mixer grinder", askingPrice: 4500, targetPrice: 3600, shopkeeperId: "friendly", lang: "hinglish" };
 const MANNER: Record<ShopkeeperId, string> = { friendly: "Warm, patient", stubborn: "Proud, slow to move", fast: "Quick, bluffs a lot" };
 
-const noop = () => () => {};
-
-export function Landing({ initial, starting, error, onStart, onDemo, onBill, onShop }: {
-  initial: Quote; starting: boolean; error: string | null; onStart: (q: Quote) => void; onDemo: () => void; onBill: () => void; onShop: (lang: Language) => void;
+export function Landing({ initial, starting, error, onStart, onDemo, onBill, onShop, onSavings }: {
+  initial: Quote; starting: boolean; error: string | null; onStart: (q: Quote) => void; onDemo: () => void; onBill: () => void; onShop: (lang: Language) => void; onSavings: (lang: Language) => void;
 }) {
   const [keeper, setKeeper] = useState<ShopkeeperId>(initial.shopkeeperId);
   const [lang, setLang] = useState<Language>(initial.lang);
@@ -26,8 +26,7 @@ export function Landing({ initial, starting, error, onStart, onDemo, onBill, onS
   const [asking, setAsking] = useState(String(initial.askingPrice));
   const [target, setTarget] = useState(String(initial.targetPrice));
 
-  // Read on the client only; the server renders zero.
-  const real = useSyncExternalStore(noop, () => realDeals().reduce((n, d) => n + d.quoted - d.paid, 0), () => 0);
+  const { goal, real } = useHistory();
 
   const a = Number(asking), t = Number(target);
   const problem = !item.trim() ? "Enter the item." : !Number.isInteger(a) || a < 10 || a > 10_000_000 ? "Enter a quoted price from ₹10 to ₹1,00,00,000."
@@ -68,7 +67,7 @@ export function Landing({ initial, starting, error, onStart, onDemo, onBill, onS
         <button disabled={starting || Boolean(problem)} className="btn py-4 text-xl">{starting ? "Opening the shop…" : "Bargain now"}</button>
         {(error || problem) && <p role="alert" className="text-center text-chilli">{error ?? problem}</p>}
 
-        <details className="tag px-7 py-3" open={initial !== SAMPLE}>
+        <details className="tag px-7 py-3" open={initial.item !== SAMPLE.item || initial.askingPrice !== SAMPLE.askingPrice || initial.targetPrice !== SAMPLE.targetPrice}>
           <summary className="cursor-pointer">
             <span className="text-sm font-semibold">{item === SAMPLE.item && a === SAMPLE.askingPrice ? "Sample quote: " : "Your quote: "}{item || "…"}</span>
             <span className="block"><b className="font-display text-2xl">{Number.isFinite(a) ? formatRupees(a) : "–"}</b> · target {Number.isFinite(t) ? formatRupees(t) : "–"}</span>
@@ -86,7 +85,10 @@ export function Landing({ initial, starting, error, onStart, onDemo, onBill, onS
           <button type="button" onClick={onBill} className="rounded-xl bg-teal px-4 py-3 text-left text-white"><b className="font-display text-lg">Check a bill</b><span className="block text-sm leading-snug opacity-90">Find add-on fees and adding mistakes</span></button>
           <button type="button" onClick={() => onShop(lang)} className="rounded-xl bg-teal px-4 py-3 text-left text-white"><b className="font-display text-lg">At the shop now</b><span className="block text-sm leading-snug opacity-90">Get the next line to say, live</span></button>
         </div>
-        {real > 0 && <p className="text-center font-semibold">You reported saving {formatRupees(real)} at real shops.</p>}
+        <button type="button" onClick={() => onSavings(lang)} className="rounded-xl border-2 border-teal bg-white px-4 py-3 text-left">
+          <b className="font-display text-lg text-teal">{goal ? `My ${goal.year} savings goal` : "Set a New Year savings goal"}</b>
+          {goal ? <GoalBar /> : <span className="block text-sm leading-snug">{real.length ? `You reported saving ${formatRupees(totalSaved(real))} so far` : "Track what you really save, and see which tricks you fall for"}</span>}
+        </button>
 
         <p className="text-center text-xs text-ink/75">
           Your voice and photos are sent to Sarvam AI for processing. This app does not store them. The shopkeepers are simulated and speak with AI-generated voices. Their limits are not market prices.
