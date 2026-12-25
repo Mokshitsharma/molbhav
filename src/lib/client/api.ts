@@ -5,6 +5,9 @@ import type { ShopkeeperId } from "@/lib/engine/types";
 
 export interface Quote { item: string; askingPrice: number; targetPrice: number; shopkeeperId: ShopkeeperId; lang: Language }
 export interface SessionReply { token: string; speech: string; reply: string; view: PublicView }
+export interface Line { who: "buyer" | "shopkeeper"; text: string; final?: boolean }
+/** A "final" the buyer may want to go back to. The token is that turn's, still encrypted. */
+export interface Moment { price: number; token: string; lines: Line[] }
 export interface TurnReply extends SessionReply {
   heard: boolean;
   action: string;

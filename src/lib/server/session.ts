@@ -11,6 +11,8 @@ export interface Session {
   turns: TurnRecord[];
   /** Names the deal in a voice agent call. */
   call?: string;
+  /** Replayed from a missed bluff, so it never counts as an attempt or a challenge result. */
+  replay?: true;
 }
 
 export interface SpeechTicket {

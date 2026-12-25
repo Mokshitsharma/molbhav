@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import ts from "typescript";
 import { inScript, type Language } from "../src/lib/engine/languages";
 
-const TABLES = new Set(["GOOD_NAMES", "MANNER", "PHASE_TEXT", "CALL_TEXT", "TACTIC_TEXT", "HEAD", "ANSWER", "ERRORS", "MISTAKES", "MISTAKE_TEXT", "TELL_TEXT", "SPARE_LINES", "problem"]);
+const TABLES = new Set(["GOOD_NAMES", "MANNER", "PHASE_TEXT", "CALL_TEXT", "TACTIC_TEXT", "HEAD", "ANSWER", "ERRORS", "MISTAKES", "MISTAKE_TEXT", "TELL_TEXT", "SPARE_LINES", "STARTERS", "problem"]);
 /** Files whose title, why, tip, name and line fields are shown through t(). */
 const FIELDS: Record<string, string[]> = {
   "src/lib/engine/bill.ts": ["title", "why", "line"], "src/lib/engine/progress.ts": ["title", "tip", "name"],
@@ -22,7 +22,7 @@ export function uiStrings(): string[] {
     if (ts.isElementAccessExpression(n) || ts.isCallExpression(n)) return;
     n.forEachChild(values);
   };
-  const files = [...readdirSync("src/components").map((f) => `src/components/${f}`), "src/lib/client/api.ts", "src/lib/engine/score.ts", ...Object.keys(FIELDS)];
+  const files = [...readdirSync("src/components").map((f) => `src/components/${f}`), "src/lib/client/api.ts", "src/lib/engine/score.ts", "src/lib/engine/starters.ts", ...Object.keys(FIELDS)];
   for (const f of files) {
     const src = ts.createSourceFile(f, readFileSync(f, "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
     const walk = (n: ts.Node): void => {

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { codeOf, errorText, post } from "@/lib/client/api";
+import { codeOf, errorText, post, type Moment, type SessionReply } from "@/lib/client/api";
 import { remember, type Attempt } from "@/lib/client/history";
 import { shareScore } from "@/lib/client/share";
 import { played, type Played } from "@/lib/engine/challenge";
@@ -16,27 +16,47 @@ import lab from "./lab.json";
 import { useLang } from "./lang";
 import { Frame } from "./ui";
 
-export function Result({ token, item, keeper, onRetry, onChange, onSavings, onShop, rival }: {
-  token: string; item: string; keeper: ShopkeeperId; onRetry: () => void; onChange: () => void; onSavings: () => void; onShop: () => void; /** The friend's result, when this deal came from their link. */ rival: Played | null;
+export function Result({ token, moments, onReplay, item, keeper, onRetry, onChange, onSavings, onShop, rival }: {
+  token: string; moments: Moment[]; onReplay: (first: SessionReply, back: Moment[]) => void; item: string; keeper: ShopkeeperId; onRetry: () => void; onChange: () => void; onSavings: () => void; onShop: () => void; /** The friend's result, when this deal came from their link. */ rival: Played | null;
 }) {
   const { t } = useLang();
   const [card, setCard] = useState<Scorecard | null>(null);
   const [earlier, setEarlier] = useState<Attempt[]>([]);
   const [dare, setDare] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [replay, setReplay] = useState(false);
+  const [going, setGoing] = useState(false);
 
   useEffect(() => {
     let live = true;
-    post<{ card: Scorecard; challenge?: string }>("/api/coach", () => JSON.stringify({ token }))
+    post<{ card: Scorecard; challenge: string | null; replay: boolean }>("/api/coach", () => JSON.stringify({ token }))
       .then((r) => {
         if (!live) return;
-        setEarlier(remember(r.card, item, keeper));
-        setDare(r.challenge ?? null);
+        // A replay is practice on a known moment, so it is not kept with the real attempts.
+        if (!r.replay) setEarlier(remember(r.card, item, keeper));
+        setReplay(r.replay);
+        setDare(r.challenge);
         setCard(r.card);
       })
       .catch((e) => live && setError(codeOf(e)));
     return () => { live = false; };
   }, [token, item, keeper]);
+
+  /** Back to the last time she said "final" at this price, before the buyer answered. */
+  const at = (price: number) => moments.findLastIndex((m) => m.price === price);
+  async function goBack(price: number) {
+    const i = at(price);
+    if (going || i < 0) return;
+    setGoing(true);
+    setError(null);
+    try {
+      const first = await post<SessionReply>("/api/replay", () => JSON.stringify({ result: token, moment: moments[i]!.token }));
+      onReplay(first, moments.slice(0, i + 1));
+    } catch (e) {
+      setError(codeOf(e));
+      setGoing(false);
+    }
+  }
 
   const actions = (
     <div className="grid grid-cols-2 gap-3">
@@ -69,11 +89,11 @@ export function Result({ token, item, keeper, onRetry, onChange, onSavings, onSh
       </Frame>
     );
   }
-  return <Frame scroll><Card card={card} item={item} keeper={keeper} earlier={earlier} rival={rival}>{actions}</Card></Frame>;
+  return <Frame scroll><Card card={card} item={item} keeper={keeper} earlier={earlier} rival={replay ? null : rival} replay={replay} onReplay={(price) => (at(price) < 0 ? null : () => void goBack(price))} problem={error}>{actions}</Card></Frame>;
 }
 
-export function Card({ card, item, keeper, earlier, rival = null, children }: {
-  card: Scorecard; item: string; keeper: ShopkeeperId; earlier: Attempt[]; rival?: Played | null; children?: React.ReactNode;
+export function Card({ card, item, keeper, earlier, rival = null, replay = false, onReplay, problem = null, children }: {
+  card: Scorecard; item: string; keeper: ShopkeeperId; earlier: Attempt[]; rival?: Played | null; replay?: boolean; /** What the button beside a missed bluff does, or null for no button. */ onReplay?: (price: number) => (() => void) | null; problem?: string | null; children?: React.ReactNode;
 }) {
   const { t } = useLang();
   const last = earlier.at(-1);
@@ -92,7 +112,7 @@ export function Card({ card, item, keeper, earlier, rival = null, children }: {
         <div className="pb-2 text-right">
           <p className="text-6xl leading-none font-medium tracking-tight tabular-nums">{card.score}<span className="text-2xl">/100</span></p>
           <p className="text-sm font-semibold">
-            {change === null ? t("First attempt on this quote") : change === 0 ? t("Same as last time") : t(change > 0 ? "Up {n} from last time" : "Down {n} from last time", { n: Math.abs(change) })}
+            {replay ? t("Replay. This score is not saved.") : change === null ? t("First attempt on this quote") : change === 0 ? t("Same as last time") : t(change > 0 ? "Up {n} from last time" : "Down {n} from last time", { n: Math.abs(change) })}
           </p>
         </div>
       </div>
@@ -118,13 +138,16 @@ export function Card({ card, item, keeper, earlier, rival = null, children }: {
               <b>{bluffs.length === 0 ? t("It was the truth.") : t("Bluffs: {n}. You caught {caught}.", { n: bluffs.length, caught })}</b>
             </p>
             <ul className="mt-2 space-y-1.5">
-              {card.claims.map((c, i) => (
-                <li key={i} className="flex items-center justify-between rounded-lg bg-white/10 px-3 py-1.5">
+              {card.claims.map((c, i) => {
+                const back = c.bluff && !c.caught ? onReplay?.(c.price) : null;
+                return <li key={i} className="flex flex-wrap items-center justify-between gap-x-3 rounded-lg bg-white/10 px-3 py-1.5">
                   <span>&ldquo;{formatRupees(c.price)}, final&rdquo;</span>
                   <b className={c.bluff ? "text-saffron" : ""}>{c.bluff ? (c.caught ? t("Bluff, caught") : t("Bluff, missed")) : t("True")}</b>
-                </li>
-              ))}
+                  {back && <button onClick={back} className="mt-1.5 mb-1 w-full rounded-full bg-white px-4 py-2 font-semibold text-navy">{t("Replay this moment")}</button>}
+                </li>;
+              })}
             </ul>
+            {problem && <p role="alert" className="mt-2">{t(errorText(problem))}</p>}
           </>
         )}
       </section>
@@ -137,7 +160,7 @@ export function Card({ card, item, keeper, earlier, rival = null, children }: {
 
       {card.hitTarget && keeper !== "stubborn" && <p className="text-center">{t("Ready for a harder one? Try {name}, or set a lower target.", { name: KEEPER_NAMES.stubborn })}</p>}
       {children}
-      <button onClick={() => void shareScore(card, item, name)} className="btn-2 py-3 text-lg">{t("Share my scorecard")}</button>
+      {!replay && <button onClick={() => void shareScore(card, item, name)} className="btn-2 py-3 text-lg">{t("Share my scorecard")}</button>}
       <p className="text-sm text-ink/80"><b>What works on {name}?</b> In {lab.perCell} simulated bargains, &ldquo;{top.name.toLowerCase()}&rdquo; got {top.discount}% off on average. Believing the first &ldquo;final&rdquo; got {believe.discount}%. <Link href="/lab" className="font-semibold underline">See the Strategy Lab</Link></p>
       <details className="text-sm">
         <summary className="cursor-pointer text-ink/75">{t("How this score works")}</summary>

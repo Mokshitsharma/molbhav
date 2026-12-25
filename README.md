@@ -18,12 +18,13 @@ Shopkeepers say "final price" all the time. Often it is not final. MolBhav lets 
 4. The scorecard shows which "finals" were bluffs, and what to say next time.
 5. Tap **Challenge a friend**. Open the link in another tab and try to beat your own price.
 
-No microphone? Typing works, and there is a recorded demo at the bottom of the home page.
+No microphone? Typing works, and there is a recorded demo: on the home page, tap **Play the recorded demo**, just below the shopkeeper's price tag.
 
 ## What it does
 
 1. **Bargain by voice** with one of three shopkeepers in Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, Hinglish or English. You can interrupt them. A bluff meter wakes up when they say "final".
 2. **Get a scorecard**: price reached, bluffs caught and missed, best line, biggest mistake, and a better line. Try again and compare.
+   **Replay this moment**: next to a bluff you missed, go back to just before you answered it. Same shopkeeper, same secret lowest price. Replays are labelled, and never count as an attempt or a challenge result.
    **Beat my bargain**: send the deal to a friend. They get the same shopkeeper and the same secret lowest price, in their own language, and the app shows who did better. The link carries the deal encrypted, with no names and nothing either of you said. It works for seven days.
 3. **Check a bill**: photograph a quote. It finds add-on charges and checks the adding up, then gives you three things to say. You confirm every number.
 4. **At the shop now**: with the shopkeeper's permission, tap to hear their line and get one line to say back. It never goes above your maximum and never suggests a lie.
@@ -86,6 +87,7 @@ A wrong number is the worst mistake this app can make, and our number parser onl
 
 Everything below was measured, and the files are in `evals/results`.
 
+<!-- TODO (Mokshit): replace "5 to 10" and "9 out of 10" with the exact number of testers and their ratings from the Google Form. -->
 **First users** (December 2026): 5 to 10 people tried the app and rated it 9 out of 10 on average in a Google Form. This is a small early test, not a formal study.
 
 **Bluff meter** on 198 held-out "final price" claims made by the app's own shopkeepers. The question wording was picked on 214 other claims.
@@ -185,3 +187,7 @@ The two newer features were tested the same way (`npm run load -- --newer`), tim
 | `npm run native-lines` | Rewrites the backup lines for those languages |
 | `npm run eval` | 20 scripted negotiations against the live models |
 | `npm run eval:bluff` | The held-out bluff meter test |
+
+## License
+
+[MIT](LICENSE)

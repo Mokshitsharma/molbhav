@@ -32,6 +32,7 @@ export async function POST(req: Request) {
   if (lineBy === "template" && isRegional(session.lang)) {
     card.betterLine = await fromEnglish(card.betterLine, session.lang).catch(() => card.betterLine);
   }
-  const challenge = seal("challenge", makeChallenge(session.deal, played(card)), CHALLENGE_TTL);
-  return Response.json({ card, lineBy, challenge });
+  const replay = session.replay === true;
+  const challenge = replay ? null : seal("challenge", makeChallenge(session.deal, played(card)), CHALLENGE_TTL);
+  return Response.json({ card, lineBy, challenge, replay });
 }

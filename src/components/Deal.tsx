@@ -1,21 +1,22 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { codeOf, errorText, OUTAGE, post, warmUp, type ReadReply, type SessionReply, type TurnReply } from "@/lib/client/api";
+import { codeOf, errorText, OUTAGE, post, warmUp, type Line, type Moment, type ReadReply, type SessionReply, type TurnReply } from "@/lib/client/api";
 import { soundsFinished } from "@/lib/client/endpoint";
 import { meter } from "@/lib/client/meter";
 import type { Player } from "@/lib/client/player";
 import { startRecording, type Recording } from "@/lib/client/recorder";
 import { formatRupees } from "@/lib/engine/numbers";
+import { firstOffer, HINGLISH_STARTERS, STARTERS } from "@/lib/engine/starters";
 import { Keeper } from "./Keeper";
 import { Latency, type TurnLog } from "./Latency";
 import { useLang } from "./lang";
+import { fill } from "@/lib/engine/languages";
 import { Bubble, Frame, SendIcon } from "./ui";
 
 type Phase = "ready" | "listening" | "thinking" | "speaking";
 /** A reply started during a pause. Dropped if the buyer keeps talking. */
 interface Early { stop: AbortController; reply: Promise<TurnReply>; data: TurnReply | null }
-interface Line { who: "buyer" | "shopkeeper"; text: string; final?: boolean }
 
 const PHASE_TEXT: Record<Phase, string> = {
   ready: "Tap and talk", listening: "Listening… tap when done", thinking: "Thinking…", speaking: "Speaking… tap to interrupt",
@@ -25,13 +26,13 @@ const TACTIC_TEXT: Record<string, string> = {
   final_price: "“final price” pressure", quality: "praising quality", loss: "“I am losing money”", rapport: "family talk", hurry: "hurrying you",
 };
 
-export function Deal({ first, focus, player, onClosed, onQuit, onDemo }: {
-  first: SessionReply; /** What to practise, from earlier deals. */ focus: string | null; player: Player; onClosed: (token: string) => void; onQuit: () => void; onDemo: () => void;
+export function Deal({ first, back, focus, player, onClosed, onQuit, onDemo }: {
+  first: SessionReply; /** Set in a replay: the earlier "finals". The last one is where it starts. */ back?: Moment[]; /** What to practise, from earlier deals. */ focus: string | null; player: Player; onClosed: (token: string, moments: Moment[]) => void; onQuit: () => void; onDemo: () => void;
 }) {
   const { t } = useLang();
   const [view, setView] = useState(first.view);
   const [phase, setPhase] = useState<Phase>("ready");
-  const [lines, setLines] = useState<Line[]>([{ who: "shopkeeper", text: first.reply }]);
+  const [lines, setLines] = useState<Line[]>(back?.at(-1)?.lines ?? [{ who: "shopkeeper", text: first.reply }]);
   const [error, setError] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
   const [log, setLog] = useState<TurnLog[]>([]);
@@ -40,6 +41,8 @@ export function Deal({ first, focus, player, onClosed, onQuit, onDemo }: {
   const [showHint, setShowHint] = useState(false);
 
   const token = useRef(first.token);
+  const said = useRef(lines);
+  const moments = useRef<Moment[]>(back ?? []);
   const recording = useRef<Recording | null>(null);
   const early = useRef<Early | null>(null);
   const humAt = useRef<number | null>(null);
@@ -132,7 +135,9 @@ export function Deal({ first, focus, player, onClosed, onQuit, onDemo }: {
       token.current = data.token;
       setRead(null);
       setShowHint(false);
-      setLines((l) => [...l, { who: "buyer", text: data.transcript }, { who: "shopkeeper", text: data.reply, final: data.saidFinal }]);
+      said.current = [...said.current, { who: "buyer", text: data.transcript }, { who: "shopkeeper", text: data.reply, final: data.saidFinal }];
+      setLines(said.current);
+      if (data.saidFinal && data.view.status === "open") moments.current = [...moments.current, { price: data.view.currentPrice, token: data.token, lines: said.current }];
       setView(data.view);
       const d = data.debug;
       const note = `${d.intent}${d.tactic === "none" ? "" : ` + ${d.tactic}`} (${d.intentBy}), reply by ${d.replyBy}${d.rejected ? ` [${d.rejected}]` : ""}${d.guessed ? ", started early on a guess" : ""}`;
@@ -196,6 +201,7 @@ export function Deal({ first, focus, player, onClosed, onQuit, onDemo }: {
   }
 
   const over = view.status !== "open";
+  const firstTurn = lines.length === 1 && !back && (phase === "ready" || phase === "speaking");
   const { percent, old, tactic } = meter(Boolean(lines.at(-1)?.final), read, lastFinal);
   return (
     <Frame>
@@ -231,13 +237,15 @@ export function Deal({ first, focus, player, onClosed, onQuit, onDemo }: {
       </section>
 
       <section className="min-h-0 flex-1 space-y-2.5 overflow-y-auto px-5 py-3" aria-label="Conversation" aria-live="polite">
-        {focus && <p className="rounded-lg bg-saffron/40 px-4 py-2 text-sm"><b>{t("Practise this:")}</b> {t(focus)}</p>}
+        {back && <p className="rounded-lg bg-saffron/40 px-4 py-2 text-sm"><b>{t("Replay")}</b> {t("Same shopkeeper, same secret lowest price. This score is not saved.")}</p>}
+        {focus && !back && <p className="rounded-lg bg-saffron/40 px-4 py-2 text-sm"><b>{t("Practise this:")}</b> {t(focus)}</p>}
         {lines.map((l, i) => (
           <Bubble key={i} who={l.who} name={view.shopkeeperName}>
             {l.text}
             {l.final && <span className="mt-1 block text-xs font-semibold text-clay">{t("Said “final”. Real or bluff?")}</span>}
           </Bubble>
         ))}
+        {firstTurn && <Starters asking={view.askingPrice} target={view.targetPrice} onPick={(text) => void send({ text })} />}
         {error && (
           <p role="alert" className="rounded-lg bg-clay/10 px-4 py-2 text-sm text-clay">
             {t(errorText(error))} {OUTAGE.has(error) && <button onClick={onDemo} className="font-semibold underline">{t("Play the recorded demo")}</button>}
@@ -252,7 +260,7 @@ export function Deal({ first, focus, player, onClosed, onQuit, onDemo }: {
             <p className="font-display text-2xl font-medium">
               {view.finalPrice !== null ? t("Deal at {price}", { price: formatRupees(view.finalPrice) }) : view.status === "buyer_left" ? t("You walked away") : t("{name} ended the talk", { name: view.shopkeeperName })}
             </p>
-            <button onClick={() => onClosed(token.current)} className="btn mt-2 w-full py-3 text-lg">{t("See my scorecard")}</button>
+            <button onClick={() => onClosed(token.current, moments.current)} className="btn mt-2 w-full py-3 text-lg">{t("See my scorecard")}</button>
           </div>
         ) : (
           <>
@@ -281,5 +289,18 @@ export function Deal({ first, focus, player, onClosed, onQuit, onDemo }: {
         <Latency log={log} prism={read?.ms ?? null} />
       </footer>
     </Frame>
+  );
+}
+
+/** Three true lines for a buyer who does not know how to start. */
+function Starters({ asking, target, onPick }: { asking: number; target: number; onPick: (text: string) => void }) {
+  const { t, lang } = useLang();
+  const offer = { price: formatRupees(firstOffer(asking, target)) };
+  const lines = lang === "hinglish" ? HINGLISH_STARTERS.map((s) => fill(s, offer)) : STARTERS.map((s) => t(s, offer));
+  return (
+    <div className="flex flex-col items-end gap-2 pt-1">
+      <p className="text-xs font-semibold text-ink/75">{t("Not sure how to start? Tap a line.")}</p>
+      {lines.map((s) => <button key={s} onClick={() => onPick(s)} className="max-w-[85%] rounded-2xl border border-navy/40 bg-white px-4 py-2 text-right font-semibold text-navy">{s}</button>)}
+    </div>
   );
 }
