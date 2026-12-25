@@ -30,7 +30,7 @@ Both tools are plain code. No model runs in them, they cost no credits and they 
 
 1. Open [Cowork](https://indus.sarvam.ai/indus), then **Connectors**, then **Add Custom MCP**.
 2. Name it **MolBhav**, paste `https://molbhav-six.vercel.app/api/mcp` and choose **No sign-in**.
-3. Add and test it. Cowork should find two tools. Then turn it on for your chats.
+3. Add it. Sarvam does a security review of every new connector, and its tools stay blocked until that passes. After the review Cowork should find two tools. Then turn it on for your chats.
 4. To make an agent for it, use [SKILL.md](SKILL.md) as its skill.
 
 Try this in a chat: "The shopkeeper says this is the last piece, hurry. I can pay ₹3,200. Use MolBhav and tell me what to say."
