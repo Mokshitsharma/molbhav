@@ -1,11 +1,14 @@
 const MAX_SIDE = 2000;
 
+/** A product photo needs less detail than a bill. */
+export const preparePhoto = (file: Blob) => shrink(file, 1000);
+export const prepareBill = async (file: Blob) => (file.type === "application/pdf" ? file : shrink(file, MAX_SIDE));
+
 /** Shrink a photo before upload. Also turns formats the browser can open into JPEG. */
-export async function prepareBill(file: Blob): Promise<Blob> {
-  if (file.type === "application/pdf") return file;
+async function shrink(file: Blob, maxSide: number): Promise<Blob> {
   try {
     const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
-    const k = Math.min(1, MAX_SIDE / Math.max(bmp.width, bmp.height));
+    const k = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
     const c = document.createElement("canvas");
     c.width = Math.round(bmp.width * k);
     c.height = Math.round(bmp.height * k);

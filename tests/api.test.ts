@@ -2,10 +2,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Session } from "@/lib/server/session";
 import { open, seal } from "@/lib/server/token";
 
-const mocks = vi.hoisted(() => ({ transcribe: vi.fn(), readIntent: vi.fn(), phrase: vi.fn(), speak: vi.fn() }));
+const mocks = vi.hoisted(() => ({ transcribe: vi.fn(), readIntent: vi.fn(), phrase: vi.fn(), toEnglish: vi.fn(), speak: vi.fn() }));
 vi.mock("@/lib/sarvam/client", () => ({ hasKey: () => true }));
 vi.mock("@/lib/sarvam/stt", () => ({ transcribe: mocks.transcribe }));
 vi.mock("@/lib/sarvam/chat", () => ({ readIntent: mocks.readIntent, phrase: mocks.phrase }));
+vi.mock("@/lib/sarvam/translate", () => ({ toEnglish: mocks.toEnglish }));
 vi.mock("@/lib/sarvam/tts", () => ({ speak: mocks.speak }));
 
 process.env.SESSION_SECRET = "test-secret-that-is-at-least-32-chars";
@@ -49,7 +50,7 @@ describe("a voice turn", () => {
     const floor = open<Session>("deal", s.token)!.deal.floor;
     expect(JSON.stringify(s)).not.toContain(String(floor));
 
-    mocks.transcribe.mockResolvedValue("साढ़े तीन हज़ार दूंगा");
+    mocks.transcribe.mockResolvedValue({ text: "साढ़े तीन हज़ार दूंगा", english: null });
     mocks.readIntent.mockResolvedValue({ intent: "offer", tactic: "none", offer: 3500 });
     mocks.phrase.mockImplementation(async (d: { price: number; isFinal: boolean }) => `चलिए ₹${d.price} कर देते हैं।${d.isFinal ? " यह final है।" : ""}`);
     const r = await (await say(s.token, { audio: new Blob(["x"], { type: "audio/webm" }) })).json();
@@ -102,9 +103,31 @@ describe("a voice turn", () => {
     expect(x.reply).toBe(y.reply);
   });
 
+  it("bargains in Tamil, taking the price from the English hearing", async () => {
+    const s = await (await start({ lang: "ta" })).json();
+    expect(s.reply).toMatch(/[\u0b80-\u0bff]/);
+    mocks.transcribe.mockResolvedValue({ text: "மூவாயிரத்து ஐநூறு தரேன்", english: "I will give ₹3500." });
+    mocks.readIntent.mockResolvedValue({ intent: "offer", tactic: "none", offer: 3500 });
+    mocks.phrase.mockRejectedValue(new Error("down"));
+    const r = await (await say(s.token, { audio: new Blob(["x"]) })).json();
+    expect(r.transcript).toContain("மூவாயிரத்து");
+    expect(open<Session>("deal", r.token)!.deal.lastOffer).toBe(3500);
+    expect(r.reply).toMatch(/[\u0b80-\u0bff]/);
+  });
+
+  it("asks again when a translated price differs from what the model read", async () => {
+    const s = await (await start({ lang: "bn" })).json();
+    mocks.toEnglish.mockResolvedValue("Give it for ₹3600.");
+    mocks.readIntent.mockResolvedValue({ intent: "offer", tactic: "none", offer: 3500 });
+    mocks.phrase.mockRejectedValue(new Error("down"));
+    const r = await (await say(s.token, { text: "সাড়ে তিন হাজারে দিন" })).json();
+    expect(r.action).toBe("clarify");
+    expect(open<Session>("deal", r.token)!.deal.lastOffer).toBeNull();
+  });
+
   it("does not spend a round on silence", async () => {
     const s = await (await start()).json();
-    mocks.transcribe.mockResolvedValue("");
+    mocks.transcribe.mockResolvedValue({ text: "", english: null });
     expect(await (await say(s.token, { audio: new Blob(["x"]) })).json()).toMatchObject({ heard: false });
   });
 

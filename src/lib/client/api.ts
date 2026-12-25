@@ -13,6 +13,8 @@ export interface TurnReply extends SessionReply {
   debug: { intent: string; tactic: string; intentBy: string; replyBy: string; rejected: string | null; guessed: boolean };
   ms: { stt: number | null; intent: number | null; engine: number | null; phrase: number | null };
 }
+/** What a photo or a spoken sentence told us. The user checks it before using it. */
+export interface Filled { item: string | null; quoted: number | null; target: number | null; text?: string }
 export interface ReadReply { bluff: number | null; tactic: string | null; hint: Hint; ms: number | null }
 
 export const ERRORS: Record<string, string> = {
@@ -27,6 +29,8 @@ export const ERRORS: Record<string, string> = {
   not_configured: "Voice is not set up on this server. Typing still works.",
   busy: "The voice service is busy. Try again, or type below.",
   bad_file: "Use a JPG, PNG or PDF of the bill.",
+  bad_photo: "We could not open that photo. Try another one, or type the details.",
+  nothing_found: "I could not find an item or a price. Try again, or type the details.",
   unreadable: "We could not read that bill. Try a clearer photo, or type the details.",
   network: "The connection dropped. Try again.",
   no_voice: "Voice could not play, so please read the reply.",

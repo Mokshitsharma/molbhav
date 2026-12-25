@@ -1,10 +1,12 @@
 import { decide, publicView } from "@/lib/engine/engine";
-import { heuristicIntent, toMove, type RawIntent } from "@/lib/engine/interpret";
+import { heuristicIntent, understand, type RawIntent } from "@/lib/engine/interpret";
 import { recordTurn } from "@/lib/engine/score";
+import { isRegional } from "@/lib/engine/languages";
 import { checkReply, templateReply } from "@/lib/engine/reply";
 import { phrase, readIntent } from "@/lib/sarvam/chat";
 import { hasKey } from "@/lib/sarvam/client";
 import { transcribe } from "@/lib/sarvam/stt";
+import { toEnglish } from "@/lib/sarvam/translate";
 import { fail, limited, sarvamFailure } from "@/lib/server/http";
 import type { Decision } from "@/lib/engine/types";
 import { SESSION_TTL, SPEECH_TTL, type Session, type SpeechTicket } from "@/lib/server/session";
@@ -38,27 +40,32 @@ export async function POST(req: Request) {
 
   // 1. What did the buyer say?
   let transcript: string;
+  let english: string | null = null;
   const audio = form.get("audio");
   const typed = form.get("text");
   if (audio instanceof Blob) {
     if (audio.size > MAX_AUDIO) return fail("too_large");
     if (!hasKey()) return fail("not_configured");
     try {
-      transcript = await timed("stt", () => transcribe(audio, session.lang, session.deal.item));
+      ({ text: transcript, english } = await timed("stt", () => transcribe(audio, session.lang, session.deal.item)));
     } catch (e) {
       return fail(sarvamFailure("stt", e));
     }
     if (!transcript) return Response.json({ heard: false, ms });
   } else if (typeof typed === "string" && typed.trim()) {
     transcript = typed.trim();
+    if (isRegional(session.lang)) english = await toEnglish(transcript.slice(0, MAX_TEXT), session.lang).catch((e) => { sarvamFailure("translate", e); return null; });
   } else return fail("bad_request");
   transcript = transcript.slice(0, MAX_TEXT);
+
+  english = english?.slice(0, MAX_TEXT) || null;
+  const rules = () => heuristicIntent(english ?? transcript);
 
   // 2. What did they mean? Keyword rules guess at once, so the reply can be
   // worded while the model reads the line. Rules also take over if it fails.
   const recent = [...session.recent, { who: "buyer" as const, text: transcript }].slice(-5);
   const word = (d: Decision) => phrase(d, { ...session, recent }, session.deal.shopkeeperId);
-  const guess = decide(session.deal, toMove(transcript, heuristicIntent(transcript), session.deal)).decision;
+  const guess = decide(session.deal, understand(transcript, english, rules(), session.deal)).decision;
   const early = word(guess);
   early.catch(() => {});
   let raw: RawIntent;
@@ -67,17 +74,17 @@ export async function POST(req: Request) {
     raw = await timed("intent", () => readIntent(transcript, session));
   } catch (e) {
     sarvamFailure("intent", e);
-    raw = heuristicIntent(transcript);
+    raw = rules();
     intentBy = "rules";
   }
 
   // 3. The engine alone sets the price.
-  const move = toMove(transcript, raw, session.deal);
+  const move = understand(transcript, english, raw, session.deal);
   const { state, decision } = await timed("engine", () => decide(session.deal, move));
 
   // 4. The model phrases it; the check rejects any other price.
   const guessed = JSON.stringify(guess) === JSON.stringify(decision);
-  let reply = templateReply(decision, session.lang);
+  let reply = templateReply(decision, session.lang, state.shopkeeperId);
   let replyBy: "model" | "template" = "template";
   let rejected: string | null = null;
   try {

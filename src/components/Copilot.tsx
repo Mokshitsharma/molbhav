@@ -5,9 +5,13 @@ import { codeOf, errorText, post, warmUp } from "@/lib/client/api";
 import { logReal } from "@/lib/client/history";
 import type { Player } from "@/lib/client/player";
 import { startRecording, type Recording } from "@/lib/client/recorder";
+import { isRegional, type Language } from "@/lib/engine/languages";
+import native from "@/lib/engine/native-lines.json";
 import type { CopilotMove } from "@/lib/engine/copilot";
 import { formatRupees } from "@/lib/engine/numbers";
 import type { FromBill } from "./BillFlow";
+import { LanguagePicker } from "./LanguagePicker";
+import { QuickFill } from "./QuickFill";
 import { Frame } from "./ui";
 
 interface Advice { state: "ok"; token: string; speech: string; move: CopilotMove; current: number; lastOffer: number | null; heard?: string; tactic: string | null }
@@ -24,7 +28,8 @@ const ANSWER: Record<string, string> = {
 };
 const num = (s: string) => Number(s.replace(/\D/g, "").slice(0, 8));
 
-export function Copilot({ from, player, onBack }: { from: FromBill | null; player: Player; onBack: () => void }) {
+export function Copilot({ from, startLang, player, onBack }: { from: FromBill | null; startLang: Language; player: Player; onBack: () => void }) {
+  const [lang, setLang] = useState(startLang);
   const [item, setItem] = useState(from?.item ?? "");
   const [quoted, setQuoted] = useState(from ? String(from.askingPrice) : "");
   const [target, setTarget] = useState(from ? String(from.targetPrice) : "");
@@ -108,9 +113,11 @@ export function Copilot({ from, player, onBack }: { from: FromBill | null; playe
   if (!advice) {
     return (
       <Frame scroll>
-        <form className="flex flex-1 flex-col gap-4 px-5 pt-5 pb-8" onSubmit={(e) => { e.preventDefault(); if (!problem && agreed) { player.unlock(); void send((f) => f.set("setup", JSON.stringify({ item: item.trim(), quoted: q, target: t, max: m }))); } }}>
+        <form className="flex flex-1 flex-col gap-4 px-5 pt-5 pb-8" onSubmit={(e) => { e.preventDefault(); if (!problem && agreed) { player.unlock(); void send((f) => f.set("setup", JSON.stringify({ item: item.trim(), quoted: q, target: t, max: m, lang }))); } }}>
           <h1 className="font-display text-3xl leading-tight font-extrabold">Help me at the shop</h1>
           <p className="text-ink/80">After the shopkeeper speaks, you get one line to say back. It never goes above your maximum.</p>
+          <LanguagePicker value={lang} onChange={setLang} />
+          <QuickFill lang={lang} onFill={(f) => { if (f.item) setItem(f.item); if (f.quoted) setQuoted(String(f.quoted)); if (f.target) setTarget(String(f.target)); }} />
           <div className="grid grid-cols-3 gap-3 text-sm font-semibold">
             <label className="col-span-3">Item<input className="field" value={item} maxLength={80} onChange={(e) => setItem(e.target.value)} /></label>
             <label>Quoted (₹)<input className="field" inputMode="numeric" value={quoted} onChange={(e) => setQuoted(e.target.value.replace(/\D/g, ""))} /></label>
@@ -119,7 +126,7 @@ export function Copilot({ from, player, onBack }: { from: FromBill | null; playe
           </div>
           <div className="rounded-xl border-[3px] border-chilli bg-white px-4 py-3">
             <p className="font-display text-xl font-bold">Ask the shopkeeper before listening</p>
-            <p className="mt-1 text-sm">Say: &ldquo;भैया, phone से बात समझने में help ले रहे हैं, ठीक है?&rdquo; The phone listens only when you tap. The clip goes to Sarvam AI to be written down. This app does not store it.</p>
+            <p className="mt-1 text-sm">Say: &ldquo;{isRegional(lang) ? native[lang].f.consent : lang === "en" ? "I am using my phone to help me understand our talk. Is that okay?" : "भैया, phone से बात समझने में help ले रहे हैं, ठीक है?"}&rdquo; The phone listens only when you tap. The clip goes to Sarvam AI to be written down. This app does not store it.</p>
             <label className="mt-2 flex items-start gap-3 font-semibold"><input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-1 size-5 accent-[#b3203a]" />I will ask first, and use typing if they say no.</label>
           </div>
           <button disabled={Boolean(problem) || !agreed || phase !== "idle"} className="btn py-4 text-xl">{phase === "thinking" ? "Getting your first line…" : "Start"}</button>

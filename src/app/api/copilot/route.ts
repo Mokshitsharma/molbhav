@@ -1,11 +1,14 @@
 import { z } from "zod";
 import { copilotMove, heardPrice, honestLine, type CopilotState } from "@/lib/engine/copilot";
+import { isRegional, LANGUAGES, type Language } from "@/lib/engine/languages";
 import { MAX_PRICE, MIN_PRICE } from "@/lib/engine/engine";
+import { hearingsDiffer } from "@/lib/engine/interpret";
 import { parseAmounts } from "@/lib/engine/numbers";
 import { copilotLine } from "@/lib/sarvam/chat";
 import { hasKey } from "@/lib/sarvam/client";
 import { readSeller, type Reading } from "@/lib/sarvam/prism";
 import { transcribe } from "@/lib/sarvam/stt";
+import { fromEnglish, toEnglish } from "@/lib/sarvam/translate";
 import { fail, limited, sarvamFailure } from "@/lib/server/http";
 import { SESSION_TTL, SPEECH_TTL, type SpeechTicket } from "@/lib/server/session";
 import { open, seal } from "@/lib/server/token";
@@ -14,16 +17,20 @@ export const maxDuration = 30;
 const MAX_AUDIO = 2 * 1024 * 1024;
 
 const setup = z
-  .object({ item: z.string().trim().min(1).max(80), quoted: z.number().int().min(MIN_PRICE).max(MAX_PRICE), target: z.number().int().min(1), max: z.number().int().min(1) })
+  .object({ item: z.string().trim().min(1).max(80), quoted: z.number().int().min(MIN_PRICE).max(MAX_PRICE), target: z.number().int().min(1), max: z.number().int().min(1), lang: z.enum(LANGUAGES).default("hinglish") })
   .refine((s) => s.target <= s.max && s.max <= s.quoted && s.target < s.quoted);
 
 /** The move for the state we are in, worded and ready to say. */
 async function advise(s: CopilotState, reading: Reading | null) {
   const move = copilotMove(s);
+  const lang = s.lang ?? "hinglish";
+  // Honesty is checked in English first. Only a line that passed is translated.
+  const draft: Language = isRegional(lang) ? "en" : lang;
   let line = move.line;
+  let spoken: Language = draft;
   if (move.action !== "walk") {
     try {
-      const said = await copilotLine(move, s);
+      const said = await copilotLine(move, s, draft);
       const amounts = parseAmounts(said, { strict: true });
       const ok = said.length > 0 && said.length <= 140 && honestLine(said, move, s.max) && amounts.length > 0 && amounts.every((a) => a.value === move.price);
       if (ok) line = said;
@@ -31,8 +38,16 @@ async function advise(s: CopilotState, reading: Reading | null) {
       sarvamFailure("copilot-line", e);
     }
   }
+  if (isRegional(lang)) {
+    try {
+      line = await fromEnglish(line, lang);
+      spoken = lang;
+    } catch (e) {
+      sarvamFailure("translate", e);
+    }
+  }
   const next: CopilotState = { ...s, suggested: move.action === "offer" ? move.price : null, openers: s.openers + 1 };
-  const ticket: SpeechTicket = { text: line, keeper: "whisper", lang: "hinglish" };
+  const ticket: SpeechTicket = { text: line, keeper: "whisper", lang: spoken };
   return {
     token: seal("copilot", next, SESSION_TTL), speech: seal("speech", ticket, SPEECH_TTL),
     move: { ...move, line }, current: s.current, lastOffer: s.lastOffer,
@@ -60,19 +75,24 @@ export async function POST(req: Request) {
   if (!s) return fail("expired");
   if (form.get("used") === "yes" && s.suggested !== null) s.lastOffer = Math.max(s.lastOffer ?? 0, s.suggested);
 
+  const lang = s.lang ?? "hinglish";
   let text = "";
+  let english: string | null = null;
   const audio = form.get("audio");
   const typed = form.get("text");
   if (audio instanceof Blob) {
     if (audio.size > MAX_AUDIO) return fail("too_large");
     if (!hasKey()) return fail("not_configured");
     try {
-      text = await transcribe(audio, "hinglish", s.item);
+      ({ text, english } = await transcribe(audio, lang, s.item));
     } catch (e) {
       return fail(sarvamFailure("stt", e));
     }
     if (!text) return Response.json({ state: "silence" });
-  } else if (typeof typed === "string") text = typed.trim();
+  } else if (typeof typed === "string") {
+    text = typed.trim();
+    if (text && isRegional(lang)) english = await toEnglish(text.slice(0, 300), lang).catch(() => null);
+  }
   text = text.slice(0, 300);
 
   // A price the user confirmed by hand always wins over what was heard.
@@ -81,7 +101,7 @@ export async function POST(req: Request) {
   if (Number.isInteger(fixed) && fixed >= 1 && fixed <= MAX_PRICE) price = fixed;
   else {
     if (!text) return fail("bad_request");
-    const heard = heardPrice(text, s);
+    const heard = english && hearingsDiffer(text, english) ? "unclear" : heardPrice(english ?? text, s);
     if (heard === "unclear") return Response.json({ state: "confirm", heard: text, token: seal("copilot", s, SESSION_TTL) });
     price = heard;
   }

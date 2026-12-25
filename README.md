@@ -1,6 +1,6 @@
 # MolBhav (मोलभाव)
 
-**Practise the bargain before you pay.** A voice bargaining coach for Indian shoppers, built on Sarvam AI for the Sarvam Year-End Hackathon, track: Save More Money.
+**Practise the bargain before you pay.** A voice bargaining coach for Indian shoppers in 10 Indian languages, Hinglish and English, built on Sarvam AI for the Sarvam Year-End Hackathon, track: Save More Money.
 
 Try it: https://molbhav-six.vercel.app (no login; tap **Bargain now** and speak)
 
@@ -8,11 +8,12 @@ Shopkeepers say "final price" all the time. Often it is not final. MolBhav lets 
 
 ## What it does
 
-1. **Bargain by voice** with one of three shopkeepers in Hindi, Hinglish or English. You can interrupt them. A bluff meter wakes up when they say "final".
+1. **Bargain by voice** with one of three shopkeepers in Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, Hinglish or English. You can interrupt them. A bluff meter wakes up when they say "final".
 2. **Get a scorecard**: price reached, bluffs caught and missed, best line, biggest mistake, and a better line. Try again and compare.
 3. **Check a bill**: photograph a quote. It finds add-on charges and checks the adding up, then gives you three things to say. You confirm every number.
 4. **At the shop now**: with the shopkeeper's permission, tap to hear their line and get one line to say back. It never goes above your maximum and never suggests a lie.
-5. **Strategy Lab**: 7,500 simulated bargains that compare five ways to bargain.
+5. **Skip the typing**: say "saree, he wants 2,000, I want it for 1,500" in your language, or photograph the price tag, and the form fills itself. You check it before you start.
+6. **Strategy Lab**: 7,500 simulated bargains that compare five ways to bargain.
 
 ## How it works
 
@@ -26,18 +27,35 @@ flowchart LR
   F -->|same price| G[Bulbul v4 Flash<br/>speaks]
   F -->|any other price| H[Template line] --> G
   D -.-> P[Sarvam Prism<br/>is this final a bluff?]
+  B -.->|9 languages: second hearing<br/>in English| D
+  T[One spoken sentence] --> U[Dictate] --> W[Item, their price,<br/>your price]
+  X[Price tag photo] --> Y[Gemma 4 on Token Factory] --> W
+  W --> D
   I[Bill photo or PDF] --> J[Document AI Extract] --> K[Bill checks in TypeScript]
 ```
 
 **Models never set a price.** The engine in `src/lib/engine` does all the arithmetic. If a reply contains another price, it is thrown away for a template.
 
-| Sarvam product | Used for |
-|---|---|
-| Saaras `saaras:v4` | Hears the buyer and, in the shop, the shopkeeper. Code-mix mode for Hinglish |
-| `sarvam-105b-conversations` | Labels what the buyer meant as checked JSON, and words the engine's decision |
-| Bulbul `bulbul:v4-flash` | Streams three shopkeeper voices and the earphone voice |
-| Prism `sarvam-prism` | Estimates if a "final" is a bluff, and names the pressure being used |
-| Document AI Extract | Reads bills and quotes from a photo or PDF |
+Eight Sarvam products, each doing one job:
+
+| Sarvam product | Used for | Code |
+|---|---|---|
+| Saaras `saaras:v4` | Hears the buyer and, in the shop, the shopkeeper. Code-mix mode for Hinglish | [stt.ts](src/lib/sarvam/stt.ts) |
+| Sarvam 105B `sarvam-105b-conversations` | Labels what the buyer meant as checked JSON, and words the engine's decision in the buyer's language | [chat.ts](src/lib/sarvam/chat.ts) |
+| Bulbul `bulbul:v4-flash` | Streams three shopkeeper voices and the earphone voice, with local voices where Bulbul has them | [tts.ts](src/lib/sarvam/tts.ts) |
+| Prism `sarvam-prism` | Estimates if a "final" is a bluff, and names the pressure being used | [prism.ts](src/lib/sarvam/prism.ts) |
+| Document AI Extract | Reads bills and quotes from a photo or PDF | [docai.ts](src/lib/sarvam/docai.ts) |
+| Token Factory `gemma4` | Reads a price tag photo. Also takes over within the same turn when 105B is down or slow | [chat.ts](src/lib/sarvam/chat.ts) |
+| Dictate | Turns one spoken sentence into the item, their price and your price | [dictate.ts](src/lib/sarvam/dictate.ts) |
+| Mayura and Sarvam Translate | Reads typed lines, and puts hints and shop advice into the buyer's language | [translate.ts](src/lib/sarvam/translate.ts) |
+
+### Getting the price right in ten languages
+
+A wrong number is the worst mistake this app can make, and our number parser only reads Hindi and English. So in the other nine languages:
+
+- Saaras hears each clip twice, once in the buyer's language and once in English. The price must agree in both, and with what 105B understood. If not, the shopkeeper asks "did you say...?"
+- Translated text never decides a price alone. In our first test Mayura changed "साढ़े तीन हज़ार" (3,500, written in words) in five of the nine languages, in four of them to 3,600. Prices now travel as digits, and a translation that changes one is thrown away.
+- A reply with a price in words is rejected too, because the code cannot check it.
 
 ## Results
 
@@ -61,17 +79,27 @@ It catches 94% of bluffs but recognises only 37% of honest finals, so it leans t
 |---|---|
 | Intent correct | 78/80 (keyword rules get intent and amount right in 71/80) |
 | Offer amount correct | 77/80 |
-| Replies used as the model wrote them | 75/79 |
-| Replies replaced by a template | 4, of which 2 had a wrong price |
+| Replies used as the model wrote them | 76/79 |
+| Replies replaced by a template | 3, of which 2 had a wrong price |
 | Wrong price shown, floor broken, or price rose | 0 |
 
 One line it misread: "sava do hazaar" (2,250) was heard as 2,500. When the model and our own number parser disagree, the shopkeeper asks "did you say...?" instead of guessing.
 
+**Nine more languages** (`npm run eval:languages`), 54 spoken lines, 6 in each language, through the full chain of live models:
+
+| Check | Result |
+|---|---|
+| Intent correct | 54/54 |
+| Price correct, spoken as words | 54/54 |
+| Replies used as the model wrote them | 53/54 (one left out the price, so a template was used) |
+
+The speech came from Bulbul voices and the lines were written by Sarvam 105B, so this is clean audio, not a test with real speakers. Native speakers have not reviewed the wording yet. The bluff meter was only tested in Hinglish.
+
 **Voice delay**, from your last word to the shopkeeper's reply, on the hosted site in Chrome on a laptop with recorded clips (25 Dec): median 1.5 s, slowest 2.3 s over 10 measured turns. The first version took about 2.9 s, because it waited 1.5 s in silence before it started. Four of the 10 turns had a 0.7 s hesitation inside the price ("तीन हज़ार… पाँच सौ"). In four other turns with that clip, two hosted and two local, we checked the text and the price was read as 3,500 every time. The Wi-Fi dropped during two more turns, which are not in these figures: a second connection got both answers after about 3 s. Phones on mobile data are not measured yet.
 
-**Load** (`npm run load`, one server process on a laptop, with Sarvam replaced by a local stand-in that answers after similar delays): 400 people bargaining at once, no errors, p95 0.80 s from sending a clip to the first byte of the reply audio. Above that, results on this laptop were uneven: 500 passed once and failed once. Real capacity also depends on Sarvam's rate limits, which this test does not touch.
+**Load** (`npm run load`, one server process on a laptop, with Sarvam replaced by a local stand-in that answers after similar delays): 400 people bargaining at once, twice, no errors, p95 1.44 s from sending a clip to the first byte of the reply audio. Above that, an earlier run on this laptop was uneven: 500 passed once and failed once. Real capacity also depends on Sarvam's rate limits, which this test does not touch.
 
-**Sarvam down** (same test, every call failing, 200 people typing): all 233 lines still got a correct template reply, p95 0.06 s. The app tried Sarvam once in those 10 seconds instead of making everyone wait. Voice needs Sarvam, so the page then offers typing and a recorded demo.
+**Sarvam down** (same test, every call failing, 200 people typing): all 237 lines still got a correct template reply, p95 0.03 s. The app tried each of the two models once in those 10 seconds instead of making everyone wait. Voice needs Sarvam, so the page then offers typing and a recorded demo.
 
 ## Built to be fast and to scale
 
@@ -84,6 +112,7 @@ One line it misread: "sava do hazaar" (2,250) was heard as 2,500. When the model
 | Thinking sound | If the reply is late, the shopkeeper says "हम्म…" |
 | Rescue connection | Phones change networks. If a turn hangs for 2.5 s, a second try races it over a separate connection. Audio has the same rescue |
 | Hedged request | If Saaras has not answered in 1.2 s, a second request races the first |
+| Backup model | If Sarvam 105B fails or takes over 3 s, Gemma 4 on the Token Factory does the same job in the same turn |
 | Circuit breaker | After 5 failures in a row a Sarvam service is skipped for 10 s, then tried once. At most 100 calls to each service at a time |
 | No shared state | No database and no sticky sessions, so any server can take any turn. The host adds servers as needed |
 
@@ -91,13 +120,14 @@ One line it misread: "sava do hazaar" (2,250) was heard as 2,500. When the model
 
 - Every voice you hear is AI-generated by Bulbul, and the screens say so.
 - The API key stays on the server. There is no database and no login. Your history stays in your browser.
-- Voice clips and bills go to Sarvam for processing. This app does not store them. Sarvam's documentation lists an 8-day retention window for Document AI.
+- Voice clips, photos and bills go to Sarvam for processing. This app does not store them. Sarvam's documentation lists an 8-day retention window for Document AI.
 - The hidden lowest price travels only inside an encrypted token, so the browser cannot read it.
 - Text inside a bill or a sentence is treated as data. It cannot change the engine's rules.
 - Requests are rate limited per visitor, and rounds, clip length and file size are capped.
 
 ## Limits
 
+- Hints explain themselves in English, and the menus are in English. The bargaining itself is in your language.
 - Practice savings are not real savings. Real purchases are what users report themselves.
 - The app does not know market prices. The target always comes from you.
 - Rate limits, cached audio and circuit breakers are kept in memory per server instance, so they are approximate.
@@ -116,5 +146,7 @@ One line it misread: "sava do hazaar" (2,250) was heard as 2,500. When the model
 | `npm run lab` | Strategy Lab. No key needed |
 | `npm run load` | Load and outage test. No key needed, run `npm run build` first |
 | `npm run smoke` | One live call to each model used in a turn |
+| `npm run eval:languages` | 54 spoken lines in nine languages against the live models |
+| `npm run native-lines` | Rewrites the backup lines for those languages |
 | `npm run eval` | 20 scripted negotiations against the live models |
 | `npm run eval:bluff` | The held-out bluff meter test |

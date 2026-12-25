@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
 import { codeOf, errorText, post, type Quote, type SessionReply } from "@/lib/client/api";
 import { Player } from "@/lib/client/player";
+import type { Language } from "@/lib/engine/languages";
 import type { FromBill } from "./BillFlow";
 import { Deal } from "./Deal";
 import { Landing, SAMPLE } from "./Landing";
@@ -13,7 +14,7 @@ const Demo = dynamic(() => import("./Demo").then((m) => m.Demo));
 const BillFlow = dynamic(() => import("./BillFlow").then((m) => m.BillFlow));
 const Copilot = dynamic(() => import("./Copilot").then((m) => m.Copilot));
 
-type Screen = { at: "landing" } | { at: "demo" } | { at: "bill" } | { at: "copilot"; from: FromBill | null } | { at: "deal"; first: SessionReply } | { at: "result"; token: string };
+type Screen = { at: "landing" } | { at: "demo" } | { at: "bill" } | { at: "copilot"; from: FromBill | null; lang: Language } | { at: "deal"; first: SessionReply } | { at: "result"; token: string };
 
 export function Shop() {
   const [screen, setScreen] = useState<Screen>({ at: "landing" });
@@ -45,17 +46,17 @@ export function Shop() {
   const home = () => setScreen({ at: "landing" });
   const demo = () => setScreen({ at: "demo" });
 
-  const shop = (from: FromBill | null) => {
+  const shop = (from: FromBill | null, lang = quote.lang) => {
     setPlayer((p) => p ?? new Player());
-    setScreen({ at: "copilot", from });
+    setScreen({ at: "copilot", from, lang });
   };
 
-  if (screen.at === "bill") return <BillFlow onPractice={(q) => start({ ...quote, ...q })} onShop={shop} onBack={home} />;
-  if (screen.at === "copilot" && player) return <Copilot from={screen.from} player={player} onBack={home} />;
+  if (screen.at === "bill") return <BillFlow onPractice={(q) => start({ ...quote, ...q })} onShop={(from) => shop(from)} onBack={home} />;
+  if (screen.at === "copilot" && player) return <Copilot from={screen.from} startLang={screen.lang} player={player} onBack={home} />;
   if (screen.at === "demo") return <Demo onStart={() => start(SAMPLE)} onBack={home} />;
   if (screen.at === "deal" && player) {
     return <Deal key={screen.first.token} first={screen.first} player={player} onQuit={home} onDemo={demo} onClosed={(token) => setScreen({ at: "result", token })} />;
   }
   if (screen.at === "result") return <Result token={screen.token} item={quote.item} keeper={quote.shopkeeperId} onRetry={() => start(quote)} onChange={home} />;
-  return <Landing initial={quote} starting={starting} error={error} onStart={start} onDemo={demo} onBill={() => setScreen({ at: "bill" })} onShop={() => shop(null)} />;
+  return <Landing initial={quote} starting={starting} error={error} onStart={start} onDemo={demo} onBill={() => setScreen({ at: "bill" })} onShop={(lang) => shop(null, lang)} />;
 }

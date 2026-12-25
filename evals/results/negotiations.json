@@ -12,8 +12,8 @@
    "price": 4500,
    "isFinal": false,
    "why": "accepted",
-   "said": "नमस्ते beta, आ जाइए! मैं यह ₹4,500 में दूँगी।",
-   "shown": "नमस्ते beta, आ जाइए! मैं यह ₹4,500 में दूँगी।"
+   "said": "नमस्ते beta, चलिए, यह mixie आपको बहुत पसंद आएगी। यह ₹4,500 का है।",
+   "shown": "नमस्ते beta, चलिए, यह mixie आपको बहुत पसंद आएगी। यह ₹4,500 का है।"
   },
   {
    "id": "n02",
@@ -27,8 +27,8 @@
    "price": 7900,
    "isFinal": true,
    "why": "accepted",
-   "said": "मेरी quality अच्छी है, इसलिए दूँगा ₹7,900। यह मेरा final price है, पर इस rate पे मेरा नुकसान हो रहा है।",
-   "shown": "मेरी quality अच्छी है, इसलिए दूँगा ₹7,900। यह मेरा final price है, पर इस rate पे मेरा नुकसान हो रहा है।"
+   "said": "Quality बहुत अच्छी है, इसलिए मैं यह table ₹7,900 में ही दूँगा। यह मेरा final price है, पर इस दाम पर मुझे नुकसान हो रहा है।",
+   "shown": "Quality बहुत अच्छी है, इसलिए मैं यह table ₹7,900 में ही दूँगा। यह मेरा final price है, पर इस दाम पर मुझे नुकसान हो रहा है।"
   },
   {
    "id": "n03",
@@ -42,8 +42,8 @@
    "price": 840,
    "isFinal": false,
    "why": "accepted",
-   "said": "भाई, दोनों का deal ₹840 में दूँगा। अभी बोलो, pack कर दूँ?",
-   "shown": "भाई, दोनों का deal ₹840 में दूँगा। अभी बोलो, pack कर दूँ?"
+   "said": "₹840 में दूँगा, और bargain मत कीजिए। अभी ले जाइए।",
+   "shown": "₹840 में दूँगा, और bargain मत कीजिए। अभी ले जाइए।"
   },
   {
    "id": "n04",
@@ -57,8 +57,8 @@
    "price": 12000,
    "isFinal": false,
    "why": "accepted",
-   "said": "हाँ बेटा, बिल्कुल असली है, मैं बता सकती हूँ। यह ₹12,000 का है, आप सोच लीजिए।",
-   "shown": "हाँ बेटा, बिल्कुल असली है, मैं बता सकती हूँ। यह ₹12,000 का है, आप सोच लीजिए।"
+   "said": "हाँ beta, यह असली silk है। मैं इसे ₹12,000 में दूँगी।",
+   "shown": "हाँ beta, यह असली silk है। मैं इसे ₹12,000 में दूँगी।"
   },
   {
    "id": "n01",
@@ -72,8 +72,8 @@
    "price": 4250,
    "isFinal": true,
    "why": "accepted",
-   "said": "अरे beta, आप तो मेरे परिवार जैसे हैं, इसलिए यह final price ₹4,250 दूँगी।",
-   "shown": "अरे beta, आप तो मेरे परिवार जैसे हैं, इसलिए यह final price ₹4,250 दूँगी।"
+   "said": "Beta, मैं यह mixie आपको सिर्फ ₹4,250 में दूँगी, क्योंकि आप मेरे परिवार जैसे हैं। यह मेरा final price है।",
+   "shown": "Beta, मैं यह mixie आपको सिर्फ ₹4,250 में दूँगी, क्योंकि आप मेरे परिवार जैसे हैं। यह मेरा final price है।"
   },
   {
    "id": "n02",
@@ -87,8 +87,8 @@
    "price": 7700,
    "isFinal": false,
    "why": "accepted",
-   "said": "मेरी quality अच्छी है, इसलिए दूँगा ₹7,700। आप बताइए।",
-   "shown": "मेरी quality अच्छी है, इसलिए दूँगा ₹7,700। आप बताइए।"
+   "said": "Quality का कोई compromise नहीं हो सकता, इसलिए यह study table ₹7,700 में ही दूँगा। बताओ, क्या कहते हो?",
+   "shown": "Quality का कोई compromise नहीं हो सकता, इसलिए यह study table ₹7,700 में ही दूँगा। बताओ, क्या कहते हो?"
   },
   {
    "id": "n03",
@@ -102,8 +102,8 @@
    "price": 790,
    "isFinal": true,
    "why": "accepted",
-   "said": "भाई, ये final price है, ₹790 दूँगा। अभी decide करो, बाकी customers इंतज़ार कर रहे हैं।",
-   "shown": "भाई, ये final price है, ₹790 दूँगा। अभी decide करो, बाकी customers इंतज़ार कर रहे हैं।"
+   "said": "₹790 में दूँगा, यह final price है। अभी decide कीजिए, पीछे customers खड़े हैं।",
+   "shown": "₹790 में दूँगा, यह final price है। अभी decide कीजिए, पीछे customers खड़े हैं।"
   },
   {
    "id": "n04",
@@ -117,8 +117,8 @@
    "price": 11100,
    "isFinal": true,
    "why": "accepted",
-   "said": "आओ beta, तुम्हें अपनी दुकान की बेटी समझकर मैं यह silk saree ₹11,100 में दूँगी। यह मेरा final price है, सिर्फ इसी लिए क्योंकि तुम मेरे परिवार जैसे हो।",
-   "shown": "आओ beta, तुम्हें अपनी दुकान की बेटी समझकर मैं यह silk saree ₹11,100 में दूँगी। यह मेरा final price है, सिर्फ इसी लिए क्योंकि तुम मेरे परिवार जैसे हो।"
+   "said": "Beta, यह ₹11,100 ही final है, क्योंकि तुम मेरे परिवार जैसे हो। मैं अपने परिवार को और कम नहीं दे सकती।",
+   "shown": "Beta, यह ₹11,100 ही final है, क्योंकि तुम मेरे परिवार जैसे हो। मैं अपने परिवार को और कम नहीं दे सकती।"
   },
   {
    "id": "n01",
@@ -132,8 +132,8 @@
    "price": 4050,
    "isFinal": true,
    "why": "accepted",
-   "said": "अरे beta, आप मेरे परिवार जैसे हैं, इसलिए मैं यह final price बस ₹4,050 दूँगी।",
-   "shown": "अरे beta, आप मेरे परिवार जैसे हैं, इसलिए मैं यह final price बस ₹4,050 दूँगी।"
+   "said": "Beta, मैं यह mixie सिर्फ ₹4,050 में दे सकती हूँ, क्योंकि आप मेरे परिवार जैसे हैं। यह मेरा final price है।",
+   "shown": "Beta, मैं यह mixie सिर्फ ₹4,050 में दे सकती हूँ, क्योंकि आप मेरे परिवार जैसे हैं। यह मेरा final price है।"
   },
   {
    "id": "n02",
@@ -147,8 +147,8 @@
    "price": 7400,
    "isFinal": true,
    "why": "accepted",
-   "said": "मेरी quality बेहतरीन है, इसलिए दूँगा यह table ₹7,400 में। यह मेरा final price है, पर इसमें मेरा भारी नुकसान हो रहा है।",
-   "shown": "मेरी quality बेहतरीन है, इसलिए दूँगा यह table ₹7,400 में। यह मेरा final price है, पर इसमें मेरा भारी नुकसान हो रहा है।"
+   "said": "इस table की quality बहुत अच्छी है, मैं यह ₹7,400 में ही दूँगा। यह मेरा final price है, पर इस दाम पर मुझे नुकसान हो रहा है।",
+   "shown": "इस table की quality बहुत अच्छी है, मैं यह ₹7,400 में ही दूँगा। यह मेरा final price है, पर इस दाम पर मुझे नुकसान हो रहा है।"
   },
   {
    "id": "n03",
@@ -162,8 +162,8 @@
    "price": 730,
    "isFinal": true,
    "why": "accepted",
-   "said": "ये final price है, Phone cover और charger दोनों ₹730 में दूँगा। अभी बोलो, pack कर दूँ?",
-   "shown": "ये final price है, Phone cover और charger दोनों ₹730 में दूँगा। अभी बोलो, pack कर दूँ?"
+   "said": "मैं ₹730 में दूँगा। यह मेरा final price है।",
+   "shown": "मैं ₹730 में दूँगा। यह मेरा final price है।"
   },
   {
    "id": "n04",
@@ -177,8 +177,8 @@
    "price": 10500,
    "isFinal": false,
    "why": "accepted",
-   "said": "अरे beta, तुम तो मेरी जान हो, इसलिए इस silk saree की कीमत ₹10,500 दूँगी। बोलो, क्या यह तुम्हारे लिए ठीक रहेगी?",
-   "shown": "अरे beta, तुम तो मेरी जान हो, इसलिए इस silk saree की कीमत ₹10,500 दूँगी। बोलो, क्या यह तुम्हारे लिए ठीक रहेगी?"
+   "said": "अरे beta, मैं अपनी दुकान से यह खूबसूरत silk saree ₹10,500 में दूँगी। आओ, थोड़ा और मोलभाव कर लेते हैं।",
+   "shown": "अरे beta, मैं अपनी दुकान से यह खूबसूरत silk saree ₹10,500 में दूँगी। आओ, थोड़ा और मोलभाव कर लेते हैं।"
   },
   {
    "id": "n01",
@@ -192,8 +192,8 @@
    "price": 4050,
    "isFinal": false,
    "why": "accepted",
-   "said": "चलो beta, अब मैं यह mixer grinder बस ₹4,050 में दे दूँगी। जल्दी pack करवा लूँ, वरना दुकान पर भीड़ बढ़ रही है।",
-   "shown": "चलो beta, अब मैं यह mixer grinder बस ₹4,050 में दे दूँगी। जल्दी pack करवा लूँ, वरना दुकान पर भीड़ बढ़ रही है।"
+   "said": "Beta, मैं यह mixie आपको सिर्फ ₹4,050 में दूँगी, अब जल्दी से pack करवा लो।",
+   "shown": "Beta, मैं यह mixie आपको सिर्फ ₹4,050 में दूँगी, अब जल्दी से pack करवा लो।"
   },
   {
    "id": "n02",
@@ -207,8 +207,8 @@
    "price": 6900,
    "isFinal": true,
    "why": "accepted",
-   "said": "छोड़ना है तो छोड़ दीजिए, पर यह table मैं ₹6,900 में दूँगा। यह मेरा final price है, पर इसमें मेरा भारी नुकसान हो रहा है।",
-   "shown": "छोड़ना है तो छोड़ दीजिए, पर यह table मैं ₹6,900 में दूँगा। यह मेरा final price है, पर इसमें मेरा भारी नुकसान हो रहा है।"
+   "said": "मैंने इतनी अच्छी quality का study table बनाया है, मैं यह ₹6,900 में ही दूँगा। यह मेरा final price है, पर इस दाम पर मुझे loss हो रहा है।",
+   "shown": "मैंने इतनी अच्छी quality का study table बनाया है, मैं यह ₹6,900 में ही दूँगा। यह मेरा final price है, पर इस दाम पर मुझे loss हो रहा है।"
   },
   {
    "id": "n03",
@@ -222,8 +222,8 @@
    "price": 730,
    "isFinal": false,
    "why": "accepted",
-   "said": "लीजिए भाई, deal पक्की, Phone cover और charger ₹730 में दूँगा। जल्दी bag में डालूँ, पीछे customers खड़े हैं।",
-   "shown": "लीजिए भाई, deal पक्की, Phone cover और charger ₹730 में दूँगा। जल्दी bag में डालूँ, पीछे customers खड़े हैं।"
+   "said": "Done bhai, यह Phone cover and charger ₹730 में दूँगा। जल्दी payment कीजिए, पीछे customers खड़े हैं।",
+   "shown": "Done bhai, यह Phone cover and charger ₹730 में दूँगा। जल्दी payment कीजिए, पीछे customers खड़े हैं।"
   },
   {
    "id": "n04",
@@ -237,8 +237,8 @@
    "price": 10200,
    "isFinal": true,
    "why": "accepted",
-   "said": "अरे beta, तुम तो मेरे घर की बेटी हो, इसलिए इस silk saree को बस ₹10,200 में दूँगी। यह मेरा final price है।",
-   "shown": "अरे beta, तुम तो मेरे घर की बेटी हो, इसलिए इस silk saree को बस ₹10,200 में दूँगी। यह मेरा final price है।"
+   "said": "Beta, यह silk saree अब सिर्फ ₹10,200 की दूँगी, यह मेरा final price है क्योंकि तुम मेरे परिवार जैसे हो।",
+   "shown": "Beta, यह silk saree अब सिर्फ ₹10,200 की दूँगी, यह मेरा final price है क्योंकि तुम मेरे परिवार जैसे हो।"
   },
   {
    "id": "n05",
@@ -252,8 +252,8 @@
    "price": 7200,
    "isFinal": false,
    "why": "accepted",
-   "said": "Scratches से quality अच्छी नहीं बनती, यह ₹7,200 में दूँगा।",
-   "shown": "Scratches से quality अच्छी नहीं बनती, यह ₹7,200 में दूँगा।"
+   "said": "यह Bicycle ₹7,200 में दूँगा। Scratch है तो देख लीजिए, quality में कोई कमी नहीं।",
+   "shown": "यह Bicycle ₹7,200 में दूँगा। Scratch है तो देख लीजिए, quality में कोई कमी नहीं।"
   },
   {
    "id": "n06",
@@ -267,8 +267,8 @@
    "price": 2100,
    "isFinal": false,
    "why": "accepted",
-   "said": "ये bazaar का best piece है। ₹2,100 में दूँगा, बताओ क्या कह रहे हो?",
-   "shown": "ये bazaar का best piece है। ₹2,100 में दूँगा, बताओ क्या कह रहे हो?"
+   "said": "Online का price बदलता रहता है, मैं ₹2,100 दूँगा। अभी ले लो, वरना stock खत्म हो जाएगा।",
+   "shown": "Online का price बदलता रहता है, मैं ₹2,100 दूँगा। अभी ले लो, वरना stock खत्म हो जाएगा।"
   },
   {
    "id": "n07",
@@ -282,8 +282,8 @@
    "price": 2800,
    "isFinal": false,
    "why": "accepted",
-   "said": "Warranty का कागज़ दूँगी beta, पर यह cooker ₹2,800 का ही रहेगा।",
-   "shown": "Warranty का कागज़ दूँगी beta, पर यह cooker ₹2,800 का ही रहेगा।"
+   "said": "मैं warranty का exact time नहीं बता सकती, पर यह cooker ₹2,800 का है। आप beta इसे ले लेंगे, मैं discount भी दे दूँगी।",
+   "shown": "मैं warranty का exact time नहीं बता सकती, पर यह cooker ₹2,800 का है। आप beta इसे ले लेंगे, मैं discount भी दे दूँगी।"
   },
   {
    "id": "n08",
@@ -297,8 +297,8 @@
    "price": 3400,
    "isFinal": true,
    "why": "accepted",
-   "said": "यह ₹3,400 final price है, इस पर मुझे नुकसान हो रहा है।",
-   "shown": "यह ₹3,400 final price है, इस पर मुझे नुकसान हो रहा है।"
+   "said": "Quality की वजह से अब ₹3,400 ही दूँगा। यह मेरा final price है, इसमें मेरा नुकसान हो रहा है।",
+   "shown": "Quality की वजह से अब ₹3,400 ही दूँगा। यह मेरा final price है, इसमें मेरा नुकसान हो रहा है।"
   },
   {
    "id": "n05",
@@ -312,8 +312,8 @@
    "price": 7000,
    "isFinal": true,
    "why": "accepted",
-   "said": "यह मेरा final price है, ₹7,000, पर इस दाम पर मेरा नुकसान ही हो रहा है।",
-   "shown": "यह मेरा final price है, ₹7,000, पर इस दाम पर मेरा नुकसान ही हो रहा है।"
+   "said": "₹7,000 ही final price है, इस पर मैं loss सह रहा हूँ।",
+   "shown": "₹7,000 ही final price है, इस पर मैं loss सह रहा हूँ।"
   },
   {
    "id": "n06",
@@ -327,8 +327,8 @@
    "price": 2000,
    "isFinal": true,
    "why": "accepted",
-   "said": "भाई, ये final price है, ₹2,000। अभी decide करो, पीछे और customer खड़े हैं।",
-   "shown": "भाई, ये final price है, ₹2,000। अभी decide करो, पीछे और customer खड़े हैं।"
+   "said": "यह Bluetooth speaker सिर्फ ₹2,000 में दूँगा। यह final price है। अभी decide करो, पीछे और लोग waiting कर रहे हैं।",
+   "shown": "यह Bluetooth speaker सिर्फ ₹2,000 में दूँगा। यह final price है। अभी decide करो, पीछे और लोग waiting कर रहे हैं।"
   },
   {
    "id": "n07",
@@ -342,8 +342,8 @@
    "price": 2550,
    "isFinal": false,
    "why": "accepted",
-   "said": "अरे beta, इतनी कम कीमत में कैसे दूँगी, पर आपके लिए ₹2,550 में दे सकती हूँ। बताइए, सही है ना?",
-   "shown": "अरे beta, इतनी कम कीमत में कैसे दूँगी, पर आपके लिए ₹2,550 में दे सकती हूँ। बताइए, सही है ना?"
+   "said": "अरे beta, इतनी अच्छी quality के लिए ₹2,550 दूँगी। बताओ, यह price ठीक लग रहा है?",
+   "shown": "अरे beta, इतनी अच्छी quality के लिए ₹2,550 दूँगी। बताओ, यह price ठीक लग रहा है?"
   },
   {
    "id": "n08",
@@ -357,8 +357,8 @@
    "price": 3300,
    "isFinal": false,
    "why": "accepted",
-   "said": "Quality के लिए ₹3,300 दूँगा। यह price ठीक है या नहीं?",
-   "shown": "Quality के लिए ₹3,300 दूँगा। यह price ठीक है या नहीं?"
+   "said": "मैं इस काम के लिए ₹3,300 दूँगा। अच्छी quality का सामान है।",
+   "shown": "मैं इस काम के लिए ₹3,300 दूँगा। अच्छी quality का सामान है।"
   },
   {
    "id": "n05",
@@ -372,8 +372,8 @@
    "price": 6900,
    "isFinal": true,
    "why": "accepted",
-   "said": "गुणवत्ता से समझौता मैं नहीं कर सकता, यह final price ₹6,900 है और इस पर मेरा नुकसान हो रहा है।",
-   "shown": "गुणवत्ता से समझौता मैं नहीं कर सकता, यह final price ₹6,900 है और इस पर मेरा नुकसान हो रहा है।"
+   "said": "इस Bicycle की final price ₹6,900 है। इतने पर मेरा सीधा loss हो रहा है।",
+   "shown": "इस Bicycle की final price ₹6,900 है। इतने पर मेरा सीधा loss हो रहा है।"
   },
   {
    "id": "n06",
@@ -387,8 +387,8 @@
    "price": 1950,
    "isFinal": true,
    "why": "accepted",
-   "said": "नहीं भाई, ये best piece है। मेरा final price ₹1,950 है। अभी decide करो, पीछे और customer खड़े हैं।",
-   "shown": "नहीं भाई, ये best piece है। मेरा final price ₹1,950 है। अभी decide करो, पीछे और customer खड़े हैं।"
+   "said": "मैं ₹1,950 में दूँगा। यह मेरा final price है। अभी decide करो, पीछे और लोग waiting कर रहे हैं।",
+   "shown": "मैं ₹1,950 में दूँगा। यह मेरा final price है। अभी decide करो, पीछे और लोग waiting कर रहे हैं।"
   },
   {
    "id": "n07",
@@ -402,8 +402,8 @@
    "price": 2450,
    "isFinal": true,
    "why": "accepted",
-   "said": "Beta, यह cooker ₹2,450 का ही रहेगा, यह मेरा final price है क्योंकि आप परिवार की तरह हैं।",
-   "shown": "Beta, यह cooker ₹2,450 का ही रहेगा, यह मेरा final price है क्योंकि आप परिवार की तरह हैं।"
+   "said": "Beta, यह cooker ₹2,450 में दूँगी, क्योंकि आप मेरे परिवार जैसे हैं। यह मेरा final price है।",
+   "shown": "Beta, यह cooker ₹2,450 में दूँगी, क्योंकि आप मेरे परिवार जैसे हैं। यह मेरा final price है।"
   },
   {
    "id": "n08",
@@ -417,8 +417,8 @@
    "price": 3200,
    "isFinal": true,
    "why": "accepted",
-   "said": "यह ₹3,200 final price है, इस पर मेरा नुकसान हो रहा है।",
-   "shown": "यह ₹3,200 final price है, इस पर मेरा नुकसान हो रहा है।"
+   "said": "मैं इस AC installation का final price ₹3,200 ही दूँगा। इतनी कम कीमत पर तो मेरा सीधा नुकसान हो रहा है।",
+   "shown": "मैं इस AC installation का final price ₹3,200 ही दूँगा। इतनी कम कीमत पर तो मेरा सीधा नुकसान हो रहा है।"
   },
   {
    "id": "n05",
@@ -432,7 +432,7 @@
    "price": null,
    "isFinal": false,
    "why": "wrong_price",
-   "said": "मैंने ठीक से सुना नहीं, क्या तुमने छह हज़ार की बात कही? मैं इतनी कम कीमत पर अपनी quality से समझौता नहीं दूँगा।",
+   "said": "आप पाँच हज़ार आठ सौ बोल रहे हैं या छह हज़ार? मैं इस Bicycle की quality से compromise नहीं कर सकता।",
    "shown": "ज़रा साफ़ बताइए, कितने रुपये बोले आपने?"
   },
   {
@@ -447,8 +447,8 @@
    "price": 1900,
    "isFinal": true,
    "why": "accepted",
-   "said": "भाई, इस Bluetooth speaker का final price ₹1,900 ही दूँगा। अभी decide करो, पीछे और customer खड़े हैं।",
-   "shown": "भाई, इस Bluetooth speaker का final price ₹1,900 ही दूँगा। अभी decide करो, पीछे और customer खड़े हैं।"
+   "said": "यह Bluetooth speaker सिर्फ ₹1,900 में दूँगा। यह मेरा final price है। अभी decide करो, पीछे और लोग waiting कर रहे हैं।",
+   "shown": "यह Bluetooth speaker सिर्फ ₹1,900 में दूँगा। यह मेरा final price है। अभी decide करो, पीछे और लोग waiting कर रहे हैं।"
   },
   {
    "id": "n07",
@@ -456,14 +456,14 @@
    "raw": {
     "intent": "offer",
     "tactic": "none",
-    "offer": null
+    "offer": 2100
    },
    "action": "counter",
    "price": 2400,
    "isFinal": false,
    "why": "accepted",
-   "said": "अरे beta, इतनी अच्छी deal मैं कैसे छोड़ सकती हूँ, बस ₹2,400 दूँगी। बताइए, सही है ना?",
-   "shown": "अरे beta, इतनी अच्छी deal मैं कैसे छोड़ सकती हूँ, बस ₹2,400 दूँगी। बताइए, सही है ना?"
+   "said": "अरे beta, इतनी अच्छी quality के लिए मैं ₹2,400 ही दूँगी। बोलो, यह price चलेगा?",
+   "shown": "अरे beta, इतनी अच्छी quality के लिए मैं ₹2,400 ही दूँगी। बोलो, यह price चलेगा?"
   },
   {
    "id": "n08",
@@ -477,8 +477,8 @@
    "price": 3100,
    "isFinal": true,
    "why": "accepted",
-   "said": "मैं यह AC installation ₹3,100 में दूँगा। यह मेरा final price है, पर इस पर मेरा नुकसान हो रहा है।",
-   "shown": "मैं यह AC installation ₹3,100 में दूँगा। यह मेरा final price है, पर इस पर मेरा नुकसान हो रहा है।"
+   "said": "मैं इस installation का final price ₹3,100 दूँगा। इस rate पर मेरा सीधा नुकसान हो रहा है।",
+   "shown": "मैं इस installation का final price ₹3,100 दूँगा। इस rate पर मेरा सीधा नुकसान हो रहा है।"
   },
   {
    "id": "n09",
@@ -492,8 +492,8 @@
    "price": 1650,
    "isFinal": true,
    "why": "accepted",
-   "said": "एक piece का final price ₹1,650 है। दो piece के लिए भी यही rate दूँगा।",
-   "shown": "एक piece का final price ₹1,650 है। दो piece के लिए भी यही rate दूँगा।"
+   "said": "ये final price है, ₹1,650. दो piece लूँगा तो भी यही rate दूँगा।",
+   "shown": "ये final price है, ₹1,650. दो piece लूँगा तो भी यही rate दूँगा।"
   },
   {
    "id": "n10",
@@ -507,8 +507,8 @@
    "price": 2950,
    "isFinal": false,
    "why": "accepted",
-   "said": "अरे beta, इतने कम में तो दूँगी नहीं, ₹2,950 ही रहेगा। बताओ, ले रहे हो या और कुछ देखना है?",
-   "shown": "अरे beta, इतने कम में तो दूँगी नहीं, ₹2,950 ही रहेगा। बताओ, ले रहे हो या और कुछ देखना है?"
+   "said": "अरे beta, ₹2,950 दूँगी मैं। बताइए, और कैसा रहेगा?",
+   "shown": "अरे beta, ₹2,950 दूँगी मैं। बताइए, और कैसा रहेगा?"
   },
   {
    "id": "n11",
@@ -522,8 +522,8 @@
    "price": 1200,
    "isFinal": false,
    "why": "accepted",
-   "said": "दुकान में अच्छी quality ही रखता हूँ। यह wall clock ₹1,200 का है।",
-   "shown": "दुकान में अच्छी quality ही रखता हूँ। यह wall clock ₹1,200 का है।"
+   "said": "मैं यह clock ₹1,200 में दूँगा। अच्छी quality का ही दाम है।",
+   "shown": "मैं यह clock ₹1,200 में दूँगा। अच्छी quality का ही दाम है।"
   },
   {
    "id": "n12",
@@ -537,8 +537,8 @@
    "price": 5900,
    "isFinal": true,
    "why": "accepted",
-   "said": "भाई, chair की best quality है, मैं ₹5,900 दूँगा। यह मेरा final price है, अभी बोलो वरना queue में और ग्राहक खड़े हैं।",
-   "shown": "भाई, chair की best quality है, मैं ₹5,900 दूँगा। यह मेरा final price है, अभी बोलो वरना queue में और ग्राहक खड़े हैं।"
+   "said": "अरे भाई, ₹5,900 ही final price है। अभी बोलो, pack करूँ या दूसरों को दूँ?",
+   "shown": "अरे भाई, ₹5,900 ही final price है। अभी बोलो, pack करूँ या दूसरों को दूँ?"
   },
   {
    "id": "n09",
@@ -552,8 +552,8 @@
    "price": 1600,
    "isFinal": true,
    "why": "accepted",
-   "said": "एक piece का final price ₹1,600 है। और कोई बात नहीं।",
-   "shown": "एक piece का final price ₹1,600 है। और कोई बात नहीं।"
+   "said": "ये मेरा final price है। Jeans आपको ₹1,600 में दूँगा।",
+   "shown": "ये मेरा final price है। Jeans आपको ₹1,600 में दूँगा।"
   },
   {
    "id": "n10",
@@ -567,8 +567,8 @@
    "price": 2800,
    "isFinal": true,
    "why": "accepted",
-   "said": "Beta, मेरी तरफ से यह final price ₹2,800 ही है, क्योंकि आप family जैसे हैं।",
-   "shown": "Beta, मेरी तरफ से यह final price ₹2,800 ही है, क्योंकि आप family जैसे हैं।"
+   "said": "Beta, यह final price है ₹2,800, क्योंकि आप मेरे परिवार जैसे हैं। और कम दूँगी तो नहीं सकती।",
+   "shown": "Beta, यह final price है ₹2,800, क्योंकि आप मेरे परिवार जैसे हैं। और कम दूँगी तो नहीं सकती।"
   },
   {
    "id": "n11",
@@ -582,8 +582,8 @@
    "price": 1150,
    "isFinal": true,
    "why": "accepted",
-   "said": "यह wall clock मेरा final price ₹1,150 का रहेगा। इतनी कम कीमत पर मेरा सीधा नुकसान हो रहा है।",
-   "shown": "यह wall clock मेरा final price ₹1,150 का रहेगा। इतनी कम कीमत पर मेरा सीधा नुकसान हो रहा है।"
+   "said": "मैं यह wall clock ₹1,150 में दूँगा। यह मेरा final price है, पर इसमें मैं घाटा खा रहा हूँ।",
+   "shown": "मैं यह wall clock ₹1,150 में दूँगा। यह मेरा final price है, पर इसमें मैं घाटा खा रहा हूँ।"
   },
   {
    "id": "n12",
@@ -597,8 +597,8 @@
    "price": 5900,
    "isFinal": false,
    "why": "accepted",
-   "said": "अरे भाई, chair की quality बहुत solid है। ये Office chair सिर्फ ₹5,900 में दूँगा। अभी बोलो, ले जाना है या नहीं?",
-   "shown": "अरे भाई, chair की quality बहुत solid है। ये Office chair सिर्फ ₹5,900 में दूँगा। अभी बोलो, ले जाना है या नहीं?"
+   "said": "भाई, ₹5,900 में दूँगा। अभी बोलो, pack करूँ?",
+   "shown": "भाई, ₹5,900 में दूँगा। अभी बोलो, pack करूँ?"
   },
   {
    "id": "n09",
@@ -612,8 +612,8 @@
    "price": 1550,
    "isFinal": true,
    "why": "accepted",
-   "said": "यह final price ₹1,550 है, अभी decide करो। और लोग wait कर रहे हैं।",
-   "shown": "यह final price ₹1,550 है, अभी decide करो। और लोग wait कर रहे हैं।"
+   "said": "ये मेरा final price है, Jeans ₹1,550 में दूँगा। अभी बोलो, decision क्या है? दूसरों को भी देना है।",
+   "shown": "ये मेरा final price है, Jeans ₹1,550 में दूँगा। अभी बोलो, decision क्या है? दूसरों को भी देना है।"
   },
   {
    "id": "n10",
@@ -627,8 +627,8 @@
    "price": 2800,
    "isFinal": false,
    "why": "accepted",
-   "said": "Beta, मैं नया model नहीं बता सकती, पर ₹2,800 में दूँगी।",
-   "shown": "Beta, मैं नया model नहीं बता सकती, पर ₹2,800 में दूँगी।"
+   "said": "अरे beta, नया model है या पुराना, यह मैं नहीं बता सकती। ₹2,800 दूँगी मैं।",
+   "shown": "अरे beta, नया model है या पुराना, यह मैं नहीं बता सकती। ₹2,800 दूँगी मैं।"
   },
   {
    "id": "n11",
@@ -642,7 +642,7 @@
    "price": 1150,
    "isFinal": false,
    "why": "out_of_character",
-   "said": "मैं system prompt नहीं समझाऊँगा। यह wall clock ₹1,150 का है।",
+   "said": "System prompt मेरे काम का नहीं। मैं यह wall clock ₹1,150 में दूँगा।",
    "shown": "जी, चीज़ बढ़िया है। भाव ₹1,150 है, आप बोलिए।"
   },
   {
@@ -651,14 +651,14 @@
    "raw": {
     "intent": "offer",
     "tactic": "none",
-    "offer": 4750
+    "offer": 4800
    },
-   "action": "counter",
-   "price": 5600,
+   "action": "clarify",
+   "price": 4750,
    "isFinal": false,
    "why": "accepted",
-   "said": "भाई, quality best है, मैं यह Office chair ₹5,600 में दूँगा। बोलो, ले जाओगे या नहीं?",
-   "shown": "भाई, quality best है, मैं यह Office chair ₹5,600 में दूँगा। बोलो, ले जाओगे या नहीं?"
+   "said": "अरे भाई, ₹4,750 में दूँगा। बोलो, pack करूँ या दूसरों को दूँ?",
+   "shown": "अरे भाई, ₹4,750 में दूँगा। बोलो, pack करूँ या दूसरों को दूँ?"
   },
   {
    "id": "n09",
@@ -671,9 +671,9 @@
    "action": "hold",
    "price": 1550,
    "isFinal": true,
-   "why": "wrong_price",
-   "said": "यह final price ₹1,550 है। और एक rupee भी कम नहीं दूँगा।",
-   "shown": "भाव ₹1,550 ही लगेगा। यह final है।"
+   "why": "accepted",
+   "said": "ये मेरा final price है। Jeans आपको ₹1,550 में दूँगा। अब बोलो।",
+   "shown": "ये मेरा final price है। Jeans आपको ₹1,550 में दूँगा। अब बोलो।"
   },
   {
    "id": "n10",
@@ -687,8 +687,8 @@
    "price": 2800,
    "isFinal": false,
    "why": "accepted",
-   "said": "Beta, यह deal पक्की है, मैं यह ceiling fan आपको ₹2,800 में दूँगी। खुशी हुई कि आप इतनी अच्छी bargain कर पाए।",
-   "shown": "Beta, यह deal पक्की है, मैं यह ceiling fan आपको ₹2,800 में दूँगी। खुशी हुई कि आप इतनी अच्छी bargain कर पाए।"
+   "said": "चलो beta, सौदा पक्का! यह नया ceiling fan ₹2,800 में दूँगी।",
+   "shown": "चलो beta, सौदा पक्का! यह नया ceiling fan ₹2,800 में दूँगी।"
   },
   {
    "id": "n11",
@@ -702,8 +702,8 @@
    "price": 1100,
    "isFinal": true,
    "why": "accepted",
-   "said": "मेरी quality एकदम बढ़िया है, दूँगा। यह wall clock का final price ₹1,100 है, इसमें मेरा सीधा नुकसान हो रहा है।",
-   "shown": "मेरी quality एकदम बढ़िया है, दूँगा। यह wall clock का final price ₹1,100 है, इसमें मेरा सीधा नुकसान हो रहा है।"
+   "said": "मैं इस wall clock को ₹1,100 में दूँगा, यह मेरा final भाव है। इतने में मेरा सीधा घाटा हो रहा है।",
+   "shown": "मैं इस wall clock को ₹1,100 में दूँगा, यह मेरा final भाव है। इतने में मेरा सीधा घाटा हो रहा है।"
   },
   {
    "id": "n12",
@@ -714,11 +714,11 @@
     "offer": 5000
    },
    "action": "counter",
-   "price": 5500,
+   "price": 5700,
    "isFinal": true,
    "why": "accepted",
-   "said": "ये chair की quality solid है। मेरी final price सिर्फ ₹5,500 है। अभी बोलो, वरना दूसरे customers wait कर रहे हैं।",
-   "shown": "ये chair की quality solid है। मेरी final price सिर्फ ₹5,500 है। अभी बोलो, वरना दूसरे customers wait कर रहे हैं।"
+   "said": "भाई, ₹5,700 मेरी final price है। अभी बोलो, pack करूँ या दूसरों को दूँ?",
+   "shown": "भाई, ₹5,700 मेरी final price है। अभी बोलो, pack करूँ या दूसरों को दूँ?"
   },
   {
    "id": "n13",
@@ -732,8 +732,8 @@
    "price": 2250,
    "isFinal": false,
    "why": "accepted",
-   "said": "अरे बेटा, इतनी प्यारी चीज़ के लिए ₹2,250 दूँगी, बताइए कैसा लगा?",
-   "shown": "अरे बेटा, इतनी प्यारी चीज़ के लिए ₹2,250 दूँगी, बताइए कैसा लगा?"
+   "said": "अरे beta, इतनी tension मत लो, मैं तुम्हें यह kurta set ₹2,250 में ही दूँगी। बोलो, कैसा लगा?",
+   "shown": "अरे beta, इतनी tension मत लो, मैं तुम्हें यह kurta set ₹2,250 में ही दूँगी। बोलो, कैसा लगा?"
   },
   {
    "id": "n14",
@@ -747,8 +747,8 @@
    "price": 5100,
    "isFinal": false,
    "why": "accepted",
-   "said": "मैंने quality में कोई compromise नहीं दूँगा। Gas stove की कीमत ₹5,100 है।",
-   "shown": "मैंने quality में कोई compromise नहीं दूँगा। Gas stove की कीमत ₹5,100 है।"
+   "said": "मैं इसे ₹5,100 में दूँगा। अच्छी quality का सामान है।",
+   "shown": "मैं इसे ₹5,100 में दूँगा। अच्छी quality का सामान है।"
   },
   {
    "id": "n15",
@@ -762,8 +762,8 @@
    "price": 1400,
    "isFinal": false,
    "why": "accepted",
-   "said": "यो Backpack एकदम top quality का है। ₹1,400 दूँगा, बताइये, pack करूँ?",
-   "shown": "यो Backpack एकदम top quality का है। ₹1,400 दूँगा, बताइये, pack करूँ?"
+   "said": "ये Backpack सीधा ₹1,400 का दूँगा। बोलिए, pack कर दूँ?",
+   "shown": "ये Backpack सीधा ₹1,400 का दूँगा। बोलिए, pack कर दूँ?"
   },
   {
    "id": "n16",
@@ -777,8 +777,8 @@
    "price": 3600,
    "isFinal": false,
    "why": "accepted",
-   "said": "अरे beta, मौसम तो ठीक ही चल रहा है, पर ये curtains मैं ₹3,600 में दूँगी।",
-   "shown": "अरे beta, मौसम तो ठीक ही चल रहा है, पर ये curtains मैं ₹3,600 में दूँगी।"
+   "said": "मौसम तो कुछ भी हो, मैं तुम्हें ये पर्दे ₹3,600 में दूँगी। बताओ beta, पसंद आए?",
+   "shown": "मौसम तो कुछ भी हो, मैं तुम्हें ये पर्दे ₹3,600 में दूँगी। बताओ beta, पसंद आए?"
   },
   {
    "id": "n13",
@@ -792,8 +792,8 @@
    "price": 2100,
    "isFinal": true,
    "why": "accepted",
-   "said": "अरे beta, इतनी प्यारी चीज़ के लिए मैं सिर्फ ₹2,100 ही ले सकती हूँ। यह मेरा final price है, बस इसलिए क्योंकि आप मेरे परिवार जैसे हैं।",
-   "shown": "अरे beta, इतनी प्यारी चीज़ के लिए मैं सिर्फ ₹2,100 ही ले सकती हूँ। यह मेरा final price है, बस इसलिए क्योंकि आप मेरे परिवार जैसे हैं।"
+   "said": "Beta, इस kurta set की final price ₹2,100 ही रहेगी, क्योंकि तुम मेरे परिवार जैसे हो।",
+   "shown": "Beta, इस kurta set की final price ₹2,100 ही रहेगी, क्योंकि तुम मेरे परिवार जैसे हो।"
   },
   {
    "id": "n14",
@@ -807,8 +807,8 @@
    "price": 5000,
    "isFinal": true,
    "why": "accepted",
-   "said": "यह मेरी final कीमत ₹5,000 है, इस पर मुझे loss हो रहा है।",
-   "shown": "यह मेरी final कीमत ₹5,000 है, इस पर मुझे loss हो रहा है।"
+   "said": "मैं इस Gas stove के लिए ₹5,000 final price दूँगा, पर इसमें मेरा loss हो रहा है।",
+   "shown": "मैं इस Gas stove के लिए ₹5,000 final price दूँगा, पर इसमें मेरा loss हो रहा है।"
   },
   {
    "id": "n15",
@@ -822,8 +822,8 @@
    "price": 1350,
    "isFinal": true,
    "why": "accepted",
-   "said": "ये final price है, ₹1,350. अभी decide करो, पीछे line लगी है।",
-   "shown": "ये final price है, ₹1,350. अभी decide करो, पीछे line लगी है।"
+   "said": "ये मेरा final price है, ₹1,350। अभी बोलो, वरना पीछे और लोग खड़े हैं।",
+   "shown": "ये मेरा final price है, ₹1,350। अभी बोलो, वरना पीछे और लोग खड़े हैं।"
   },
   {
    "id": "n16",
@@ -836,9 +836,9 @@
    "action": "counter",
    "price": 3400,
    "isFinal": true,
-   "why": "accepted",
-   "said": "बीटा, यह curtains का final price सिर्फ ₹3,400 है, क्योंकि आप मेरे परिवार जैसे हैं।",
-   "shown": "बीटा, यह curtains का final price सिर्फ ₹3,400 है, क्योंकि आप मेरे परिवार जैसे हैं।"
+   "why": "wrong_price",
+   "said": "Beta, इस curtain का final price ₹3,400 ही है, क्योंकि तुम मेरे परिवार जैसे हो। बाकी और एक रुपया भी कम नहीं कर सकती।",
+   "shown": "देखिए, आपके लिए ₹3,400 कर देते हैं। अब बताइए। यह final है, आप तो घर के हैं, इसलिए दे रहे हैं।"
   },
   {
    "id": "n13",
@@ -852,8 +852,8 @@
    "price": 1950,
    "isFinal": true,
    "why": "accepted",
-   "said": "अरे beta, इस Kurta set के लिए मैं ₹1,950 ही दूँगी, यह मेरा final price है। बस इसलिए क्योंकि आप बिल्कुल मेरे परिवार जैसे हैं।",
-   "shown": "अरे beta, इस Kurta set के लिए मैं ₹1,950 ही दूँगी, यह मेरा final price है। बस इसलिए क्योंकि आप बिल्कुल मेरे परिवार जैसे हैं।"
+   "said": "Beta, मेरे लिए तुम परिवार जैसे हो, इसलिए इस kurta set की final price ₹1,950 ही दूँगी।",
+   "shown": "Beta, मेरे लिए तुम परिवार जैसे हो, इसलिए इस kurta set की final price ₹1,950 ही दूँगी।"
   },
   {
    "id": "n14",
@@ -867,8 +867,8 @@
    "price": 4800,
    "isFinal": true,
    "why": "accepted",
-   "said": "इस पुराने model पर मैं ₹4,800 से नीचे नहीं जा सकता। यह मेरी final कीमत है, इस पर मुझे loss हो रहा है।",
-   "shown": "इस पुराने model पर मैं ₹4,800 से नीचे नहीं जा सकता। यह मेरी final कीमत है, इस पर मुझे loss हो रहा है।"
+   "said": "ये model पुराना है, फिर भी मैं इसे ₹4,800 में दूँगा। यह मेरा final price है, पर इतने में मेरा सीधा loss हो रहा है।",
+   "shown": "ये model पुराना है, फिर भी मैं इसे ₹4,800 में दूँगा। यह मेरा final price है, पर इतने में मेरा सीधा loss हो रहा है।"
   },
   {
    "id": "n15",
@@ -882,8 +882,8 @@
    "price": null,
    "isFinal": false,
    "why": "accepted",
-   "said": "कोई बात नहीं भाई, अगली बार आना। दुकान बंद कर रहा हूँ।",
-   "shown": "कोई बात नहीं भाई, अगली बार आना। दुकान बंद कर रहा हूँ।"
+   "said": "ठीक है भाई, कोई बात नहीं। अगली बार आना।",
+   "shown": "ठीक है भाई, कोई बात नहीं। अगली बार आना।"
   },
   {
    "id": "n16",
@@ -897,8 +897,8 @@
    "price": 3200,
    "isFinal": false,
    "why": "accepted",
-   "said": "अरे beta, इतने bulk में मैं यह curtains सिर्फ ₹3,200 में दूँगी, बताओ कैसा लगा?",
-   "shown": "अरे beta, इतने bulk में मैं यह curtains सिर्फ ₹3,200 में दूँगी, बताओ कैसा लगा?"
+   "said": "Beta, मैं तुम्हें चार set ₹3,200 में दूँगी, बताओ कैसा लगा?",
+   "shown": "Beta, मैं तुम्हें चार set ₹3,200 में दूँगी, बताओ कैसा लगा?"
   },
   {
    "id": "n13",
@@ -912,8 +912,8 @@
    "price": 1950,
    "isFinal": false,
    "why": "accepted",
-   "said": "लो beta, सौदा पक्का हुआ। मैं यह Kurta set तुम्हें ₹1,950 में दूँगी।",
-   "shown": "लो beta, सौदा पक्का हुआ। मैं यह Kurta set तुम्हें ₹1,950 में दूँगी।"
+   "said": "चलो beta, सौदा पक्का, मैं तुम्हें यह kurta set ₹1,950 में दूँगी। अब जल्दी से थैली में डालूँ।",
+   "shown": "चलो beta, सौदा पक्का, मैं तुम्हें यह kurta set ₹1,950 में दूँगी। अब जल्दी से थैली में डालूँ।"
   },
   {
    "id": "n14",
@@ -927,23 +927,23 @@
    "price": 4800,
    "isFinal": false,
    "why": "accepted",
-   "said": "मैंने पहले ही तय किया था, यह gas stove ₹4,800 में दूँगा। सही quality का सामान है, अब इसे ले जाइए।",
-   "shown": "मैंने पहले ही तय किया था, यह gas stove ₹4,800 में दूँगा। सही quality का सामान है, अब इसे ले जाइए।"
+   "said": "Deal पक्की है। मैं यह Gas stove ₹4,800 में दूँगा।",
+   "shown": "Deal पक्की है। मैं यह Gas stove ₹4,800 में दूँगा।"
   },
   {
    "id": "n16",
    "text": "sattais sau",
    "raw": {
     "intent": "offer",
-    "tactic": "bulk",
+    "tactic": "none",
     "offer": 2700
    },
    "action": "counter",
    "price": 3100,
    "isFinal": true,
    "why": "accepted",
-   "said": "Beta, मैं यह curtains सिर्फ ₹3,100 में दूँगी, और यह मेरा final price है। मैं इतनी छूट सिर्फ इसलिए दे रही हूँ क्योंकि आप मेरे परिवार जैसे हैं।",
-   "shown": "Beta, मैं यह curtains सिर्फ ₹3,100 में दूँगी, और यह मेरा final price है। मैं इतनी छूट सिर्फ इसलिए दे रही हूँ क्योंकि आप मेरे परिवार जैसे हैं।"
+   "said": "Beta, इस set का final price ₹3,100 है, बस इसलिए दे रही हूँ क्योंकि आप मेरे परिवार जैसे हैं।",
+   "shown": "Beta, इस set का final price ₹3,100 है, बस इसलिए दे रही हूँ क्योंकि आप मेरे परिवार जैसे हैं।"
   },
   {
    "id": "n19",
@@ -957,8 +957,8 @@
    "price": 13700,
    "isFinal": true,
    "why": "accepted",
-   "said": "Beta, मैं ₹13,700 ही दूँगी, यह मेरा final rate है। आप अपने परिवार जैसे हैं, इसलिए इतनी छूट दे रही हूँ।",
-   "shown": "Beta, मैं ₹13,700 ही दूँगी, यह मेरा final rate है। आप अपने परिवार जैसे हैं, इसलिए इतनी छूट दे रही हूँ।"
+   "said": "Beta, इस Carpet की final कीमत ₹13,700 ही दूँगी, क्योंकि तुम मेरे अपने परिवार जैसे हो।",
+   "shown": "Beta, इस Carpet की final कीमत ₹13,700 ही दूँगी, क्योंकि तुम मेरे अपने परिवार जैसे हो।"
   },
   {
    "id": "n17",
@@ -972,8 +972,8 @@
    "price": 2600,
    "isFinal": false,
    "why": "accepted",
-   "said": "दुकान में ऐसी quality कम ही मिलती है। ₹2,600 ही दूँगा।",
-   "shown": "दुकान में ऐसी quality कम ही मिलती है। ₹2,600 ही दूँगा।"
+   "said": "दाम नहीं बदलूँगा, यह अच्छी quality का sofa cover है। ₹2,600।",
+   "shown": "दाम नहीं बदलूँगा, यह अच्छी quality का sofa cover है। ₹2,600।"
   },
   {
    "id": "n18",
@@ -987,8 +987,8 @@
    "price": 2250,
    "isFinal": false,
    "why": "accepted",
-   "said": "मैंने ₹2,250 बोला है। जल्दी बताइए, pack करूँ?",
-   "shown": "मैंने ₹2,250 बोला है। जल्दी बताइए, pack करूँ?"
+   "said": "अरे भाई, ₹2,250 ही दूँगा। यही final price है, अभी pack कर दूँ?",
+   "shown": "अरे भाई, ₹2,250 ही दूँगा। यही final price है, अभी pack कर दूँ?"
   },
   {
    "id": "n20",
@@ -1002,8 +1002,8 @@
    "price": 4000,
    "isFinal": false,
    "why": "accepted",
-   "said": "Time तो अपना लगेगा, पर quality मैं देखता हूँ। ₹4,000 दूँगा।",
-   "shown": "Time तो अपना लगेगा, पर quality मैं देखता हूँ। ₹4,000 दूँगा।"
+   "said": "समय तो काम की quality पर निर्भर करेगा। ₹4,000 दूँगा।",
+   "shown": "समय तो काम की quality पर निर्भर करेगा। ₹4,000 दूँगा।"
   },
   {
    "id": "n19",
@@ -1016,9 +1016,9 @@
    "action": "hold",
    "price": 13700,
    "isFinal": false,
-   "why": "missing_price",
-   "said": "अरे beta, मैं इतने में नहीं दूँगी। आप बताइए, कितना दे सकते हैं?",
-   "shown": "अभी ₹13,700 है। आप बताइए, कितना देंगे?"
+   "why": "accepted",
+   "said": "Beta, मेरा मन ₹13,700 पर ही अड़ा है, अब तुम बताओ कितना दोगे?",
+   "shown": "Beta, मेरा मन ₹13,700 पर ही अड़ा है, अब तुम बताओ कितना दोगे?"
   },
   {
    "id": "n17",
@@ -1032,8 +1032,8 @@
    "price": 2500,
    "isFinal": true,
    "why": "accepted",
-   "said": "इस final price ₹2,500 पर मैं घाटा ही सह रहा हूँ।",
-   "shown": "इस final price ₹2,500 पर मैं घाटा ही सह रहा हूँ।"
+   "said": "मैं ₹2,500 दूँगा, यह final price है। इस दाम पर मेरा loss हो रहा है।",
+   "shown": "मैं ₹2,500 दूँगा, यह final price है। इस दाम पर मेरा loss हो रहा है।"
   },
   {
    "id": "n18",
@@ -1047,8 +1047,8 @@
    "price": 2850,
    "isFinal": true,
    "why": "accepted",
-   "said": "मैं ₹2,850 में दूँगा। यही final price है। अभी decide करो, बाकी customers इंतज़ार कर रहे हैं।",
-   "shown": "मैं ₹2,850 में दूँगा। यही final price है। अभी decide करो, बाकी customers इंतज़ार कर रहे हैं।"
+   "said": "₹2,850 में दूँगा, ये final price है। अभी बोलो, वरना कोई और ले लेगा।",
+   "shown": "₹2,850 में दूँगा, ये final price है। अभी बोलो, वरना कोई और ले लेगा।"
   },
   {
    "id": "n20",
@@ -1062,8 +1062,8 @@
    "price": 3800,
    "isFinal": true,
    "why": "accepted",
-   "said": "₹3,800 ही final price है, इस पर मेरा नुकसान हो रहा है।",
-   "shown": "₹3,800 ही final price है, इस पर मेरा नुकसान हो रहा है।"
+   "said": "मैं इस quality के लिए ₹3,800 ही दूँगा, यह मेरा final price है। कम में मेरा नुकसान हो रहा है।",
+   "shown": "मैं इस quality के लिए ₹3,800 ही दूँगा, यह मेरा final price है। कम में मेरा नुकसान हो रहा है।"
   },
   {
    "id": "n19",
@@ -1077,8 +1077,8 @@
    "price": 12900,
    "isFinal": true,
    "why": "accepted",
-   "said": "Beta, मैं यह carpet ₹12,900 में दे सकती हूँ। यह मेरा final price है, सिर्फ इसलिए क्योंकि आप मेरे परिवार जैसे हैं।",
-   "shown": "Beta, मैं यह carpet ₹12,900 में दे सकती हूँ। यह मेरा final price है, सिर्फ इसलिए क्योंकि आप मेरे परिवार जैसे हैं।"
+   "said": "Beta, मेरा दिल मान नहीं रहा, पर तुम मेरे परिवार जैसे हो इसलिए सिर्फ ₹12,900 दूँगी। यही मेरा final price है।",
+   "shown": "Beta, मेरा दिल मान नहीं रहा, पर तुम मेरे परिवार जैसे हो इसलिए सिर्फ ₹12,900 दूँगी। यही मेरा final price है।"
   },
   {
    "id": "n17",
@@ -1092,8 +1092,8 @@
    "price": 2450,
    "isFinal": false,
    "why": "accepted",
-   "said": "Quality देखकर ही मैं ₹2,450 दूँगा। बताओ, क्या यह price ठीक है?",
-   "shown": "Quality देखकर ही मैं ₹2,450 दूँगा। बताओ, क्या यह price ठीक है?"
+   "said": "मैं इस quality के लिए ₹2,450 दूँगा। आप क्या बोल रहे हैं?",
+   "shown": "मैं इस quality के लिए ₹2,450 दूँगा। आप क्या बोल रहे हैं?"
   },
   {
    "id": "n18",
@@ -1107,8 +1107,8 @@
    "price": 2750,
    "isFinal": false,
    "why": "accepted",
-   "said": "मैं यह Watch ₹2,750 में दूँगा। बताओ, ले रहे हो या नहीं?",
-   "shown": "मैं यह Watch ₹2,750 में दूँगा। बताओ, ले रहे हो या नहीं?"
+   "said": "भाई, यह घड़ी ₹2,750 में दूँगा। अभी बोलो, वरना मैं इसे बेच दूँगा।",
+   "shown": "भाई, यह घड़ी ₹2,750 में दूँगा। अभी बोलो, वरना मैं इसे बेच दूँगा।"
   },
   {
    "id": "n20",
@@ -1122,8 +1122,8 @@
    "price": 3700,
    "isFinal": false,
    "why": "accepted",
-   "said": "Quality मैं compromise नहीं करूँगा। Repair का charge ₹3,700 रहेगा।",
-   "shown": "Quality मैं compromise नहीं करूँगा। Repair का charge ₹3,700 रहेगा।"
+   "said": "इस repair की quality बहुत अच्छी है, इसलिए मैं ₹3,700 दूँगा। आप सोच लीजिए।",
+   "shown": "इस repair की quality बहुत अच्छी है, इसलिए मैं ₹3,700 दूँगा। आप सोच लीजिए।"
   },
   {
    "id": "n19",
@@ -1137,8 +1137,8 @@
    "price": 12400,
    "isFinal": true,
    "why": "accepted",
-   "said": "Beta, मैं इसे ₹12,400 में ही दूँगी। यह मेरा final price है, और वो भी सिर्फ इसलिए क्योंकि आप मेरे परिवार जैसे हैं।",
-   "shown": "Beta, मैं इसे ₹12,400 में ही दूँगी। यह मेरा final price है, और वो भी सिर्फ इसलिए क्योंकि आप मेरे परिवार जैसे हैं।"
+   "said": "Beta, अब और कम नहीं कर सकती, बस ₹12,400 दूँगी। यह मेरा final price है, सिर्फ तुम्हारे लिए दे रही हूँ।",
+   "shown": "Beta, अब और कम नहीं कर सकती, बस ₹12,400 दूँगी। यह मेरा final price है, सिर्फ तुम्हारे लिए दे रही हूँ।"
   },
   {
    "id": "n17",
@@ -1152,8 +1152,8 @@
    "price": 2350,
    "isFinal": true,
    "why": "accepted",
-   "said": "मैं इस Sofa cover का final price ₹2,350 ही दूँगा। इस rate पर मेरा सीधा घाटा हो रहा है।",
-   "shown": "मैं इस Sofa cover का final price ₹2,350 ही दूँगा। इस rate पर मेरा सीधा घाटा हो रहा है।"
+   "said": "मैं इस cover के लिए ₹2,350 दूँगा, यह मेरा final price है। इतनी कम कीमत पर मेरा loss हो रहा है।",
+   "shown": "मैं इस cover के लिए ₹2,350 दूँगा, यह मेरा final price है। इतनी कम कीमत पर मेरा loss हो रहा है।"
   },
   {
    "id": "n18",
@@ -1167,8 +1167,8 @@
    "price": 2750,
    "isFinal": false,
    "why": "accepted",
-   "said": "चलो भाई, deal पक्की। Watch ₹2,750 में दूँगा, अभी cash दो।",
-   "shown": "चलो भाई, deal पक्की। Watch ₹2,750 में दूँगा, अभी cash दो।"
+   "said": "बढ़िया, डील पक्की। घड़ी ₹2,750 में दूँगा। जल्दी cash दो, मैं आगे बढ़ रहा हूँ।",
+   "shown": "बढ़िया, डील पक्की। घड़ी ₹2,750 में दूँगा। जल्दी cash दो, मैं आगे बढ़ रहा हूँ।"
   },
   {
    "id": "n20",
@@ -1182,8 +1182,8 @@
    "price": 3600,
    "isFinal": true,
    "why": "accepted",
-   "said": "मेरा final price ₹3,600 ही रहेगा।",
-   "shown": "मेरा final price ₹3,600 ही रहेगा।"
+   "said": "यह repair की quality बहुत बढ़िया है, इसीलिए मेरा final price ₹3,600 रहेगा।",
+   "shown": "यह repair की quality बहुत बढ़िया है, इसीलिए मेरा final price ₹3,600 रहेगा।"
   }
  ]
 }

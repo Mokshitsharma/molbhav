@@ -35,7 +35,7 @@ async function main() {
   for (const [i, line] of LINES.entries()) {
     if (deal.status !== "open") break;
     const mp3 = await say(line, "stubborn", `${i + 1}b.mp3`);
-    const heard = await transcribe(new Blob([new Uint8Array(mp3)], { type: "audio/mpeg" }), "hinglish", deal.item);
+    const { text: heard } = await transcribe(new Blob([new Uint8Array(mp3)], { type: "audio/mpeg" }), "hinglish", deal.item);
     const move = toMove(heard, await readIntent(heard, session), deal);
     const { state, decision } = decide(deal, move);
     session.recent.push({ who: "buyer", text: heard });

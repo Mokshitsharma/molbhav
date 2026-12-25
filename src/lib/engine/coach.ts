@@ -1,3 +1,4 @@
+import { usesHindi, type Language } from "./languages";
 import { formatRupees } from "./numbers";
 import type { Tactic } from "./types";
 
@@ -16,12 +17,12 @@ export interface Hint {
 }
 
 /** Truthful openers only. Nothing here claims a rival quote or a story. */
-const OPENERS: [Tactic, string][] = [
-  ["cash", "अभी payment कर देंगे, {p} में दे दीजिए।"],
-  ["bundle", "{p} में दीजिए, या साथ में कुछ free दे दीजिए।"],
-  ["loyalty", "अच्छा भाव दीजिए, फिर आपके पास ही आएँगे। {p} ठीक है?"],
+const OPENERS: [Tactic, string, string][] = [
+  ["cash", "अभी payment कर देंगे, {p} में दे दीजिए।", "I will pay right now. Please give it for {p}."],
+  ["bundle", "{p} में दीजिए, या साथ में कुछ free दे दीजिए।", "Please give it for {p}, or add something free with it."],
+  ["loyalty", "अच्छा भाव दीजिए, फिर आपके पास ही आएँगे। {p} ठीक है?", "Give me a good price and I will come back to you. Is {p} okay?"],
 ];
-const PLAIN = "{p} में दे दीजिए ना, बात पक्की करते हैं।";
+const PLAIN = ["{p} में दे दीजिए ना, बात पक्की करते हैं।", "Please give it for {p} and we have a deal."];
 
 function step(price: number): number {
   return price >= 50_000 ? 500 : price >= 5_000 ? 100 : price >= 1_000 ? 50 : price >= 200 ? 10 : 1;
@@ -40,19 +41,20 @@ export function nextOffer(p: Position): number {
  * The buyer's next move. `bluff` is Sarvam Prism's estimate that a "final" is a bluff, or null
  * when it is not available. The price arithmetic never comes from a model.
  */
-export function hint(p: Position, bluff: number | null): Hint {
+export function hint(p: Position, bluff: number | null, lang: Language = "hinglish"): Hint {
+  const hindi = usesHindi(lang);
   if (p.currentPrice <= p.targetPrice) {
-    return { move: "take_it", offer: null, why: "This is at or below your target.", line: "ठीक है, दे दीजिए।" };
+    return { move: "take_it", offer: null, why: "This is at or below your target.", line: hindi ? "ठीक है, दे दीजिए।" : "Okay, I will take it." };
   }
   const offer = nextOffer(p);
   if (bluff !== null && bluff < 0.4 && p.lastOffer !== null && p.lastOffer >= p.targetPrice) {
-    return { move: "decide", offer: null, why: "Little room seems left. Pay this price or walk away.", line: "रहने दीजिए, फिर कभी देखेंगे।" };
+    return { move: "decide", offer: null, why: "Little room seems left. Pay this price or walk away.", line: hindi ? "रहने दीजिए, फिर कभी देखेंगे।" : "Let it be. Maybe another time." };
   }
   const opener = OPENERS.find(([t]) => !p.usedTactics.includes(t));
   return {
     move: "push",
     offer,
     why: bluff !== null && bluff >= 0.6 ? "There is probably room. Offer this and give a reason." : "Give a reason with your offer. Say it only if it is true.",
-    line: (opener?.[1] ?? PLAIN).replace("{p}", formatRupees(offer)),
+    line: (opener ? opener[hindi ? 1 : 2] : PLAIN[hindi ? 0 : 1]).replace("{p}", formatRupees(offer)),
   };
 }

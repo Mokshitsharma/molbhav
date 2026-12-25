@@ -1,5 +1,7 @@
 import { parseAmounts } from "@/lib/engine/numbers";
 import { scoreDeal } from "@/lib/engine/score";
+import { isRegional } from "@/lib/engine/languages";
+import { fromEnglish } from "@/lib/sarvam/translate";
 import { betterLine } from "@/lib/sarvam/chat";
 import { fail, limited, sarvamFailure } from "@/lib/server/http";
 import type { Session } from "@/lib/server/session";
@@ -13,7 +15,7 @@ export async function POST(req: Request) {
   if (!session) return fail("expired");
   if (session.deal.status === "open") return fail("bad_request");
 
-  const card = scoreDeal(session.deal, session.turns);
+  const card = scoreDeal(session.deal, session.turns, session.lang);
   let lineBy: "model" | "template" = "template";
   try {
     const said = await betterLine(card, session);
@@ -25,6 +27,9 @@ export async function POST(req: Request) {
     }
   } catch (e) {
     sarvamFailure("coach", e);
+  }
+  if (lineBy === "template" && isRegional(session.lang)) {
+    card.betterLine = await fromEnglish(card.betterLine, session.lang).catch(() => card.betterLine);
   }
   return Response.json({ card, lineBy });
 }

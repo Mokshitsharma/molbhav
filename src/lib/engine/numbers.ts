@@ -87,7 +87,8 @@ for (const [k, v] of Object.entries(FRACTIONS)) v.split("|").forEach((w) => FRAC
 
 function tokenize(text: string): Token[] {
   const s = canon(text)
-    .replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x966))
+    // Digits sit at the same place in every Indian script block, from Devanagari to Malayalam.
+    .replace(/[\u0966-\u0d6f]/g, (d) => ((d.charCodeAt(0) - 0x966) % 0x80 < 10 ? String((d.charCodeAt(0) - 0x966) % 0x80) : d))
     .replace(/(\d),(?=\d)/g, "$1")
     .replace(/₹/g, " rs ")
     .replace(/%/g, " % ");

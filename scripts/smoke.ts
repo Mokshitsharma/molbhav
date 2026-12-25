@@ -46,7 +46,7 @@ async function main() {
     });
     writeFileSync(`scripts/out/line-${i + 1}.mp3`, mp3);
 
-    const [heard, stt] = await timed(() => transcribe(new Blob([new Uint8Array(mp3)], { type: "audio/mpeg" }), "hinglish", deal.item));
+    const [{ text: heard }, stt] = await timed(() => transcribe(new Blob([new Uint8Array(mp3)], { type: "audio/mpeg" }), "hinglish", deal.item));
     const [raw, intent] = await timed(() => readIntent(heard, session));
     const { state, decision } = decide(deal, toMove(heard, raw, deal));
     session.recent.push({ who: "buyer", text: heard });

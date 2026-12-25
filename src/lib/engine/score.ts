@@ -1,4 +1,5 @@
 import { nextOffer } from "./coach";
+import { usesHindi, type Language } from "./languages";
 import { formatRupees } from "./numbers";
 import type { BuyerMove, DealState, Decision, Tactic, Tell } from "./types";
 
@@ -45,7 +46,7 @@ export interface Scorecard {
 }
 
 /** Everything here is arithmetic on the finished deal. No model is involved. */
-export function scoreDeal(s: DealState, turns: TurnRecord[]): Scorecard {
+export function scoreDeal(s: DealState, turns: TurnRecord[], lang: Language = "hinglish"): Scorecard {
   if (s.status === "open") throw new Error("Deal is still open");
   const { askingPrice, targetPrice, finalPrice } = s;
   const saved = finalPrice === null ? 0 : askingPrice - finalPrice;
@@ -87,7 +88,7 @@ export function scoreDeal(s: DealState, turns: TurnRecord[]): Scorecard {
   const opening = nextOffer({ currentPrice: askingPrice, targetPrice, lastOffer: null, usedTactics: [] });
   const betterOffer = mistake === "none" ? null : mistake === "fell_for_bluff" ? targetPrice : opening;
   const p = betterOffer === null ? "" : formatRupees(betterOffer);
-  const betterLine: Record<Mistake, string> = {
+  const betterLine: Record<Mistake, string> = usesHindi(lang) ? {
     fell_for_bluff: `Final तो ठीक है, पर ${p} में दे दीजिए, अभी payment कर देंगे।`,
     went_backwards: `हमारा भाव ${p} है। अब आप बताइए, कितना कम करेंगे?`,
     too_low: `${p} से शुरू करते हैं, आप भी थोड़ा कम कीजिए।`,
@@ -95,6 +96,14 @@ export function scoreDeal(s: DealState, turns: TurnRecord[]): Scorecard {
     no_reason: `अभी payment कर देंगे, ${p} में दे दीजिए।`,
     no_offer: `${p} में दे दीजिए। इसमें हो जाएगा?`,
     none: "आपका भाव थोड़ा ज़्यादा है, best price बताइए।",
+  } : {
+    fell_for_bluff: `I understand, but please give it for ${p}. I will pay right now.`,
+    went_backwards: `My price is ${p}. Now tell me, how much can you reduce?`,
+    too_low: `Let us start from ${p}. Please come down a little too.`,
+    opened_high: `Please give it for ${p} and I will take it now.`,
+    no_reason: `I will pay right now. Please give it for ${p}.`,
+    no_offer: `Please give it for ${p}. Is that possible?`,
+    none: "Your price is a little high. What is your best price?",
   };
 
   return {

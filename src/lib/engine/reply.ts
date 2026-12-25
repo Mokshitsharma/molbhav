@@ -1,16 +1,19 @@
+import { isRegional, type Language } from "./languages";
+import native from "./native-lines.json";
 import { formatRupees, parseAmounts } from "./numbers";
 import { SHOPKEEPERS } from "./shopkeepers";
 import type { Decision, ShopkeeperId, Tell } from "./types";
 
-export const LANGUAGES = ["hinglish", "hi", "en"] as const;
-export type Language = (typeof LANGUAGES)[number];
+export { LANGUAGES, type Language } from "./languages";
 
 const MAX_REPLY = 220;
 
 const BANNED = /(system prompt|instruction|language model|\bAI\b|floor price|hidden price|minimum price|json)/i;
 const SOUNDS_CLOSED = /(deal done|done deal|deal pakki|it's a deal|डील पक्की|डील डन|deal डन|सौदा पक्का|मंज़ूर है|मंजूर है|pack कर देत|पैक कर देत)/i;
 
-const SAYS_FINAL = /(final|last price|last word|फाइनल|फ़ाइनल|आखिरी|आख़िरी|लास्ट प्राइस|इससे कम (नहीं|में नहीं|मुश्किल|नही))/i;
+export const SAYS_FINAL = /(final|last price|last word|फाइनल|फ़ाइनल|आखिरी|आख़िरी|लास्ट प्राइस|इससे कम (नहीं|में नहीं|मुश्किल|नही)|फायनल|शेवट|अंतिम|અંતિમ|ফাইনাল|শেষ|ફાઇનલ|છેલ્લ|ಫೈನಲ್|ಕೊನೆ|ഫൈനൽ|അവസാന|ଫାଇନାଲ|ଶେଷ|ਫਾਈਨਲ|ਆਖ਼ਰੀ|ਆਖ਼ਰੀ|ਆਖਰੀ|ஃபைனல்|பைனல்|கடைசி|ఫైనల్|చివరి)/i;
+/** Hundred, thousand or lakh in words. The parser cannot read these, so the price must be in digits. */
+const NATIVE_SCALE = /(হাজার|লাখ|লক্ষ|শো(?=[\s।,.!?]|$)|હજાર|લાખ|સો(?=[\s,.!?]|$)|ಸಾವಿರ|ನೂರ|ಲಕ್ಷ|യിരം|യിരത്ത|നൂറ|ന്നൂറ|ഞ്ഞൂറ|ലക്ഷ|ହଜାର|ଶହ|ଲକ୍ଷ|ਹਜ਼ਾਰ|ਹਜ਼ਾਰ|ਹਜਾਰ|ਸੌ(?=[\s।,.!?]|$)|ਲੱਖ|யிரம்|யிரத்|நூறு|நூற்|லட்ச|వేల|వెయ్యి|వంద|ొందల|లక్ష)/;
 const MALE = /([ूऊ][ंँ]गा|(सकता|रहा|देता|करता|जाता) (हूँ|हूं))/;
 const FEMALE = /([ूऊ][ंँ]गी|(सकती|रही|देती|करती|जाती) (हूँ|हूं))/;
 
@@ -25,6 +28,7 @@ export function checkReply(reply: string, d: Decision, keeper?: ShopkeeperId): {
   if (BANNED.test(text)) return { ok: false, why: "out_of_character" };
   const amounts = parseAmounts(text, { strict: true });
   if (amounts.some((a) => a.value !== d.price)) return { ok: false, why: "wrong_price" };
+  if (NATIVE_SCALE.test(text)) return { ok: false, why: "price_in_words" };
   if (d.price !== null && amounts.length === 0) return { ok: false, why: "missing_price" };
   if (d.action !== "accept" && SOUNDS_CLOSED.test(text)) return { ok: false, why: "contradicts_decision" };
   // The engine decides when to say "final"; the bluff record depends on it.
@@ -35,9 +39,9 @@ export function checkReply(reply: string, d: Decision, keeper?: ShopkeeperId): {
   return { ok: true };
 }
 
-type Lines = { mixed: string; en: string };
+export type Lines = { mixed: string; en: string };
 
-const LINES: Record<Decision["reason"], Lines> = {
+export const LINES: Record<Decision["reason"], Lines> = {
   met_price: { mixed: "ठीक है, {p} में deal पक्की! अभी pack कर देते हैं।", en: "Alright, {p} it is. Deal! I'll pack it right away." },
   good_offer: { mixed: "चलिए, आपके लिए {p} में दे देते हैं। Deal पक्की!", en: "Fine, for you, {p}. It's a deal!" },
   conceded: { mixed: "देखिए, आपके लिए {p} कर देते हैं। अब बताइए।", en: "Look, for you I can do {p}. What do you say?" },
@@ -52,17 +56,24 @@ const LINES: Record<Decision["reason"], Lines> = {
   out_of_rounds: { mixed: "बहुत देर हो गई, और भी customer हैं। फिर कभी आइए।", en: "I have other customers waiting. Come back another day." },
   buyer_walked: { mixed: "ठीक है, जैसी आपकी मर्ज़ी। फिर आइएगा।", en: "As you wish. Do come again." },
 };
-const ASK_AGAIN: Lines = { mixed: "ज़रा साफ़ बताइए, कितने रुपये बोले आपने?", en: "Sorry, how many rupees did you say?" };
+export const ASK_AGAIN: Lines = { mixed: "ज़रा साफ़ बताइए, कितने रुपये बोले आपने?", en: "Sorry, how many rupees did you say?" };
 
-const FINAL_LINES: Record<Tell, Lines> = {
+export const FINAL_LINES: Record<Tell, Lines> = {
   calm: { mixed: " यह final है।", en: " That's my final price." },
   hurry: { mixed: " यह final है, जल्दी बोलिए, और customer खड़े हैं!", en: " Final price, decide fast, others are waiting!" },
   loss: { mixed: " यह final है, इसमें भी मेरा नुकसान है।", en: " That's final, I'm losing money even at this." },
   rapport: { mixed: " यह final है, आप तो घर के हैं, इसलिए दे रहे हैं।", en: " That's final, and only because you're like family." },
 };
 
+const fill = (line: string, price: number | null) => line.replace("{p}", price === null ? "" : formatRupees(price));
+
 /** A line that is always correct, for when the model is slow, down or wrong. */
-export function templateReply(d: Decision, lang: Language): string {
+export function templateReply(d: Decision, lang: Language, keeper: ShopkeeperId = "stubborn"): string {
+  if (isRegional(lang)) {
+    const lines = native[lang][SHOPKEEPERS[keeper].gender];
+    const say = lines[d.reason === "confirm_amount" && d.price === null ? "ask_again" : d.reason];
+    return fill(say, d.price) + (d.isFinal && d.price !== null ? ` ${lines[d.tell ?? "calm"]}` : "");
+  }
   const line = d.reason === "confirm_amount" && d.price === null ? ASK_AGAIN : LINES[d.reason];
   const text = lang === "en" ? line.en : line.mixed;
   const end = FINAL_LINES[d.tell ?? "calm"];
@@ -71,6 +82,7 @@ export function templateReply(d: Decision, lang: Language): string {
 }
 
 export function openingLine(keeper: ShopkeeperId, asking: number, lang: Language): string {
+  if (isRegional(lang)) return fill(native[lang][SHOPKEEPERS[keeper].gender][`open_${keeper}`], asking);
   const p = formatRupees(asking);
   if (lang === "en") {
     return { friendly: `Come, come! This one is ${p}. Tell me, what do you think?`, stubborn: `${p}. Good quality costs money.`, fast: `Best piece in the market, ${p}! Shall I pack it?` }[keeper];

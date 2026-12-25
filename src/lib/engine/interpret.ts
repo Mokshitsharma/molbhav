@@ -23,6 +23,25 @@ export interface RawIntent {
 
 const clean = (t: string) => t.normalize("NFD").replace(/\u093c/g, "").normalize("NFC").toLowerCase().replace(/[.,!?।]/g, " ");
 
+/**
+ * Two hearings of one clip, in the buyer's language and in English. If both contain
+ * a price and none match, someone misheard, so the shopkeeper should ask.
+ */
+export function hearingsDiffer(native: string, english: string): boolean {
+  const prices = (s: string) => parseAmounts(s, { strict: true }).map((a) => a.value).filter((v) => v >= 100);
+  const a = prices(native), b = prices(english);
+  return a.length > 0 && b.length > 0 && !a.some((v) => b.includes(v));
+}
+
+/**
+ * toMove for any language. Our number parser reads Hindi and English, so other languages
+ * are read from their English hearing. A disagreement makes the shopkeeper ask.
+ */
+export function understand(text: string, english: string | null, raw: RawIntent, ctx: { currentPrice: number; pendingOffer: number | null }): BuyerMove {
+  const move = toMove(english || text, raw, ctx);
+  return english && move.offer !== null && hearingsDiffer(text, english) ? { ...move, offerUnclear: true } : move;
+}
+
 /** Keyword reader used when the language model is unavailable. */
 export function heuristicIntent(transcript: string): RawIntent {
   const t = clean(transcript);
@@ -31,9 +50,9 @@ export function heuristicIntent(transcript: string): RawIntent {
   const has = (re: RegExp) => re.test(t);
   let intent: Intent = "off_topic";
   if (amounts.length) intent = "offer";
-  else if (has(/(rehne do|rahne do|chalta hu|chalte hai|jaa? raha|jaa? rahi|nahi chahiye|nahi lena|leaving|no thanks|रहने दो|चलता हू|चलती हू|जा रह|नहीं चाहिए|नही चाहिए|नहीं लेना)/)) intent = "leave";
-  else if (has(/(kam kar|kam ho|kam me|discount|zyada hai|jyada hai|mehnga|mahanga|mehenga|last price|best price|lower|cheaper|expensive|कम कर|कम हो|कम में|डिस्काउंट|ज्यादा है|महंगा|लास्ट प्राइस)/)) intent = "ask_discount";
-  else if (has(/(^|\s)(done|deal|manzoor|pack kar|le leta|le leti|le lunga|le lungi|i'll take it|डन|डील|मंजूर|पैक कर|ले लेता|ले लेती|ले लूंगा|ले लूंगी)/)) intent = "accept";
+  else if (has(/(rehne do|rahne do|chalta hu|chalte hai|jaa? raha|jaa? rahi|nahi chahiye|nahi lena|leaving|leave it|let it be|going now|don't want|do not want|no thanks|रहने दो|चलता हू|चलती हू|जा रह|नहीं चाहिए|नही चाहिए|नहीं लेना)/)) intent = "leave";
+  else if (has(/(kam kar|kam ho|kam me|discount|zyada hai|jyada hai|mehnga|mahanga|mehenga|last price|best price|lower|cheaper|expensive|costly|reduce|too much|less price|कम कर|कम हो|कम में|डिस्काउंट|ज्यादा है|महंगा|लास्ट प्राइस)/)) intent = "ask_discount";
+  else if (has(/(^|\s)(done|deal|manzoor|pack kar|le leta|le leti|le lunga|le lungi|i'll take it|i will take it|pack it|agreed|डन|डील|मंजूर|पैक कर|ले लेता|ले लेती|ले लूंगा|ले लूंगी)/)) intent = "accept";
   else if (has(/(namaste|namaskar|hello|hi |नमस्ते|नमस्कार|हेलो|हैलो)/)) intent = "greeting";
   else if (tactic !== "none") intent = "ask_discount";
   else if (/[?]/.test(transcript) || has(/(kya|kitna|kaisa|kaun|warranty|guarantee|क्या|कितना|कितने|कैसा|कौन|वारंटी|गारंटी)/)) intent = "question";
