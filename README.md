@@ -13,8 +13,8 @@ Shopkeepers say "final price" all the time. Often it is not final. MolBhav lets 
 ## Try it in one minute
 
 1. Open https://molbhav-six.vercel.app and tap **Bargain now**. The sample is a mixer grinder at ₹4,500, and you want it for ₹3,600.
-2. Say "भैया, तीन हज़ार में दे दो", or type it.
-3. When he says "final", look at the bluff meter and offer a little more. Close the deal.
+2. Say "दीदी, तीन हज़ार में दे दो", or type it.
+3. When she says "final", look at the bluff meter and offer a little more. Close the deal.
 4. The scorecard shows which "finals" were bluffs, and what to say next time.
 
 No microphone? Typing works, and there is a recorded demo at the bottom of the home page.
