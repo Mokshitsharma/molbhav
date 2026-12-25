@@ -9,6 +9,7 @@ import { Deal } from "./Deal";
 import { Landing, SAMPLE } from "./Landing";
 import { LangProvider, useLang } from "./lang";
 import { Savings } from "./Savings";
+import { Sides } from "./Sides";
 import { Result } from "./Result";
 
 const Demo = dynamic(() => import("./Demo").then((m) => m.Demo));
@@ -18,7 +19,7 @@ const Copilot = dynamic(() => import("./Copilot").then((m) => m.Copilot));
 
 type Screen = { at: "landing" } | { at: "demo" } | { at: "savings" } | { at: "bill" } | { at: "copilot"; from: FromBill | null } | { at: "deal" | "call"; first: SessionReply } | { at: "result"; token: string };
 
-export const Shop = () => <LangProvider><Screens /></LangProvider>;
+export const Shop = () => <LangProvider><Sides /><Screens /></LangProvider>;
 
 function Screens() {
   const { lang } = useLang();
@@ -67,6 +68,6 @@ function Screens() {
     return <Deal key={screen.first.token} first={screen.first} focus={focus} player={player} onQuit={home} onDemo={demo} onClosed={(token) => setScreen({ at: "result", token })} />;
   }
   if (screen.at === "call") return <Call key={screen.first.token} first={screen.first} onQuit={home} onClosed={(token) => setScreen({ at: "result", token })} />;
-  if (screen.at === "result") return <Result token={screen.token} item={quote.item} keeper={quote.shopkeeperId} onRetry={() => start(quote, focus)} onSavings={() => setScreen({ at: "savings" })} onChange={home} />;
+  if (screen.at === "result") return <Result token={screen.token} item={quote.item} keeper={quote.shopkeeperId} onRetry={() => start(quote, focus)} onShop={() => shop({ item: quote.item, askingPrice: quote.askingPrice, targetPrice: quote.targetPrice })} onSavings={() => setScreen({ at: "savings" })} onChange={home} />;
   return <Landing initial={quote} starting={starting} error={error} onStart={(q) => start(q)} onCall={(q) => start({ ...q, shopkeeperId: "stubborn" }, null, "call")} onDemo={demo} onBill={() => setScreen({ at: "bill" })} onShop={() => shop(null)} onSavings={() => { setError(null); setScreen({ at: "savings" }); }} />;
 }

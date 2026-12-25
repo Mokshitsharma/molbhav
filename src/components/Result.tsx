@@ -13,8 +13,8 @@ import lab from "./lab.json";
 import { useLang } from "./lang";
 import { Frame } from "./ui";
 
-export function Result({ token, item, keeper, onRetry, onChange, onSavings }: {
-  token: string; item: string; keeper: ShopkeeperId; onRetry: () => void; onChange: () => void; onSavings: () => void;
+export function Result({ token, item, keeper, onRetry, onChange, onSavings, onShop }: {
+  token: string; item: string; keeper: ShopkeeperId; onRetry: () => void; onChange: () => void; onSavings: () => void; onShop: () => void;
 }) {
   const { t } = useLang();
   const [card, setCard] = useState<Scorecard | null>(null);
@@ -37,6 +37,13 @@ export function Result({ token, item, keeper, onRetry, onChange, onSavings }: {
     <div className="grid grid-cols-2 gap-3">
       <button onClick={onRetry} className="btn py-3 text-lg">{t("Try again")}</button>
       <button onClick={onChange} className="rounded-[10px] border-2 border-ink/30 bg-white py-3 font-display text-lg font-bold">{t("Change deal")}</button>
+      {card && (
+        <section className="col-span-2 mt-1 rounded-xl border-2 border-teal bg-white px-5 py-4">
+          <h2 className="font-display text-xl font-bold text-teal">{t("Buying it for real?")}</h2>
+          <p className="mt-0.5">{t("Take your target of {price} into the shop. The app gives you one line to say at a time.", { price: formatRupees(card.targetPrice) })}</p>
+          <button onClick={onShop} className="mt-3 w-full rounded-[10px] bg-teal py-3 font-display text-lg font-bold text-white">{t("Help me at the shop")}</button>
+        </section>
+      )}
       <button onClick={onSavings} className="col-span-2 py-1 font-semibold underline">{t("See my habits and savings goal")}</button>
     </div>
   );
@@ -93,7 +100,7 @@ export function Card({ card, item, keeper, earlier, children }: {
         {card.claims.length === 0 ? <p className="mt-1">{t("{name} never said “final” this time.", { name })}</p> : (
           <>
             <p className="mt-1">
-              {t("{name} said “final” {n} times.", { name, n: card.claims.length })}{" "}
+              {card.claims.length === 1 ? t("{name} said “final” once.", { name }) : t("{name} said “final” {n} times.", { name, n: card.claims.length })}{" "}
               <b>{bluffs.length === 0 ? t("It was the truth.") : t("Bluffs: {n}. You caught {caught}.", { n: bluffs.length, caught })}</b>
             </p>
             <ul className="mt-2 space-y-1.5">
@@ -119,8 +126,8 @@ export function Card({ card, item, keeper, earlier, children }: {
       <button onClick={() => void shareScore(card, item, name)} className="rounded-[10px] border-2 border-teal bg-white py-3 font-display text-lg font-bold text-teal">{t("Share my scorecard")}</button>
       <p className="text-sm text-ink/80"><b>What works on {name}?</b> In {lab.perCell} simulated bargains, &ldquo;{top.name.toLowerCase()}&rdquo; got {top.discount}% off on average. Believing the first &ldquo;final&rdquo; got {believe.discount}%. <Link href="/lab" className="font-semibold underline">See the Strategy Lab</Link></p>
       <details className="text-sm">
-        <summary className="cursor-pointer text-ink/75">How this score works</summary>
-        <p className="mt-1">Price {card.parts.price}/60, reasons {card.parts.reasons}/15, bluffs {card.parts.bluffs}/15, conduct {card.parts.conduct}/10. The score is calculated in code. This was a practice deal, so no real money was saved.</p>
+        <summary className="cursor-pointer text-ink/75">{t("How this score works")}</summary>
+        <p className="mt-1">{t("Price {a}/60, reasons {b}/15, bluffs {c}/15, politeness {d}/10. The score is calculated in code. This was a practice deal, so no real money was saved.", { a: card.parts.price, b: card.parts.reasons, c: card.parts.bluffs, d: card.parts.conduct })}</p>
       </details>
     </div>
   );
