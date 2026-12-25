@@ -19,7 +19,7 @@ import { Wordmark } from "./ui";
 
 export const SAMPLE: Quote = { item: "Mixer grinder", askingPrice: 4500, targetPrice: 3600, shopkeeperId: "friendly", lang: "hinglish" };
 const MANNER: Record<ShopkeeperId, string> = { friendly: "Warm, patient", stubborn: "Proud, rarely lowers the price", fast: "Quick, bluffs a lot" };
-const VIDEO = "https://youtu.be/tokeYQYr9mY";
+const VIDEO = "https://youtu.be/sLsf9yYDIbo";
 const ROW = "block rounded-2xl border border-ink/12 bg-white px-5 py-4 text-left leading-snug hover:border-ink/30";
 
 export function Landing({ initial, starting, error, onStart, onCall, onDemo, onBill, onShop, onSavings }: {

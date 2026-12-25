@@ -4,9 +4,9 @@
 
 Try it: https://molbhav-six.vercel.app (no login; tap **Bargain now** and speak)
 
-[<img src="docs/video.png" alt="Watch the MolBhav demo video, 1 min 50 s" width="480">](https://youtu.be/tokeYQYr9mY)
+[<img src="docs/video.png" alt="Watch the MolBhav demo video, 2 min 6 s" width="480">](https://youtu.be/sLsf9yYDIbo)
 
-**Demo video (1:50):** https://youtu.be/tokeYQYr9mY. The real app, screen recorded. All voices in it are AI-generated.
+**Demo video (2:06):** https://youtu.be/sLsf9yYDIbo. The real app, screen recorded on 26 December 2026, with animations beside it. Some waits are trimmed. All voices in it are AI-generated.
 
 Shopkeepers say "final price" all the time. Often it is not final. MolBhav lets you practise against a shopkeeper who bluffs, shows you afterwards which "finals" were bluffs, and then helps you in a real shop.
 
