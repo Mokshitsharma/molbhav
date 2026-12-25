@@ -8,7 +8,8 @@ import { startRecording, type Recording } from "@/lib/client/recorder";
 import { formatRupees } from "@/lib/engine/numbers";
 import { Keeper } from "./Keeper";
 import { Latency, type TurnLog } from "./Latency";
-import { Bubble, Frame } from "./ui";
+import { useLang } from "./lang";
+import { Bubble, Frame, SendIcon } from "./ui";
 
 type Phase = "ready" | "listening" | "thinking" | "speaking";
 /** A reply started during a pause. Dropped if the buyer keeps talking. */
@@ -18,13 +19,15 @@ interface Line { who: "buyer" | "shopkeeper"; text: string; final?: boolean }
 const PHASE_TEXT: Record<Phase, string> = {
   ready: "Tap and talk", listening: "Listening… tap when done", thinking: "Thinking…", speaking: "Speaking… tap to interrupt",
 };
+/** The pressure Prism hears. "plain" needs no warning. */
 const TACTIC_TEXT: Record<string, string> = {
-  final_price: "“final price” pressure", quality: "praising quality", loss: "“I'm losing money”", rapport: "warmth and guilt", hurry: "hurrying you", plain: "plain talk",
+  final_price: "“final price” pressure", quality: "praising quality", loss: "“I am losing money”", rapport: "family talk", hurry: "hurrying you",
 };
 
 export function Deal({ first, focus, player, onClosed, onQuit, onDemo }: {
   first: SessionReply; /** What to practise, from earlier deals. */ focus: string | null; player: Player; onClosed: (token: string) => void; onQuit: () => void; onDemo: () => void;
 }) {
+  const { t } = useLang();
   const [view, setView] = useState(first.view);
   const [phase, setPhase] = useState<Phase>("ready");
   const [lines, setLines] = useState<Line[]>([{ who: "shopkeeper", text: first.reply }]);
@@ -48,7 +51,7 @@ export function Deal({ first, focus, player, onClosed, onQuit, onDemo }: {
         setPhase("speaking");
         if (endedAt === null) return;
         const firstAudio = Math.round(performance.now() - endedAt);
-        setLog((l) => l.map((t, i) => (i === l.length - 1 ? { ...t, firstAudio, firstSound: humAt.current ?? firstAudio } : t)));
+        setLog((l) => l.map((x, i) => (i === l.length - 1 ? { ...x, firstAudio, firstSound: humAt.current ?? firstAudio } : x)));
       },
       end: (ok) => {
         setPhase("ready");
@@ -58,9 +61,9 @@ export function Deal({ first, focus, player, onClosed, onQuit, onDemo }: {
   }, [player]);
 
   /** Prism runs beside the voice, so it never delays the reply. */
-  const readSeller = useCallback((t: string) => {
-    post<ReadReply>("/api/read", () => JSON.stringify({ token: t }))
-      .then((r) => { if (alive.current && token.current === t) setRead(r); })
+  const readSeller = useCallback((from: string) => {
+    post<ReadReply>("/api/read", () => JSON.stringify({ token: from }))
+      .then((r) => { if (alive.current && token.current === from) setRead(r); })
       .catch(() => {});
   }, []);
 
@@ -195,45 +198,45 @@ export function Deal({ first, focus, player, onClosed, onQuit, onDemo }: {
       <section className="flex items-end justify-between gap-3 px-5 pt-2">
         <div className="relative h-28 shrink-0">
           <Keeper id={view.shopkeeperId} mood={phase === "ready" ? "idle" : phase} />
-          <span className="absolute bottom-1.5 left-1/2 -translate-x-1/2 rounded-full border border-ink/25 bg-white px-2 py-0.5 text-xs font-semibold whitespace-nowrap">AI voice</span>
+          <span className="absolute bottom-1.5 left-1/2 -translate-x-1/2 rounded-full border border-ink/25 bg-white px-2 py-0.5 text-xs font-semibold whitespace-nowrap">{t("AI voice")}</span>
         </div>
         <div className="tag mb-3 px-5 py-2.5 text-right" aria-live="polite">
           <p className="max-w-40 truncate text-xs font-semibold">{view.item}</p>
           <p className="font-display text-4xl leading-none font-extrabold">{formatRupees(view.currentPrice)}</p>
-          <p className="mt-1 text-xs">{view.currentPrice < view.askingPrice && <s className="mr-2 opacity-70">{formatRupees(view.askingPrice)}</s>}target {formatRupees(view.targetPrice)}</p>
+          <p className="mt-1 text-xs">{view.currentPrice < view.askingPrice && <s className="mr-2 opacity-70">{formatRupees(view.askingPrice)}</s>}{t("target")} {formatRupees(view.targetPrice)}</p>
         </div>
       </section>
 
       <section className="counter grid grid-cols-2 gap-5 px-5 py-2.5 text-sm">
         <div>
-          <p className="font-semibold">Patience</p>
+          <p className="font-semibold">{t("Patience")}</p>
           <div className="mt-1 flex gap-1" role="meter" aria-label="Patience" aria-valuemin={0} aria-valuemax={view.maxPatience} aria-valuenow={view.patience}>
             {Array.from({ length: view.maxPatience }, (_, i) => (
               <span key={i} className={`h-2.5 flex-1 rounded-sm transition-colors ${i < view.patience ? (view.patience <= 2 ? "bg-chilli-light" : "bg-marigold") : "bg-white/20"}`} />
             ))}
           </div>
-          <p className="mt-1 text-xs opacity-85">{view.patience} of {view.maxPatience} left</p>
+          <p className="mt-1 text-xs opacity-85">{view.patience} / {view.maxPatience}</p>
         </div>
         <div>
-          <p className="flex justify-between font-semibold"><span>Bluff meter</span><span className="tabular-nums">{percent === null ? "" : `${percent}%`}</span></p>
+          <p className="flex justify-between font-semibold"><span>{t("Bluff meter")}</span><span className="tabular-nums">{percent === null ? "" : `${percent}%`}</span></p>
           <div className={`relative mt-1 h-2.5 rounded-sm bg-gradient-to-r from-chilli-light via-marigold to-[#7fd08a] transition-opacity ${percent === null ? "opacity-30" : ""}`} role="meter" aria-label="Estimated chance that this final price is a bluff" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent ?? undefined}>
             {percent !== null && <span className="absolute -top-1 h-4.5 w-1.5 -translate-x-1/2 rounded-full bg-white ring-2 ring-ink transition-[left] duration-500" style={{ left: `${percent}%` }} />}
           </div>
-          <p className="mt-1 truncate text-xs opacity-85">{percent !== null ? (percent >= 50 ? "Likely a bluff (estimate)" : "Maybe real (estimate)") : read?.tactic && read.tactic !== "plain" ? `Hearing ${TACTIC_TEXT[read.tactic]}` : "Wakes up at “final price”"}</p>
+          <p className="mt-1 text-xs leading-tight opacity-85">{percent !== null ? t(percent >= 50 ? "Likely a bluff (estimate)" : "Maybe real (estimate)") : read?.tactic && TACTIC_TEXT[read.tactic] ? t(TACTIC_TEXT[read.tactic]) : t("Wakes up at “final price”")}</p>
         </div>
       </section>
 
       <section className="min-h-0 flex-1 space-y-2.5 overflow-y-auto px-5 py-3" aria-label="Conversation" aria-live="polite">
-        {focus && <p className="rounded-lg bg-marigold/40 px-4 py-2 text-sm"><b>Practise this:</b> {focus}</p>}
+        {focus && <p className="rounded-lg bg-marigold/40 px-4 py-2 text-sm"><b>{t("Practise this:")}</b> {t(focus)}</p>}
         {lines.map((l, i) => (
           <Bubble key={i} who={l.who} name={view.shopkeeperName}>
             {l.text}
-            {l.final && <span className="mt-1 block text-xs font-semibold text-chilli">Said &ldquo;final&rdquo;. Real or bluff?</span>}
+            {l.final && <span className="mt-1 block text-xs font-semibold text-chilli">{t("Said “final”. Real or bluff?")}</span>}
           </Bubble>
         ))}
         {error && (
           <p role="alert" className="rounded-lg bg-chilli/10 px-4 py-2 text-sm text-chilli">
-            {errorText(error)} {OUTAGE.has(error) && <button onClick={onDemo} className="font-semibold underline">Play the recorded demo</button>}
+            {t(errorText(error))} {OUTAGE.has(error) && <button onClick={onDemo} className="font-semibold underline">{t("Play the recorded demo")}</button>}
           </p>
         )}
         <div ref={end} />
@@ -243,31 +246,31 @@ export function Deal({ first, focus, player, onClosed, onQuit, onDemo }: {
         {over ? (
           <div className="py-2 text-center">
             <p className="font-display text-2xl font-extrabold">
-              {view.finalPrice !== null ? `Deal at ${formatRupees(view.finalPrice)}` : view.status === "buyer_left" ? "You walked away" : `${view.shopkeeperName} ended the talk`}
+              {view.finalPrice !== null ? t("Deal at {price}", { price: formatRupees(view.finalPrice) }) : view.status === "buyer_left" ? t("You walked away") : t("{name} ended the talk", { name: view.shopkeeperName })}
             </p>
-            <button onClick={() => onClosed(token.current)} className="btn mt-2 w-full py-3 text-lg">See my scorecard</button>
+            <button onClick={() => onClosed(token.current)} className="btn mt-2 w-full py-3 text-lg">{t("See my scorecard")}</button>
           </div>
         ) : (
           <>
             {showHint && read && (
               <div className="mb-2 rounded-xl border-2 border-teal/30 bg-white px-4 py-2 text-sm">
-                <p className="text-ink/80">{read.hint.why}</p>
+                <p className="text-ink/80">{t(read.hint.why)}</p>
                 <p className="mt-0.5 text-base font-semibold">&ldquo;{read.hint.line}&rdquo;</p>
               </div>
             )}
-            <div className="grid grid-cols-[1fr_auto_1fr] items-center">
-              <button onClick={() => setShowHint((s) => !s)} disabled={!read} aria-expanded={showHint} className="justify-self-start rounded-lg px-1 py-2 text-sm font-semibold underline">{showHint ? "Hide hint" : "Give me a hint"}</button>
-              <button onClick={mic} disabled={phase === "thinking"} aria-label={PHASE_TEXT[phase]} className={`mic ${phase === "listening" ? "mic-live" : ""}`}>
+            <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
+              <button onClick={() => setShowHint((s) => !s)} disabled={!read} aria-expanded={showHint} className="justify-self-start rounded-lg px-1 py-2 leading-tight max-w-full text-xs wrap-anywhere min-[360px]:text-sm font-semibold underline">{showHint ? t("Hide hint") : t("Give me a hint")}</button>
+              <button onClick={mic} disabled={phase === "thinking"} aria-label={t(PHASE_TEXT[phase])} className={`mic ${phase === "listening" ? "mic-live" : ""}`}>
                 <svg viewBox="0 0 24 24" className="size-8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
                   {phase === "listening" ? <rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor" /> : (<><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></>)}
                 </svg>
               </button>
-              <button onClick={onQuit} className="justify-self-end rounded-lg px-1 py-2 text-sm font-semibold underline">Leave shop</button>
+              <button onClick={onQuit} className="justify-self-end rounded-lg px-1 py-2 text-right leading-tight max-w-full text-xs wrap-anywhere min-[360px]:text-sm font-semibold underline">{t("Leave shop")}</button>
             </div>
-            <p className="mt-1.5 text-center text-sm font-semibold" role="status">{PHASE_TEXT[phase]}</p>
+            <p className="mt-1.5 text-center text-sm font-semibold" role="status">{t(PHASE_TEXT[phase])}</p>
             <form onSubmit={submit} className="mt-1.5 flex gap-2">
-              <input value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={300} aria-label="Type your line" placeholder="Or type your line" className="field mt-0 min-w-0 flex-1" />
-              <button disabled={!draft.trim() || phase === "thinking" || phase === "listening"} className="btn px-5">Say</button>
+              <input value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={300} aria-label={t("Or type your line")} placeholder={t("Or type your line")} className="field mt-0 min-w-0 flex-1" />
+              <button disabled={!draft.trim() || phase === "thinking" || phase === "listening"} aria-label={t("Say")} className="btn px-4"><SendIcon /></button>
             </form>
           </>
         )}

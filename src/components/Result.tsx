@@ -10,11 +10,13 @@ import type { Scorecard } from "@/lib/engine/score";
 import type { ShopkeeperId } from "@/lib/engine/types";
 import { Keeper, KEEPER_NAMES } from "./Keeper";
 import lab from "./lab.json";
+import { useLang } from "./lang";
 import { Frame } from "./ui";
 
 export function Result({ token, item, keeper, onRetry, onChange, onSavings }: {
   token: string; item: string; keeper: ShopkeeperId; onRetry: () => void; onChange: () => void; onSavings: () => void;
 }) {
+  const { t } = useLang();
   const [card, setCard] = useState<Scorecard | null>(null);
   const [earlier, setEarlier] = useState<Attempt[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -33,16 +35,16 @@ export function Result({ token, item, keeper, onRetry, onChange, onSavings }: {
 
   const actions = (
     <div className="grid grid-cols-2 gap-3">
-      <button onClick={onRetry} className="btn py-3 text-lg">Try again</button>
-      <button onClick={onChange} className="rounded-[10px] border-2 border-ink/30 bg-white py-3 font-display text-lg font-bold">Change deal</button>
-      <button onClick={onSavings} className="col-span-2 py-1 font-semibold underline">See my habits and savings goal</button>
+      <button onClick={onRetry} className="btn py-3 text-lg">{t("Try again")}</button>
+      <button onClick={onChange} className="rounded-[10px] border-2 border-ink/30 bg-white py-3 font-display text-lg font-bold">{t("Change deal")}</button>
+      <button onClick={onSavings} className="col-span-2 py-1 font-semibold underline">{t("See my habits and savings goal")}</button>
     </div>
   );
   if (!card) {
     return (
       <Frame scroll>
         <div className="flex flex-1 flex-col justify-center gap-4 px-5 text-center">
-          <p role="status">{error ? errorText(error) : "Adding up your deal…"}</p>
+          <p role="status">{t(error ? errorText(error) : "Adding up your deal…")}</p>
           {error && actions}
         </div>
       </Frame>
@@ -54,6 +56,7 @@ export function Result({ token, item, keeper, onRetry, onChange, onSavings }: {
 export function Card({ card, item, keeper, earlier, children }: {
   card: Scorecard; item: string; keeper: ShopkeeperId; earlier: Attempt[]; children?: React.ReactNode;
 }) {
+  const { t } = useLang();
   const last = earlier.at(-1);
   const change = last ? card.score - last.score : null;
   const bluffs = card.claims.filter((c) => c.bluff);
@@ -70,7 +73,7 @@ export function Card({ card, item, keeper, earlier, children }: {
         <div className="pb-2 text-right">
           <p className="font-display text-6xl leading-none font-extrabold">{card.score}<span className="text-2xl">/100</span></p>
           <p className="text-sm font-semibold">
-            {change === null ? "First attempt on this quote" : change === 0 ? "Same as last time" : `${change > 0 ? "Up" : "Down"} ${Math.abs(change)} from last time`}
+            {change === null ? t("First attempt on this quote") : change === 0 ? t("Same as last time") : t(change > 0 ? "Up {n} from last time" : "Down {n} from last time", { n: Math.abs(change) })}
           </p>
         </div>
       </div>
@@ -78,26 +81,26 @@ export function Card({ card, item, keeper, earlier, children }: {
       <div className="tag px-7 py-3">
         <p className="text-sm font-semibold">{item}</p>
         <p className="font-display text-2xl font-extrabold">
-          {card.finalPrice === null ? "No deal" : <><s className="font-bold opacity-60">{formatRupees(card.askingPrice)}</s> {formatRupees(card.finalPrice)}</>}
+          {card.finalPrice === null ? t("No deal") : <><s className="font-bold opacity-60">{formatRupees(card.askingPrice)}</s> {formatRupees(card.finalPrice)}</>}
         </p>
         <p>
-          {card.finalPrice === null ? `Your target was ${formatRupees(card.targetPrice)}.` : <><b>Practice savings {formatRupees(card.practiceSavings)}</b>. {card.hitTarget ? "Target reached." : `Target was ${formatRupees(card.targetPrice)}.`}</>}
+          {card.finalPrice !== null && <><b>{t("Practice savings {amount}", { amount: formatRupees(card.practiceSavings) })}</b>. </>}{card.hitTarget ? t("Target reached.") : t("Your target was {price}.", { price: formatRupees(card.targetPrice) })}
         </p>
       </div>
 
       <section className="rounded-xl bg-teal px-5 py-4 text-white">
-        <h2 className="font-display text-xl font-bold">The bluff reveal</h2>
-        {card.claims.length === 0 ? <p className="mt-1">{name} never said &ldquo;final&rdquo; this time.</p> : (
+        <h2 className="font-display text-xl font-bold">{t("The bluff reveal")}</h2>
+        {card.claims.length === 0 ? <p className="mt-1">{t("{name} never said “final” this time.", { name })}</p> : (
           <>
             <p className="mt-1">
-              {name} said &ldquo;final&rdquo; {card.claims.length === 1 ? "once" : `${card.claims.length} times`}.{" "}
-              {bluffs.length === 0 ? "It was the truth." : <b>{bluffs.length === card.claims.length && bluffs.length === 1 ? "It was a bluff" : `${bluffs.length} ${bluffs.length === 1 ? "was a bluff" : "were bluffs"}`}, and you caught {caught}.</b>}
+              {t("{name} said “final” {n} times.", { name, n: card.claims.length })}{" "}
+              <b>{bluffs.length === 0 ? t("It was the truth.") : t("Bluffs: {n}. You caught {caught}.", { n: bluffs.length, caught })}</b>
             </p>
             <ul className="mt-2 space-y-1.5">
               {card.claims.map((c, i) => (
                 <li key={i} className="flex items-center justify-between rounded-lg bg-white/10 px-3 py-1.5">
                   <span>&ldquo;{formatRupees(c.price)}, final&rdquo;</span>
-                  <b className={c.bluff ? "text-marigold" : ""}>{c.bluff ? (c.caught ? "Bluff, caught" : "Bluff, missed") : "True"}</b>
+                  <b className={c.bluff ? "text-marigold" : ""}>{c.bluff ? (c.caught ? t("Bluff, caught") : t("Bluff, missed")) : t("True")}</b>
                 </li>
               ))}
             </ul>
@@ -106,14 +109,14 @@ export function Card({ card, item, keeper, earlier, children }: {
       </section>
 
       <dl className="divide-y divide-ink/15 rounded-xl bg-white px-5">
-        <div className="py-3"><dt className="text-sm font-semibold text-teal">Your best line</dt><dd>{card.bestLine ? <>&ldquo;{card.bestLine.text}&rdquo; <span className="whitespace-nowrap font-semibold">took off {formatRupees(card.bestLine.drop)}</span></> : "No line moved the price this time."}</dd></div>
-        <div className="py-3"><dt className="text-sm font-semibold text-chilli">Biggest mistake</dt><dd>{card.mistakeText}</dd></div>
-        <div className="py-3"><dt className="text-sm font-semibold text-teal">Say this next time</dt><dd className="text-lg font-semibold">&ldquo;{card.betterLine}&rdquo;</dd></div>
+        <div className="py-3"><dt className="text-sm font-semibold text-teal">{t("Your best line")}</dt><dd>{card.bestLine ? <>&ldquo;{card.bestLine.text}&rdquo; <span className="whitespace-nowrap font-semibold">{t("took off {amount}", { amount: formatRupees(card.bestLine.drop) })}</span></> : t("No line moved the price this time.")}</dd></div>
+        <div className="py-3"><dt className="text-sm font-semibold text-chilli">{t("Biggest mistake")}</dt><dd>{t(card.mistakeText)}</dd></div>
+        <div className="py-3"><dt className="text-sm font-semibold text-teal">{t("Say this next time")}</dt><dd className="text-lg font-semibold">&ldquo;{card.betterLine}&rdquo;</dd></div>
       </dl>
 
-      {card.hitTarget && keeper !== "stubborn" && <p className="text-center">Ready for a harder one? Try <b>Gupta ji</b>, or set a lower target.</p>}
+      {card.hitTarget && keeper !== "stubborn" && <p className="text-center">{t("Ready for a harder one? Try {name}, or set a lower target.", { name: KEEPER_NAMES.stubborn })}</p>}
       {children}
-      <button onClick={() => void shareScore(card, item, name)} className="rounded-[10px] border-2 border-teal bg-white py-3 font-display text-lg font-bold text-teal">Share my scorecard</button>
+      <button onClick={() => void shareScore(card, item, name)} className="rounded-[10px] border-2 border-teal bg-white py-3 font-display text-lg font-bold text-teal">{t("Share my scorecard")}</button>
       <p className="text-sm text-ink/80"><b>What works on {name}?</b> In {lab.perCell} simulated bargains, &ldquo;{top.name.toLowerCase()}&rdquo; got {top.discount}% off on average. Believing the first &ldquo;final&rdquo; got {believe.discount}%. <Link href="/lab" className="font-semibold underline">See the Strategy Lab</Link></p>
       <details className="text-sm">
         <summary className="cursor-pointer text-ink/75">How this score works</summary>

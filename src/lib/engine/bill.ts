@@ -1,10 +1,11 @@
+import type { Values } from "./languages";
 import { formatRupees } from "./numbers";
 
 export interface BillItem { name: string; quantity: number; unitPrice: number | null; amount: number }
 export interface BillLine { label: string; amount: number }
 export interface Bill { seller: string | null; items: BillItem[]; charges: BillLine[]; taxes: BillLine[]; discount: number; total: number | null }
 
-export interface Tip { kind: "maths" | "fee" | "bulk" | "bundle" | "quote" | "tax"; title: string; why: string; line: string | null }
+export interface Tip { kind: "maths" | "fee" | "bulk" | "bundle" | "quote" | "tax"; title: string; why: string; line: string | null; /** Fills the {gaps} in all three. */ values: Values }
 
 const num = (v: unknown): number | null => {
   const n = typeof v === "number" ? v : typeof v === "string" ? Number(v.replace(/[₹,\s]/g, "")) : NaN;
@@ -49,28 +50,29 @@ export function billTips(b: Bill): Tip[] {
   const total = b.total;
   const extra = total === null ? 0 : Math.round(total - addedUp(b));
   if (extra >= 2) {
-    tips.push({ kind: "maths", title: `The total is ${formatRupees(extra)} more than its lines`, why: `The lines we read add up to ${formatRupees(addedUp(b))}, but the bill says ${formatRupees(total!)}. Check it before you pay.`, line: `Total एक बार फिर जोड़िए, ${formatRupees(extra)} ज़्यादा लग रहा है।` });
+    tips.push({ kind: "maths", title: "The total is {extra} more than its lines", why: "The lines we read add up to {sum}, but the bill says {total}. Check it before you pay.", line: "Total एक बार फिर जोड़िए, {extra} ज़्यादा लग रहा है।", values: { extra: formatRupees(extra), sum: formatRupees(addedUp(b)), total: formatRupees(total!) } });
   }
   for (const r of wrongRows(b).slice(0, 2)) {
     const should = Math.round(r.unitPrice! * r.quantity);
-    if (r.amount > should) tips.push({ kind: "maths", title: `Check the row for ${r.name}`, why: `${r.quantity} at ${formatRupees(r.unitPrice!)} is ${formatRupees(should)}, but the row says ${formatRupees(r.amount)}.`, line: `${spoken(r.name)} का हिसाब फिर से देखिए।` });
+    if (r.amount > should) tips.push({ kind: "maths", title: "Check the row for {name}", why: "{quantity} at {rate} is {should}, but the row says {amount}.", line: "{item} का हिसाब फिर से देखिए।", values: { name: r.name, item: spoken(r.name), quantity: r.quantity, rate: formatRupees(r.unitPrice!), should: formatRupees(should), amount: formatRupees(r.amount) } });
   }
   for (const c of [...b.charges].sort((x, y) => y.amount - x.amount).slice(0, 3)) {
-    tips.push({ kind: "fee", title: `${c.label}: ${formatRupees(c.amount)}`, why: "This is an add-on, not the item itself. Ask for it to be dropped.", line: `${spoken(c.label)} के ${formatRupees(c.amount)} हटा दीजिए, फिर final करते हैं।` });
+    tips.push({ kind: "fee", title: "{name}: {amount}", why: "This is an add-on, not the item itself. Ask for it to be dropped.", line: "{item} के {amount} हटा दीजिए, फिर final करते हैं।", values: { name: c.label, item: spoken(c.label), amount: formatRupees(c.amount) } });
   }
   const many = b.items.filter((i) => i.quantity >= 2 && Number.isInteger(i.quantity)).sort((x, y) => y.amount - x.amount)[0];
-  if (many) tips.push({ kind: "bulk", title: `You are buying ${many.quantity} of ${many.name}`, why: "Quantity is a fair reason to ask for a better rate.", line: `${many.quantity} ले रहे हैं, rate थोड़ा कम कीजिए।` });
-  if (b.items.length >= 2) tips.push({ kind: "bundle", title: `${b.items.length} items on one bill`, why: "Ask for one price for everything together.", line: "सब एक साथ ले रहे हैं, पूरे bill पर कुछ कम कीजिए।" });
-  if (b.taxes.length) tips.push({ kind: "tax", title: "Tax follows the price", why: "Bargain on the item price. The tax falls with it. Keep the bill, you need it for returns and warranty.", line: null });
-  tips.push({ kind: "quote", title: "Another shop's quote", why: "Mention it only if you really have one. Show it if asked.", line: null });
+  if (many) tips.push({ kind: "bulk", title: "You are buying {quantity} of {name}", why: "Quantity is a fair reason to ask for a better rate.", line: "{quantity} ले रहे हैं, rate थोड़ा कम कीजिए।", values: { quantity: many.quantity, name: many.name } });
+  if (b.items.length >= 2) tips.push({ kind: "bundle", title: "{n} items on one bill", why: "Ask for one price for everything together.", line: "सब एक साथ ले रहे हैं, पूरे bill पर कुछ कम कीजिए।", values: { n: b.items.length } });
+  if (b.taxes.length) tips.push({ kind: "tax", title: "Tax follows the price", why: "Bargain on the item price. The tax falls with it. Keep the bill, you need it for returns and warranty.", line: null, values: {} });
+  tips.push({ kind: "quote", title: "Another shop's quote", why: "Mention it only if you really have one. Show it if asked.", line: null, values: {} });
   return tips;
 }
 
+const SPARE_LINES = ["अभी payment कर देंगे, best price बताइए।", "इसमें थोड़ा कम हो सकता है?", "अच्छा भाव दीजिए, फिर आपके पास ही आएँगे।"];
+
 /** Three things to say, most valuable first. */
-export function threeLines(b: Bill): string[] {
-  const own = billTips(b).flatMap((t) => (t.line ? [t.line] : []));
-  const spare = ["अभी payment कर देंगे, best price बताइए।", "इसमें थोड़ा कम हो सकता है?", "अच्छा भाव दीजिए, फिर आपके पास ही आएँगे।"];
-  return [...own, ...spare].slice(0, 3);
+export function threeLines(b: Bill): { line: string; values: Values }[] {
+  const own = billTips(b).flatMap(({ line, values }) => (line ? [{ line, values }] : []));
+  return [...own, ...SPARE_LINES.map((line) => ({ line, values: {} }))].slice(0, 3);
 }
 
 /** A fact from the bill, not a market price: what is left if every add-on is dropped. */

@@ -48,7 +48,7 @@ export function hint(p: Position, bluff: number | null, lang: Language = "hingli
   }
   const offer = nextOffer(p);
   if (bluff !== null && bluff < 0.4 && p.lastOffer !== null && p.lastOffer >= p.targetPrice) {
-    return { move: "decide", offer: null, why: "Little room seems left. Pay this price or walk away.", line: hindi ? "रहने दीजिए, फिर कभी देखेंगे।" : "Let it be. Maybe another time." };
+    return { move: "decide", offer: null, why: "The price can hardly go lower. Pay it or walk away.", line: hindi ? "रहने दीजिए, फिर कभी देखेंगे।" : "Let it be. Maybe another time." };
   }
   const opener = OPENERS.find(([t]) => !p.usedTactics.includes(t));
   return {

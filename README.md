@@ -128,7 +128,7 @@ The speech came from Bulbul voices and the lines were written by Sarvam 105B, so
 
 ## Limits
 
-- Hints explain themselves in English, and the menus are in English. The bargaining itself is in your language.
+- The menus, hints and scorecard are in your language too. Sarvam 105B wrote them, Hindi was partly rewritten by hand, and tests check that no sentence is missing and no number changed. Native speakers have not reviewed the other nine. The recorded demo and Strategy Lab are in English.
 - Practice savings are not real savings. Real purchases are what users report themselves.
 - The app does not know market prices. The target always comes from you.
 - Rate limits, cached audio and circuit breakers are kept in memory per server instance, so they are approximate.
@@ -148,6 +148,7 @@ The speech came from Bulbul voices and the lines were written by Sarvam 105B, so
 | `npm run load` | Load and outage test. No key needed, run `npm run build` first |
 | `npm run smoke` | One live call to each model used in a turn |
 | `npm run eval:languages` | 54 spoken lines in nine languages against the live models |
+| `npm run ui-text` | Translates new screen text into the ten languages |
 | `npm run native-lines` | Rewrites the backup lines for those languages |
 | `npm run eval` | 20 scripted negotiations against the live models |
 | `npm run eval:bluff` | The held-out bluff meter test |

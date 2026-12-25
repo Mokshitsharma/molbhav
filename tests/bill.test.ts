@@ -11,7 +11,7 @@ describe("bills", () => {
   it("finds a total that is more than its lines", () => {
     const b = readBill(RAW);
     expect(addedUp(b)).toBe(7650);
-    expect(billTips(b)[0]).toMatchObject({ kind: "maths", title: "The total is ₹200 more than its lines" });
+    expect(billTips(b)[0]).toMatchObject({ kind: "maths", title: "The total is {extra} more than its lines", values: { extra: "₹200" } });
     expect(wrongRows(b).map((r) => r.name)).toEqual(["LED bulb"]);
     expect(withoutAddOns(b)).toBe(6800);
     expect(threeLines(b)).toHaveLength(3);

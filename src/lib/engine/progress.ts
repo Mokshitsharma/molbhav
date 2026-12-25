@@ -1,4 +1,5 @@
 import type { Mistake } from "./score";
+import type { Values } from "./languages";
 import type { ShopkeeperId, Tell } from "./types";
 
 /** Money goal for one calendar year. Only real purchases the user reports count, never practice. */
@@ -34,7 +35,7 @@ export function goalProgress(goal: Goal, deals: Purchase[], now: number) {
   return { saved, left, percent: Math.min(100, Math.floor((100 * saved) / goal.amount)), over, perMonth: over ? 0 : Math.ceil(left / months) };
 }
 
-export interface NextPractice { title: string; tip: string; keeper: ShopkeeperId }
+export interface NextPractice { title: string; /** Fills the {gaps} in the title. */ values?: Values; tip: string; keeper: ShopkeeperId }
 
 const TELL_TEXT: Record<Tell, { name: string; keeper: ShopkeeperId; tip: string }> = {
   hurry: { name: "being hurried", keeper: "fast", tip: "When they rush you, slow down. Pause, then repeat your price." },
@@ -71,7 +72,7 @@ export function nextPractice(attempts: Practice[]): NextPractice | null {
   const worst = habits(recent)[0];
   if (worst?.fell) {
     const t = TELL_TEXT[worst.tell];
-    return { title: `You fell for ${worst.name} in ${worst.fell} of ${worst.faced} ${worst.faced === 1 ? "bluff" : "bluffs"}.`, tip: t.tip, keeper: t.keeper };
+    return { title: "Your weak spot: {trick}. Times you met it: {faced}. Times you fell for it: {fell}.", values: { trick: worst.name, fell: worst.fell, faced: worst.faced }, tip: t.tip, keeper: t.keeper };
   }
   const count = new Map<Mistake, number>();
   for (const a of recent) if (a.mistake && MISTAKE_TEXT[a.mistake]) count.set(a.mistake, (count.get(a.mistake) ?? 0) + 1);

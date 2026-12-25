@@ -36,5 +36,9 @@ export function inScript(text: string, lang: Language): boolean {
   return SCRIPT[lang].test(text) && (lang === "mr" || !DEVANAGARI.test(text));
 }
 
+/** Puts values into the {gaps} of a sentence, in any language. */
+export type Values = Record<string, string | number>;
+export const fill = (s: string, values?: Values) => (values ? s.replace(/\{(\w+)\}/g, (all, k: string) => (k in values ? String(values[k]) : all)) : s);
+
 export type LanguageCode = `${Exclude<Language, "hinglish">}-IN`;
 export const languageCode = (l: Language): LanguageCode => (l === "hinglish" ? "hi-IN" : `${l}-IN`);
