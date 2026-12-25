@@ -86,7 +86,7 @@ export function Landing({ initial, starting, error, onStart, onDemo, onBill, onS
         </fieldset>
 
         <p className="text-center text-xs text-ink/75">
-          Your voice is sent to Sarvam AI for processing. This app does not store recordings. The shopkeepers are simulated, and their limits are not market prices.
+          Your voice is sent to Sarvam AI for processing. This app does not store recordings. The shopkeepers are simulated and speak with AI-generated voices. Their limits are not market prices.
         </p>
         <button type="button" onClick={onDemo} className="text-center text-sm font-semibold underline">Can&apos;t talk right now? Play the recorded demo</button>
         <Link href="/lab" className="text-center text-sm font-semibold underline">Which way of bargaining works? See the Strategy Lab</Link>

@@ -37,7 +37,7 @@
    "audio": "2s.mp3",
    "price": 4100,
    "patience": 7,
-   "bluff": 0.9693797899680566,
+   "bluff": 0.9068679213523865,
    "final": true
   },
   {
@@ -79,7 +79,7 @@
    "audio": "5s.mp3",
    "price": 3900,
    "patience": 4,
-   "bluff": 0.8976409091613891,
+   "bluff": 0.8009889125823973,
    "final": true
   },
   {

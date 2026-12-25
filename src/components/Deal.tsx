@@ -222,7 +222,7 @@ export function Deal({ first, player, onClosed, onQuit, onDemo }: {
 
       <section className="min-h-0 flex-1 space-y-2.5 overflow-y-auto px-5 py-3" aria-label="Conversation" aria-live="polite">
         {lines.map((l, i) => (
-          <Bubble key={i} who={l.who} name={view.shopkeeperName}>
+          <Bubble key={i} who={l.who} name={`${view.shopkeeperName} (AI voice)`}>
             {l.text}
             {l.final && <span className="mt-1 block text-xs font-semibold text-chilli">Said &ldquo;final&rdquo;. Real or bluff?</span>}
           </Bubble>

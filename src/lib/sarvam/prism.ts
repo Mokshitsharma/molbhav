@@ -1,6 +1,5 @@
 import "server-only";
 import type { Session } from "@/lib/server/session";
-import { calibrate } from "@/lib/engine/calibrate";
 import { guard } from "@/lib/server/guard";
 import { sarvam } from "./client";
 
@@ -52,7 +51,7 @@ export async function readSeller(state: Record<string, unknown>, saidFinal: bool
   const { tactic, bluff } = answers;
   if (tactic?.type !== "choice" || (saidFinal && bluff?.type !== "noul")) throw new Error("Unexpected Prism answer");
   const id = tactic.choice as SellerTactic;
-  return { bluff: bluff?.type === "noul" ? calibrate(bluff.noul) : null, tactic: id, tacticP: tactic.probabilities[id] ?? 0 };
+  return { bluff: bluff?.type === "noul" ? bluff.noul : null, tactic: id, tacticP: tactic.probabilities[id] ?? 0 };
 }
 
 /** Did the shopkeeper call the price final in their latest line? */

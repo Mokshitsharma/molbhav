@@ -36,7 +36,7 @@ export function Demo({ onStart, onBack }: { onStart: () => void; onBack: () => v
     void el.play().catch((e) => { if (e?.name === "NotAllowedError") skip(); });
   }
 
-  const label = <p className="bg-marigold px-5 py-1.5 text-center text-sm font-semibold">Recorded demo, not live. A real run from {data.recordedAt.slice(0, 10)}; the buyer&apos;s voice is synthetic too.</p>;
+  const label = <p className="bg-marigold px-5 py-1.5 text-center text-sm font-semibold">Recorded demo, not live. A real run from {data.recordedAt.slice(0, 10)}. Both voices are AI-generated.</p>;
   if (at >= STEPS.length) {
     return (
       <Frame scroll>{label}
@@ -60,7 +60,7 @@ export function Demo({ onStart, onBack }: { onStart: () => void; onBack: () => v
       </section>
       <p className="counter flex justify-between px-5 py-2 text-sm font-semibold"><span>Patience {seller.patience} of {data.maxPatience}</span><span>{p === null ? "Bluff meter" : `Bluff? ${Math.round(p * 100)}% (estimate)`}</span></p>
       <section className="min-h-0 flex-1 space-y-2.5 overflow-y-auto px-5 py-3">
-        {shown.map((s, i) => <Bubble key={i} who={s.who} name="Sunita didi">{s.text}{s.final && <span className="mt-1 block text-xs font-semibold text-chilli">Said &ldquo;final&rdquo;. Real or bluff?</span>}</Bubble>)}
+        {shown.map((s, i) => <Bubble key={i} who={s.who} name="Sunita didi (AI voice)">{s.text}{s.final && <span className="mt-1 block text-xs font-semibold text-chilli">Said &ldquo;final&rdquo;. Real or bluff?</span>}</Bubble>)}
         <div ref={end} />
       </section>
       <footer className="grid grid-cols-2 gap-3 border-t border-ink/10 px-5 py-4">

@@ -1,9 +1,8 @@
 /**
- * The held-out test for the bluff meter. The wording and the calibration were
+ * The held-out test for the bluff meter. The wording was
  * chosen on the development split; run this once per frozen choice.
  */
 import { readFileSync, writeFileSync } from "node:fs";
-import { BLUFF_FIT, calibrate } from "@/lib/engine/calibrate";
 import { sarvam } from "@/lib/sarvam/client";
 import { BLUFF_QUESTION } from "@/lib/sarvam/prism";
 
@@ -36,14 +35,13 @@ async function main() {
   const rows = [
     score("Always the average rate", test.map(() => base)),
     score("Keyword rule", test.map((r) => (PRESSURE.test(last(r)) ? hit : miss))),
-    score("Prism, as returned", raw),
-    score("Prism, calibrated (used in the app)", raw.map(calibrate)),
+    score("Prism, as returned (used in the app)", raw),
   ];
   console.table(rows);
   const md = [
     "# Bluff meter, held-out test", "",
     `Run ${new Date().toISOString()}. ${test.length} times a simulated shopkeeper said "final", ${test.filter((r) => r.bluff).length} of them bluffs, from deals not used for tuning.`,
-    `The wording and the calibration (${JSON.stringify(BLUFF_FIT)}) were picked on ${dev.length} separate claims.`, "",
+    `The question wording was picked on ${dev.length} separate claims.`, "",
     "| Method | Brier (lower is better) | Accuracy | Bluffs caught | Honest finals caught | AUC |", "|---|---|---|---|---|---|",
     ...rows.map((r) => `| ${r.name} | ${r.brier} | ${r.accuracy} | ${r.bluffsCaught} | ${r.honestCaught} | ${r.auc} |`), "",
     "These are the app's own shopkeepers, whose tells are designed into the game and described to Prism. This says nothing about real shopkeepers.", "",

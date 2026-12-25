@@ -158,7 +158,7 @@ export function Copilot({ from, player, onBack }: { from: FromBill | null; playe
             <p className="text-ink/80">{mv.why}</p>
             {advice.tactic && ANSWER[advice.tactic] && <p className="rounded-lg bg-marigold/30 px-3 py-2 text-sm">{ANSWER[advice.tactic]}</p>}
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-              <button onClick={() => void player.play(advice.speech, { start: () => {}, end: (ok) => !ok && setError("no_voice") })} className="font-semibold underline">Play in earphones</button>
+              <button onClick={() => void player.play(advice.speech, { start: () => {}, end: (ok) => !ok && setError("no_voice") })} className="font-semibold underline">Play in earphones (AI voice)</button>
               {mv.action === "offer" && <label className="flex items-center gap-2 font-semibold"><input type="checkbox" checked={said} onChange={(e) => setSaid(e.target.checked)} className="size-5 accent-[#0b4f4a]" />I said this offer</label>}
             </div>
           </>
