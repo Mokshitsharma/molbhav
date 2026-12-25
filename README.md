@@ -33,6 +33,8 @@ No microphone? Typing works, and there is a recorded demo at the bottom of the h
 8. **Practise on a hands-free call (beta)** with Gupta ji, in Hindi, Hinglish or English. No buttons, and you can interrupt.
 9. **Strategy Lab**: 7,500 simulated bargains that compare five ways to bargain.
 
+On a phone you can add MolBhav to the home screen and open it like an app. The savings goal, lesson, tricks and Strategy Lab are under **More ways to practise and save** on the home page.
+
 ## How it works
 
 ```mermaid
@@ -163,7 +165,7 @@ The speech came from Bulbul voices and the lines were written by Sarvam 105B, so
 ## Run it
 
 1. `npm install`
-2. Copy `.env.example` to `.env.local`. Fill in `SARVAM_API_KEY` and `SESSION_SECRET`. The third key is only for the hands-free call.
+2. Copy `.env.example` to `.env.local`. Fill in `SARVAM_API_KEY` and `SESSION_SECRET`. The third key is only for the hands-free call. `FEEDBACK_FORM` is optional: without it, the feedback screen stays hidden.
 3. `npm run dev`, then open http://localhost:3000
 
 | Command | What it does |
