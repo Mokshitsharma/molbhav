@@ -54,5 +54,23 @@ export async function readSeller(state: Record<string, unknown>, saidFinal: bool
   return { bluff: bluff?.type === "noul" ? bluff.noul : null, tactic: id, tacticP: tactic.probabilities[id] ?? 0 };
 }
 
+/**
+ * A real person selling, so our shopkeepers' habits do not apply. The 18% to 42% is a rule of this
+ * game (see FLOOR_SHARE in seller.ts). The wording was picked on a few lines of our own and has not
+ * been measured on real people, so the screens call the answer a guess.
+ */
+const PERSON_QUESTION = {
+  type: "noul" as const,
+  instructions: "In this game the seller's secret lowest price is anywhere from 18% to 42% below the first price, so a small price_down_percent hints at a bluff and a large one at the truth. Tone counts as much: hurry, losses, flattery and excuses hint at a bluff, and a calm, plain line hints at the truth. The seller just called their price final. Is that a bluff?",
+  criteria: { true: "It is a bluff: they still have room to go lower", false: "It is honest: they are at or very near their lowest price" },
+};
+/** The chance that the visitor's own "final price" is a bluff. */
+export async function judgeFinal(state: Record<string, unknown>): Promise<number> {
+  const res = await guard("prism", () => sarvam().decisions.create({ model: "sarvam-prism", state, questions: { bluff: PERSON_QUESTION } }, { timeoutInSeconds: 4, maxRetries: 0 }));
+  const bluff = (res.answers as Record<string, (typeof res.answers)[string] | undefined>).bluff;
+  if (bluff?.type !== "noul") throw new Error("Unexpected Prism answer");
+  return bluff.noul;
+}
+
 /** Did the shopkeeper call the price final in their latest line? */
 export const justSaidFinal = (s: Session) => s.deal.claims.at(-1)?.round === s.deal.round;

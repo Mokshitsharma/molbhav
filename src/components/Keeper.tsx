@@ -3,10 +3,21 @@ import type { ShopkeeperId } from "@/lib/engine/types";
 export type Mood = "idle" | "listening" | "thinking" | "speaking";
 export const KEEPER_NAMES: Record<ShopkeeperId, string> = { friendly: "Sunita didi", stubborn: "Gupta ji", fast: "Raju bhai" };
 
+/** The shopkeepers, and the customer in "You be the shopkeeper". */
+type Face = ShopkeeperId | "buyer";
 const INK = "#24140f";
-const SKIN: Record<ShopkeeperId, string> = { friendly: "#b97a4a", stubborn: "#c58d5e", fast: "#a86c40" };
+const SKIN: Record<Face, string> = { buyer: "#c08a58", friendly: "#b97a4a", stubborn: "#c58d5e", fast: "#a86c40" };
 
-function Behind({ id }: { id: ShopkeeperId }) {
+function Behind({ id }: { id: Face }) {
+  if (id === "buyer") {
+    return (
+      <>
+        <path d="M60 70c0-34 18-50 40-50s40 16 40 50c0 30 6 52 2 66H58c-4-14 2-36 2-66z" fill={INK} />
+        <path d="M22 170c4-44 34-56 78-56s74 12 78 56z" fill="#0b6f68" />
+        <path d="M60 118l70 52h16L70 115z" fill="#f2c230" />
+      </>
+    );
+  }
   if (id === "friendly") {
     return (
       <>
@@ -34,7 +45,8 @@ function Behind({ id }: { id: ShopkeeperId }) {
   );
 }
 
-function Hair({ id }: { id: ShopkeeperId }) {
+function Hair({ id }: { id: Face }) {
+  if (id === "buyer") return <path d="M66 70c-2-30 14-44 36-44 20 0 34 14 32 42-10-6-18-16-22-26-8 14-26 24-46 28z" fill={INK} />;
   if (id === "friendly") return <path d="M68 62c4-20 18-28 32-28s28 8 32 28c-10-10-20-16-32-22-12 6-22 12-32 22z" fill={INK} />;
   if (id === "stubborn") {
     return (
@@ -47,7 +59,8 @@ function Hair({ id }: { id: ShopkeeperId }) {
   return <path d="M66 66c-6-30 14-42 34-42 24 0 40 12 34 42l-6-16c-14 2-30-2-40-10-4 8-12 12-16 12z" fill={INK} />;
 }
 
-function Extras({ id }: { id: ShopkeeperId }) {
+function Extras({ id }: { id: Face }) {
+  if (id === "buyer") return <><circle cx="100" cy="55" r="2.6" fill="#b3203a" /><circle cx="68" cy="90" r="3" fill="#f2c230" /><circle cx="132" cy="90" r="3" fill="#f2c230" /></>;
   if (id === "friendly") {
     return <><circle cx="100" cy="53" r="4" fill="#b3203a" /><circle cx="93" cy="84" r="1.8" fill="#f2c230" /><circle cx="67" cy="88" r="4" fill="#f2c230" /><circle cx="133" cy="88" r="4" fill="#f2c230" /></>;
   }
@@ -63,9 +76,9 @@ function Extras({ id }: { id: ShopkeeperId }) {
 }
 
 /** The shopkeeper behind the counter. The face follows the turn state. */
-export function Keeper({ id, mood }: { id: ShopkeeperId; mood: Mood }) {
+export function Keeper({ id, mood }: { id: Face; mood: Mood }) {
   return (
-    <svg viewBox="0 0 200 170" className="h-full w-auto" role="img" aria-label={`${KEEPER_NAMES[id]}, the shopkeeper`}>
+    <svg viewBox="0 0 200 170" className="h-full w-auto" role="img" aria-label={id === "buyer" ? "Kavita, the buyer" : `${KEEPER_NAMES[id]}, the shopkeeper`}>
       <Behind id={id} />
       <path d="M88 96h24v22c-6 9-18 9-24 0z" fill="#8d5630" />
       <ellipse cx="100" cy="72" rx="32" ry="38" fill={SKIN[id]} />

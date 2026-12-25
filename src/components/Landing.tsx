@@ -93,6 +93,10 @@ export function Landing({ initial, starting, error, onStart, onCall, onDemo, onB
           </div>
         </details>
 
+        <Link href="/sell" className="flex items-center gap-3 overflow-hidden rounded-xl border-[3px] border-marigold bg-white pr-4">
+          <span className="h-18 shrink-0 self-end pt-2 pl-1"><Keeper id="buyer" mood="idle" /></span>
+          <span className="py-2"><b className="font-display text-lg">{tr("You be the shopkeeper")}</b><span className="block text-sm leading-snug">{tr("Say “final price” in your own voice. Can you fool the AI buyer?")}</span></span>
+        </Link>
         <div className="grid grid-cols-2 gap-3">
           <button type="button" onClick={onBill} className="rounded-xl bg-teal px-4 py-3 text-left text-white"><b className="font-display text-lg">{tr("Check a bill")}</b><span className="block text-sm leading-snug opacity-90">{tr("Find add-on fees and adding mistakes")}</span></button>
           <button type="button" onClick={onShop} className="rounded-xl bg-teal px-4 py-3 text-left text-white"><b className="font-display text-lg">{tr("At the shop now")}</b><span className="block text-sm leading-snug opacity-90">{tr("Get the next line to say, live")}</span></button>

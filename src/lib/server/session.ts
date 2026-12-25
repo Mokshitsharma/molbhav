@@ -15,8 +15,8 @@ export interface Session {
 
 export interface SpeechTicket {
   text: string;
-  /** "whisper" is the copilot speaking to the shopper. */
-  keeper: ShopkeeperId | "whisper";
+  /** "whisper" is the copilot speaking to the shopper, "buyer" the customer when the visitor sells. */
+  keeper: ShopkeeperId | "whisper" | "buyer";
   lang: Language;
 }
 

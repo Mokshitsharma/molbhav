@@ -31,7 +31,8 @@ No microphone? Typing works, and there is a recorded demo at the bottom of the h
 6. **Keep a New Year savings goal**: report what you really paid and watch it add up through the year. Practice deals never count. The app also remembers which tricks you fall for, such as being hurried, and picks the next shopkeeper and tip to match. This stays in your browser.
 7. **Watch a 26-second lesson** on three steps to bargain, in Hindi or Tamil, with captions.
 8. **Practise on a hands-free call (beta)** with Gupta ji, in Hindi, Hinglish or English. No buttons, and you can interrupt.
-9. **Strategy Lab**: 7,500 simulated bargains that compare five ways to bargain.
+9. **You be the shopkeeper**: swap sides. You get a secret lowest price and sell to an AI buyer. Say "final price" in your own voice, and Prism guesses if you mean it. At the end you see which bluffs fooled it.
+10. **Strategy Lab**: 7,500 simulated bargains that compare five ways to bargain.
 
 On a phone you can add MolBhav to the home screen and open it like an app. The savings goal, lesson, tricks and Strategy Lab are under **More ways to practise and save** on the home page.
 
@@ -63,7 +64,7 @@ Eleven Sarvam products, each doing one job:
 | Saaras `saaras:v4` | Hears the buyer and, in the shop, the shopkeeper. Code-mix mode for Hinglish | [stt.ts](src/lib/sarvam/stt.ts) |
 | Sarvam 105B `sarvam-105b-conversations` | Labels what the buyer meant as checked JSON, and words the engine's decision in the buyer's language | [chat.ts](src/lib/sarvam/chat.ts) |
 | Bulbul `bulbul:v4-flash` | Streams three shopkeeper voices and the earphone voice, with local voices where Bulbul has them | [tts.ts](src/lib/sarvam/tts.ts) |
-| Prism `sarvam-prism` | Estimates if a "final" is a bluff, and names the pressure being used | [prism.ts](src/lib/sarvam/prism.ts) |
+| Prism `sarvam-prism` | Estimates if a "final" is a bluff, and names the pressure being used. In **You be the shopkeeper** it judges your own "final" | [prism.ts](src/lib/sarvam/prism.ts) |
 | Document AI Extract | Reads bills and quotes from a photo or PDF | [docai.ts](src/lib/sarvam/docai.ts) |
 | Token Factory `gemma4` | Reads a price tag photo. Also takes over within the same turn when 105B is down or slow | [chat.ts](src/lib/sarvam/chat.ts) |
 | Dictate | Turns one spoken sentence into the item, their price and your price | [dictate.ts](src/lib/sarvam/dictate.ts) |
@@ -95,6 +96,8 @@ Everything below was measured, and the files are in `evals/results`.
 | **Prism, as used in the app** | **0.135** | **0.88** |
 
 It catches 94% of bluffs but recognises only 37% of honest finals, so it leans towards "bluff". An earlier version adjusted Prism's score with a small fitted curve. It did slightly worse on this same test (0.140), so it was removed. Our first question wording was worse than guessing. The shopkeepers' habits are part of the game and are described to Prism, so **this does not measure real shopkeepers**. For that reason the live shop screen shows no bluff percentage.
+
+**You be the shopkeeper** is a game, and Prism's guesses in it are not measured on real people. We picked the question on a few lines we wrote ourselves. Prism is told a rule of the game, that the lowest price is 18% to 42% below the first, but never your number. In those lines a calm "final" was believed once the price was about 18% down, and hurry or "I am losing money" was doubted at every price we tried. The guess only decides if the buyer believes you. Every price still comes from the code.
 
 **Strategy Lab** (simulated, `npm run lab`): buyers who kept bargaining politely after "final" got 3.7 points more discount than buyers who believed it (95% interval 3.4 to 3.9).
 

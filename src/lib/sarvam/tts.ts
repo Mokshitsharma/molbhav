@@ -9,6 +9,7 @@ const VOICES: Record<SpeechTicket["keeper"], { speaker: SarvamAI.TextToSpeechSpe
   friendly: { speaker: "roopa_hi_market", pace: 1 },
   stubborn: { speaker: "ashok_hi_character", pace: 0.95 },
   fast: { speaker: "tarun_hi_sales", pace: 1.2 },
+  buyer: { speaker: "kavya_hi_conversational", pace: 1.05 },
   whisper: { speaker: "sanchita_hi_assistant", pace: 1 },
 };
 

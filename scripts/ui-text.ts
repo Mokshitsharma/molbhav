@@ -10,6 +10,13 @@ import { uiProblem, uiStrings } from "./ui-strings";
 
 /** Short labels that could mean several things. */
 const NOTES: Record<string, string> = {
+  "You be the shopkeeper": "title of a game: the user plays the shopkeeper and an AI plays the buyer",
+  "Open my shop": "button: the user, as shopkeeper, starts the game", "Close my shop": "button: the user, as shopkeeper, stops the game",
+  "Your secret lowest price": "the lowest price at which the user, as shopkeeper, may sell",
+  "It was a bluff.": "the opposite of: It was the truth", "No bluffs this time": "heading. Use the word bluff",
+  "Round {n}/{all}": "which round of the game this is",
+  "Buyer offers": "label above the amount the buyer offers", "your price now": "the price the user, as shopkeeper, asks now",
+  "Did I fool the AI?": "button to see the result", "Practise as a buyer": "link: play as the buyer instead",
   Send: "button that sends the typed text", Say: "button that sends the buyer's typed line to the shopkeeper",
   Met: "table heading: how many times the user met this trick", "Fell for": "table heading: how many times the trick fooled the user", True: "the shopkeeper's 'final price' claim was true",
   target: "the price the buyer wants to pay", maximum: "the most the buyer will pay", Item: "the product being bought", Done: "button that closes the screen",

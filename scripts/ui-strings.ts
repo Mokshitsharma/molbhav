@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import ts from "typescript";
 import { inScript, type Language } from "../src/lib/engine/languages";
 
-const TABLES = new Set(["MANNER", "PHASE_TEXT", "CALL_TEXT", "TACTIC_TEXT", "HEAD", "ANSWER", "ERRORS", "MISTAKES", "MISTAKE_TEXT", "TELL_TEXT", "SPARE_LINES", "problem"]);
+const TABLES = new Set(["GOOD_NAMES", "MANNER", "PHASE_TEXT", "CALL_TEXT", "TACTIC_TEXT", "HEAD", "ANSWER", "ERRORS", "MISTAKES", "MISTAKE_TEXT", "TELL_TEXT", "SPARE_LINES", "problem"]);
 /** Files whose title, why, tip, name and line fields are shown through t(). */
 const FIELDS: Record<string, string[]> = {
   "src/lib/engine/bill.ts": ["title", "why", "line"], "src/lib/engine/progress.ts": ["title", "tip", "name"],
