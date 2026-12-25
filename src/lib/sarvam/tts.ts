@@ -1,6 +1,7 @@
 import "server-only";
 import type { SarvamAI } from "sarvamai";
 import type { SpeechTicket } from "@/lib/server/session";
+import { guard } from "@/lib/server/guard";
 import { sarvam } from "./client";
 
 const VOICES: Record<SpeechTicket["keeper"], { speaker: SarvamAI.TextToSpeechSpeaker; pace: number }> = {
@@ -12,7 +13,7 @@ const VOICES: Record<SpeechTicket["keeper"], { speaker: SarvamAI.TextToSpeechSpe
 
 /** Bulbul v4 Flash over HTTP streaming, so playback can start before synthesis ends. */
 export async function speak(t: SpeechTicket): Promise<ReadableStream<Uint8Array>> {
-  const res = await sarvam().textToSpeech.convertStream(
+  const res = await guard("tts", () => sarvam().textToSpeech.convertStream(
     {
       text: t.text,
       model: "bulbul:v4-flash",
@@ -23,7 +24,7 @@ export async function speak(t: SpeechTicket): Promise<ReadableStream<Uint8Array>
       output_audio_bitrate: "64k",
     },
     { timeoutInSeconds: 15, maxRetries: 0 },
-  );
+  ));
   const stream = res.stream();
   if (!stream) throw new Error("Empty audio response");
   return stream;

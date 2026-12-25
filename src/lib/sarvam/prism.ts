@@ -1,6 +1,7 @@
 import "server-only";
 import type { Session } from "@/lib/server/session";
 import { calibrate } from "@/lib/engine/calibrate";
+import { guard } from "@/lib/server/guard";
 import { sarvam } from "./client";
 
 export const SELLER_TACTICS = {
@@ -43,10 +44,10 @@ const TACTIC_QUESTION = { type: "choice" as const, instructions: "Which pressure
 
 /** Sarvam Prism: which pressure is the seller using and, if they just said "final", is it a bluff? */
 export async function readSeller(state: Record<string, unknown>, saidFinal: boolean): Promise<Reading> {
-  const res = await sarvam().decisions.create(
+  const res = await guard("prism", () => sarvam().decisions.create(
     { model: "sarvam-prism", state, questions: { tactic: TACTIC_QUESTION, ...(saidFinal && { bluff: BLUFF_QUESTION }) } },
     { timeoutInSeconds: 6, maxRetries: 0 },
-  );
+  ));
   const answers: Record<string, (typeof res.answers)[string] | undefined> = res.answers;
   const { tactic, bluff } = answers;
   if (tactic?.type !== "choice" || (saidFinal && bluff?.type !== "noul")) throw new Error("Unexpected Prism answer");

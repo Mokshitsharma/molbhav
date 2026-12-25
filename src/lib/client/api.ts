@@ -7,9 +7,10 @@ export interface Quote { item: string; askingPrice: number; targetPrice: number;
 export interface SessionReply { token: string; speech: string; reply: string; view: PublicView }
 export interface TurnReply extends SessionReply {
   heard: boolean;
+  action: string;
   transcript: string;
   saidFinal: boolean;
-  debug: { intent: string; tactic: string; intentBy: string; replyBy: string; rejected: string | null };
+  debug: { intent: string; tactic: string; intentBy: string; replyBy: string; rejected: string | null; guessed: boolean };
   ms: { stt: number | null; intent: number | null; engine: number | null; phrase: number | null };
 }
 export interface ReadReply { bluff: number | null; tactic: string | null; hint: Hint; ms: number | null }
@@ -41,12 +42,13 @@ const TRY_MS = 8_000;
  * A stuck connection is dropped after 8 s and tried once more. Safe to repeat:
  * the same token always gives the same negotiation state.
  */
-export async function post<T>(path: string, body: () => BodyInit, retry = true): Promise<T> {
+export async function post<T>(path: string, body: () => BodyInit, signal?: AbortSignal, retry = true): Promise<T> {
+  const timeout = AbortSignal.timeout(retry ? TRY_MS : 20_000);
   let res: Response;
   try {
-    res = await fetch(path, { method: "POST", body: body(), signal: AbortSignal.timeout(retry ? TRY_MS : 20_000) });
+    res = await fetch(path, { method: "POST", body: body(), signal: signal ? AbortSignal.any([signal, timeout]) : timeout });
   } catch {
-    if (retry) return post(path, body, false);
+    if (retry && !signal?.aborted) return post(path, body, signal, false);
     throw "network";
   }
   const data = await res.json().catch(() => ({}));

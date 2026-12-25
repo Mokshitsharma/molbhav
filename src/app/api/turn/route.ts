@@ -6,6 +6,7 @@ import { phrase, readIntent } from "@/lib/sarvam/chat";
 import { hasKey } from "@/lib/sarvam/client";
 import { transcribe } from "@/lib/sarvam/stt";
 import { fail, limited, sarvamFailure } from "@/lib/server/http";
+import type { Decision } from "@/lib/engine/types";
 import { SESSION_TTL, SPEECH_TTL, type Session, type SpeechTicket } from "@/lib/server/session";
 import { open, seal } from "@/lib/server/token";
 
@@ -15,7 +16,7 @@ const MAX_AUDIO = 2 * 1024 * 1024;
 const MAX_TEXT = 300;
 
 export async function POST(req: Request) {
-  if (limited(req, "turn", 20, 300)) return fail("rate_limited");
+  if (limited(req, "turn", 40, 500)) return fail("rate_limited");
   if (Number(req.headers.get("content-length") ?? 0) > MAX_AUDIO + 64 * 1024) return fail("too_large");
 
   const form = await req.formData().catch(() => null);
@@ -53,7 +54,13 @@ export async function POST(req: Request) {
   } else return fail("bad_request");
   transcript = transcript.slice(0, MAX_TEXT);
 
-  // 2. What did they mean? Keyword rules take over if the model fails.
+  // 2. What did they mean? Keyword rules guess at once, so the reply can be
+  // worded while the model reads the line. Rules also take over if it fails.
+  const recent = [...session.recent, { who: "buyer" as const, text: transcript }].slice(-5);
+  const word = (d: Decision) => phrase(d, { ...session, recent }, session.deal.shopkeeperId);
+  const guess = decide(session.deal, toMove(transcript, heuristicIntent(transcript), session.deal)).decision;
+  const early = word(guess);
+  early.catch(() => {});
   let raw: RawIntent;
   let intentBy: "model" | "rules" = "model";
   try {
@@ -69,12 +76,12 @@ export async function POST(req: Request) {
   const { state, decision } = await timed("engine", () => decide(session.deal, move));
 
   // 4. The model phrases it; the check rejects any other price.
-  const recent = [...session.recent, { who: "buyer" as const, text: transcript }].slice(-5);
+  const guessed = JSON.stringify(guess) === JSON.stringify(decision);
   let reply = templateReply(decision, session.lang);
   let replyBy: "model" | "template" = "template";
   let rejected: string | null = null;
   try {
-    const said = await timed("phrase", () => phrase(decision, { ...session, recent }, state.shopkeeperId));
+    const said = await timed("phrase", () => (guessed ? early : word(decision)));
     const check = checkReply(said, decision, state.shopkeeperId);
     if (check.ok) {
       reply = said;
@@ -96,7 +103,7 @@ export async function POST(req: Request) {
     action: decision.action,
     saidFinal: decision.isFinal,
     view: publicView(state),
-    debug: { intent: raw.intent, tactic: raw.tactic, intentBy, replyBy, rejected },
+    debug: { intent: raw.intent, tactic: raw.tactic, intentBy, replyBy, rejected, guessed },
     ms,
   });
 }

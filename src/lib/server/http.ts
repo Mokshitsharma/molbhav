@@ -1,5 +1,6 @@
 import "server-only";
 import { SarvamAIError } from "sarvamai";
+import { Overloaded } from "./guard";
 import { allow, visitor } from "./rate-limit";
 
 export type ErrorCode = "bad_request" | "expired" | "rate_limited" | "too_large" | "no_credits" | "busy" | "not_configured" | "upstream" | "bad_file" | "unreadable";
@@ -14,6 +15,7 @@ export function fail(code: ErrorCode): Response {
 
 /** Map a Sarvam failure to a code the page can explain. Never forwards the raw error. */
 export function sarvamFailure(where: string, e: unknown): ErrorCode {
+  if (e instanceof Overloaded) return "busy";
   const status = e instanceof SarvamAIError ? e.statusCode : undefined;
   console.error(`[sarvam:${where}]`, status ?? "", e instanceof Error ? e.message.slice(0, 300) : "unknown");
   if (status === 402) return "no_credits";

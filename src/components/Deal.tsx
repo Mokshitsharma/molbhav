@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { codeOf, errorText, OUTAGE, post, warmUp, type ReadReply, type SessionReply, type TurnReply } from "@/lib/client/api";
+import { soundsFinished } from "@/lib/client/endpoint";
 import type { Player } from "@/lib/client/player";
 import { startRecording, type Recording } from "@/lib/client/recorder";
 import { formatRupees } from "@/lib/engine/numbers";
@@ -10,6 +11,8 @@ import { Latency, type TurnLog } from "./Latency";
 import { Bubble, Frame } from "./ui";
 
 type Phase = "ready" | "listening" | "thinking" | "speaking";
+/** A reply started during a pause. Dropped if the buyer keeps talking. */
+interface Early { stop: AbortController; reply: Promise<TurnReply>; data: TurnReply | null }
 interface Line { who: "buyer" | "shopkeeper"; text: string; final?: boolean }
 
 const PHASE_TEXT: Record<Phase, string> = {
@@ -33,6 +36,8 @@ export function Deal({ first, player, onClosed, onQuit, onDemo }: {
 
   const token = useRef(first.token);
   const recording = useRef<Recording | null>(null);
+  const early = useRef<Early | null>(null);
+  const humAt = useRef<number | null>(null);
   const opening = useRef(false);
   const alive = useRef(true);
   const end = useRef<HTMLDivElement>(null);
@@ -43,7 +48,7 @@ export function Deal({ first, player, onClosed, onQuit, onDemo }: {
         setPhase("speaking");
         if (endedAt === null) return;
         const firstAudio = Math.round(performance.now() - endedAt);
-        setLog((l) => l.map((t, i) => (i === l.length - 1 ? { ...t, firstAudio } : t)));
+        setLog((l) => l.map((t, i) => (i === l.length - 1 ? { ...t, firstAudio, firstSound: humAt.current ?? firstAudio } : t)));
       },
       end: (ok) => {
         setPhase("ready");
@@ -62,29 +67,58 @@ export function Deal({ first, player, onClosed, onQuit, onDemo }: {
   useEffect(() => {
     alive.current = true;
     speak(first.speech, null);
+    void player.loadFillers(first.view.shopkeeperId);
     readSeller(first.token);
     return () => {
       alive.current = false;
       recording.current?.cancel();
+      early.current?.stop.abort();
       player.stop();
     };
   }, [first, player, speak, readSeller]);
   useEffect(() => { end.current?.scrollIntoView({ block: "nearest" }); }, [lines, error]);
 
-  async function send(part: { audio: Blob } | { text: string }) {
-    const endedAt = performance.now();
-    player.stop();
-    setPhase("thinking");
-    setError(null);
-    const form = () => {
+  type Part = { audio: Blob } | { text: string };
+  function ask(part: Part, signal?: AbortSignal) {
+    const from = token.current;
+    return post<TurnReply>("/api/turn", () => {
       const f = new FormData();
-      f.set("token", token.current);
+      f.set("token", from);
       if ("audio" in part) f.set("audio", part.audio, "turn");
       else f.set("text", part.text);
       return f;
-    };
+    }, signal);
+  }
+
+  /** Safe to throw away: the deal only moves when the page keeps the new token. */
+  function startEarly(audio: Blob) {
+    const stop = new AbortController();
+    const mine: Early = { stop, reply: ask({ audio }, stop.signal), data: null };
+    early.current = mine;
+    mine.reply.then((d) => {
+      if (early.current !== mine || !alive.current) return;
+      mine.data = d;
+      if (d.heard) player.prepare(d.speech);
+    }).catch(() => {});
+  }
+  function dropEarly() {
+    early.current?.stop.abort();
+    early.current = null;
+    player.stop();
+  }
+
+  async function send(part: Part, endedAt = performance.now()) {
+    const started = "audio" in part ? early.current : null;
+    humAt.current = null;
+    if (!started?.data) player.stop();
+    setPhase("thinking");
+    setError(null);
+    // With the reply already in, its voice is only a moment away.
+    if ("audio" in part && !started?.data?.heard) player.filler(() => { humAt.current = Math.round(performance.now() - endedAt); });
     try {
-      const data = await post<TurnReply>("/api/turn", form);
+      let data = started && (await started.reply.catch(() => null));
+      if (!data?.heard) data = await ask(part);
+      early.current = null;
       if (!alive.current) return true;
       if (!data.heard) throw "silence";
       token.current = data.token;
@@ -93,14 +127,16 @@ export function Deal({ first, player, onClosed, onQuit, onDemo }: {
       setLines((l) => [...l, { who: "buyer", text: data.transcript }, { who: "shopkeeper", text: data.reply, final: data.saidFinal }]);
       setView(data.view);
       const d = data.debug;
-      const note = `${d.intent}${d.tactic === "none" ? "" : ` + ${d.tactic}`} (${d.intentBy}), reply by ${d.replyBy}${d.rejected ? ` [${d.rejected}]` : ""}`;
-      setLog((l) => [...l, { ...data.ms, firstAudio: null, note }]);
+      const note = `${d.intent}${d.tactic === "none" ? "" : ` + ${d.tactic}`} (${d.intentBy}), reply by ${d.replyBy}${d.rejected ? ` [${d.rejected}]` : ""}${d.guessed ? ", started early on a guess" : ""}`;
+      const ms = data.ms;
+      setLog((l) => [...l, { ...ms, firstSound: null, firstAudio: null, note }]);
       setPhase("ready");
       speak(data.speech, endedAt);
       if (data.view.status === "open") readSeller(data.token);
       return true;
     } catch (e) {
       if (!alive.current) return true;
+      early.current = null;
       setError(codeOf(e));
       setPhase("ready");
       return false;
@@ -111,9 +147,10 @@ export function Deal({ first, player, onClosed, onQuit, onDemo }: {
     const rec = recording.current;
     if (!rec) return;
     recording.current = null;
-    const { audio, spoke } = await rec.stop();
+    const { audio, spoke, lastWordAt } = await rec.stop();
     if (!alive.current) return;
-    if (spoke) return void send({ audio });
+    if (spoke) return void send({ audio }, lastWordAt);
+    dropEarly();
     setPhase("ready");
     setError("silence");
   }
@@ -126,7 +163,11 @@ export function Deal({ first, player, onClosed, onQuit, onDemo }: {
     setError(null);
     warmUp();
     try {
-      const rec = await startRecording(() => void finish());
+      const rec = await startRecording(() => void finish(), {
+        pause: startEarly,
+        resume: dropEarly,
+        settled: () => Boolean(early.current?.data && soundsFinished(early.current.data)),
+      });
       if (!alive.current) return rec.cancel();
       recording.current = rec;
       setPhase("listening");

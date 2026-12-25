@@ -26,7 +26,7 @@ export function BillFlow({ onPractice, onShop, onBack }: { onPractice: (q: FromB
     try {
       const file = await prepareBill(await get());
       if (file.size > 4 * 1024 * 1024) throw "too_large";
-      const { job } = await post<{ job: string }>("/api/bill", () => { const f = new FormData(); f.set("file", file); return f; }, false);
+      const { job } = await post<{ job: string }>("/api/bill", () => { const f = new FormData(); f.set("file", file); return f; }, undefined, false);
       const until = Date.now() + 75_000;
       while (live.current) {
         await wait(1500);

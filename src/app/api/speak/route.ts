@@ -12,7 +12,7 @@ const HEADERS = { "Content-Type": "audio/mpeg", "Cache-Control": "private, max-a
 
 /** Only speaks lines this server signed, so it cannot be used as a free TTS proxy. */
 export async function GET(req: Request) {
-  if (limited(req, "speak", 40, 600)) return fail("rate_limited");
+  if (limited(req, "speak", 80, 1000)) return fail("rate_limited");
   const ticket = open<SpeechTicket>("speech", new URL(req.url).searchParams.get("t") ?? "");
   if (!ticket) return fail("expired");
 

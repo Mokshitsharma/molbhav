@@ -76,6 +76,32 @@ describe("a voice turn", () => {
     expect(r).toMatchObject({ action: "counter", debug: { intentBy: "rules", replyBy: "template" } });
   });
 
+  it("words the reply once when the quick guess was right, and again when it was wrong", async () => {
+    const line = async (d: { price: number; isFinal: boolean }) => `चलिए ₹${d.price} कर देते हैं।${d.isFinal ? " यह final है।" : ""}`;
+    const s = await (await start()).json();
+    mocks.phrase.mockImplementation(line);
+    mocks.readIntent.mockResolvedValue({ intent: "offer", tactic: "none", offer: 3500 });
+    expect((await (await say(s.token, { text: "3500 dunga" })).json()).debug).toMatchObject({ guessed: true, replyBy: "model" });
+    expect(mocks.phrase).toHaveBeenCalledTimes(1);
+
+    mocks.phrase.mockClear();
+    mocks.readIntent.mockResolvedValue({ intent: "leave", tactic: "none", offer: null });
+    const r = await (await say(s.token, { text: "3500 dunga" })).json();
+    expect(r.debug.guessed).toBe(false);
+    expect(mocks.phrase).toHaveBeenCalledTimes(2);
+    expect(r.reply).not.toContain("undefined");
+  });
+
+  it("gives the same prices when a line is sent twice, so early replies can be thrown away", async () => {
+    const s = await (await start()).json();
+    mocks.readIntent.mockResolvedValue({ intent: "offer", tactic: "none", offer: 3500 });
+    mocks.phrase.mockRejectedValue(new Error("down"));
+    const [a, b] = await Promise.all([say(s.token, { text: "3500 dunga" }), say(s.token, { text: "3500 dunga" })]);
+    const [x, y] = [await a.json(), await b.json()];
+    expect(x.view).toEqual(y.view);
+    expect(x.reply).toBe(y.reply);
+  });
+
   it("does not spend a round on silence", async () => {
     const s = await (await start()).json();
     mocks.transcribe.mockResolvedValue("");
