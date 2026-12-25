@@ -82,6 +82,8 @@ A wrong number is the worst mistake this app can make, and our number parser onl
 
 Everything below was measured, and the files are in `evals/results`.
 
+**First users** (December 2026): 5 to 10 people tried the app and rated it 9 out of 10 on average in a Google Form. This is a small early test, not a formal study.
+
 **Bluff meter** on 198 held-out "final price" claims made by the app's own shopkeepers. The question wording was picked on 214 other claims.
 
 | Method | Brier score (lower is better) | AUC |
@@ -146,6 +148,7 @@ The speech came from Bulbul voices and the lines were written by Sarvam 105B, so
 - Voice clips, photos and bills go to Sarvam for processing. This app does not store them. Sarvam's documentation lists an 8-day retention window for Document AI.
 - The hands-free call is different: it runs on Sarvam Voice Agents, which keeps a record of each call. The call screen says so before you start. During a call the encrypted deal, with no audio, waits in the host's cache for up to ten minutes.
 - The hidden lowest price travels only inside an encrypted token, so the browser cannot read it.
+- Feedback you choose to send goes to a Google Form that only the maker reads. The app does not keep a copy.
 - Text inside a bill or a sentence is treated as data. It cannot change the engine's rules.
 - Requests are rate limited per visitor, and rounds, clip length and file size are capped.
 
@@ -156,7 +159,6 @@ The speech came from Bulbul voices and the lines were written by Sarvam 105B, so
 - The app does not know market prices. The target always comes from you.
 - Rate limits, cached audio and circuit breakers are kept in memory per server instance, so they are approximate.
 - Speech is sent in clips at pauses, up to 3 early ones per turn. It is not streamed while you speak. iPhones that record MP4 skip the early start.
-- No user study has been done yet.
 
 ## Run it
 

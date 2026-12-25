@@ -8,6 +8,7 @@ import { isRegional } from "@/lib/engine/languages";
 import { formatRupees } from "@/lib/engine/numbers";
 import type { ShopkeeperId } from "@/lib/engine/types";
 import { totalSaved } from "@/lib/engine/progress";
+import { FEEDBACK_ON } from "./Feedback";
 import { GoalBar } from "./GoalBar";
 import { Keeper, KEEPER_NAMES } from "./Keeper";
 import { LanguagePicker } from "./LanguagePicker";
@@ -43,6 +44,12 @@ export function Landing({ initial, starting, error, onStart, onCall, onDemo, onB
   };
 
   const chosen: Quote = { item: item.trim(), askingPrice: a, targetPrice: t, shopkeeperId: keeper, lang };
+  const savings = (
+    <button type="button" onClick={onSavings} className="rounded-xl border-2 border-teal bg-white px-4 py-3 text-left">
+      <b className="font-display text-lg text-teal">{goal ? tr("My {year} savings goal", { year: goal.year }) : tr("Set a New Year savings goal")}</b>
+      {goal ? <GoalBar /> : <span className="block text-sm leading-snug">{real.length ? tr("You reported saving {amount} so far", { amount: formatRupees(totalSaved(real)) }) : tr("Track what you really save, and see which tricks you fall for")}</span>}
+    </button>
+  );
   return (
     <Frame scroll>
       <form className="flex flex-1 flex-col gap-5 px-5 pt-4 pb-8" onSubmit={(e) => { e.preventDefault(); if (!problem) onStart(chosen); }}>
@@ -90,22 +97,26 @@ export function Landing({ initial, starting, error, onStart, onCall, onDemo, onB
           <button type="button" onClick={onBill} className="rounded-xl bg-teal px-4 py-3 text-left text-white"><b className="font-display text-lg">{tr("Check a bill")}</b><span className="block text-sm leading-snug opacity-90">{tr("Find add-on fees and adding mistakes")}</span></button>
           <button type="button" onClick={onShop} className="rounded-xl bg-teal px-4 py-3 text-left text-white"><b className="font-display text-lg">{tr("At the shop now")}</b><span className="block text-sm leading-snug opacity-90">{tr("Get the next line to say, live")}</span></button>
         </div>
-        <button type="button" onClick={onSavings} className="rounded-xl border-2 border-teal bg-white px-4 py-3 text-left">
-          <b className="font-display text-lg text-teal">{goal ? tr("My {year} savings goal", { year: goal.year }) : tr("Set a New Year savings goal")}</b>
-          {goal ? <GoalBar /> : <span className="block text-sm leading-snug">{real.length ? tr("You reported saving {amount} so far", { amount: formatRupees(totalSaved(real)) }) : tr("Track what you really save, and see which tricks you fall for")}</span>}
-        </button>
 
-        <Lesson />
-        <Link href="/tricks" className="rounded-xl border-2 border-teal bg-white px-4 py-3">
-          <b className="font-display text-lg text-teal">{tr("8 shopkeeper tricks")}</b>
-          <span className="block text-sm leading-snug">{tr("What they say, and a polite reply with your price")}</span>
-        </Link>
+        {goal && savings}
+        <details>
+          <summary className="cursor-pointer py-1 text-center font-display text-lg font-bold">{tr("More ways to practise and save")}</summary>
+          <div className="mt-3 flex flex-col gap-4">
+            {!goal && savings}
+            <Lesson />
+            <Link href="/tricks" className="rounded-xl border-2 border-teal bg-white px-4 py-3">
+              <b className="font-display text-lg text-teal">{tr("8 shopkeeper tricks")}</b>
+              <span className="block text-sm leading-snug">{tr("What they say, and a polite reply with your price")}</span>
+            </Link>
+            <Link href="/lab" className="text-center text-sm font-semibold underline">{tr("Which way of bargaining works? See the Strategy Lab")}</Link>
+            {FEEDBACK_ON && <Link href="/feedback" className="text-center text-sm font-semibold underline">{tr("Tell us what you think")}</Link>}
+          </div>
+        </details>
+        <button type="button" onClick={onDemo} className="text-center text-sm font-semibold underline">{tr("Can't talk right now? Play the recorded demo")}</button>
 
         <p className="text-center text-xs text-ink/75">
           {tr("Your voice and photos are sent to Sarvam AI for processing. This app does not store them. The shopkeepers are simulated and speak with AI-generated voices. Their limits are not market prices.")}
         </p>
-        <button type="button" onClick={onDemo} className="text-center text-sm font-semibold underline">{tr("Can't talk right now? Play the recorded demo")}</button>
-        <Link href="/lab" className="text-center text-sm font-semibold underline">{tr("Which way of bargaining works? See the Strategy Lab")}</Link>
       </form>
     </Frame>
   );

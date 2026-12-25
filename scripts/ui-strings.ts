@@ -41,7 +41,7 @@ export function uiStrings(): string[] {
 const same = (a: RegExpMatchArray | null, b: RegExpMatchArray | null) => JSON.stringify([...(a ?? [])].sort()) === JSON.stringify([...(b ?? [])].sort());
 
 /** English words that may stay, as people really mix them. Verbs such as "Speaking" may not. */
-const KEEP = new Set("final price bluff app ai sarvam document jpg png pdf mb bill demo live strategy lab payment offer offers target rate quantity tax voice best maximum add on product phone line bargain bluffs tap retention window".split(" "));
+const KEEP = new Set("final price bluff app ai sarvam document jpg png pdf mb bill demo live strategy lab payment offer offers target rate quantity tax voice best maximum add on product phone line bargain bluffs tap retention window google form".split(" "));
 
 /** What is wrong with a translation, or null. Meaning is not checked here. */
 export function uiProblem(source: string, text: string, lang: Language): string | null {

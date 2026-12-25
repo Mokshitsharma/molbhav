@@ -9,6 +9,7 @@ import { played, type Played } from "@/lib/engine/challenge";
 import { formatRupees } from "@/lib/engine/numbers";
 import type { Scorecard } from "@/lib/engine/score";
 import type { ShopkeeperId } from "@/lib/engine/types";
+import { FEEDBACK_ON, FeedbackForm } from "./Feedback";
 import { ChallengeButton, Versus } from "./Challenge";
 import { Keeper, KEEPER_NAMES } from "./Keeper";
 import lab from "./lab.json";
@@ -48,6 +49,12 @@ export function Result({ token, item, keeper, onRetry, onChange, onSavings, onSh
           <p className="mt-0.5">{t("Take your target of {price} into the shop. The app gives you one line to say at a time.", { price: formatRupees(card.targetPrice) })}</p>
           <button onClick={onShop} className="mt-3 w-full rounded-[10px] bg-teal py-3 font-display text-lg font-bold text-white">{t("Help me at the shop")}</button>
         </section>
+      )}
+      {card && FEEDBACK_ON && (
+        <details className="col-span-2 rounded-xl border-2 border-ink/30 bg-white px-5 py-3">
+          <summary className="cursor-pointer font-display text-lg font-bold">{t("Tell us what you think")}</summary>
+          <div className="mt-3"><FeedbackForm /></div>
+        </details>
       )}
       <button onClick={onSavings} className="col-span-2 py-1 font-semibold underline">{t("See my habits and savings goal")}</button>
     </div>
