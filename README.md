@@ -10,6 +10,15 @@ Try it: https://molbhav-six.vercel.app (no login; tap **Bargain now** and speak)
 
 Shopkeepers say "final price" all the time. Often it is not final. MolBhav lets you practise against a shopkeeper who bluffs, shows you afterwards which "finals" were bluffs, and then helps you in a real shop.
 
+## Try it in one minute
+
+1. Open https://molbhav-six.vercel.app and tap **Bargain now**. The sample is a mixer grinder at ₹4,500, and you want it for ₹3,600.
+2. Say "भैया, तीन हज़ार में दे दो", or type it.
+3. When he says "final", look at the bluff meter and offer a little more. Close the deal.
+4. The scorecard shows which "finals" were bluffs, and what to say next time.
+
+No microphone? Typing works, and there is a recorded demo at the bottom of the home page.
+
 ## What it does
 
 1. **Bargain by voice** with one of three shopkeepers in Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, Hinglish or English. You can interrupt them. A bluff meter wakes up when they say "final".
@@ -43,7 +52,7 @@ flowchart LR
 
 **Models never set a price.** The engine in `src/lib/engine` does all the arithmetic. If a reply contains another price, it is thrown away for a template.
 
-Eight Sarvam products, each doing one job:
+Ten Sarvam products, each doing one job:
 
 | Sarvam product | Used for | Code |
 |---|---|---|
@@ -149,7 +158,7 @@ The speech came from Bulbul voices and the lines were written by Sarvam 105B, so
 ## Run it
 
 1. `npm install`
-2. Copy `.env.example` to `.env.local` and fill in both values.
+2. Copy `.env.example` to `.env.local`. Fill in `SARVAM_API_KEY` and `SESSION_SECRET`. The third key is only for the hands-free call.
 3. `npm run dev`, then open http://localhost:3000
 
 | Command | What it does |
