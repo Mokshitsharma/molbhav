@@ -48,6 +48,7 @@ Eight Sarvam products, each doing one job:
 | Document AI Extract | Reads bills and quotes from a photo or PDF | [docai.ts](src/lib/sarvam/docai.ts) |
 | Token Factory `gemma4` | Reads a price tag photo. Also takes over within the same turn when 105B is down or slow | [chat.ts](src/lib/sarvam/chat.ts) |
 | Dictate | Turns one spoken sentence into the item, their price and your price | [dictate.ts](src/lib/sarvam/dictate.ts) |
+| Dubbing API (Content Studio) | Dubs the 26-second bargaining lesson from Hindi, with captions. Tamil so far | [dub-lesson.ts](scripts/dub-lesson.ts) |
 | Mayura and Sarvam Translate | Reads typed lines, and puts hints and shop advice into the buyer's language | [translate.ts](src/lib/sarvam/translate.ts) |
 
 ### Getting the price right in ten languages

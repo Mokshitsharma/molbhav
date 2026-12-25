@@ -127,6 +127,8 @@
  "Can't talk right now? Play the recorded demo": "आत्ता बोलता येत नाही? रेकॉर्ड केलेले डेमो प्ले करा",
  "Which way of bargaining works? See the Strategy Lab": "घासाघीस करण्याची कोणती पद्धत काम करते? स्ट्रॅटेजी लॅब पहा",
  "Bargain in your language": "तुमच्या भाषेत घासाघीस करा",
+ "Three steps to bargain": "घासाघीस करण्यासाठी तीन पायऱ्या",
+ "Example prices. AI voice.": "उदाहरणादाखल किमती. AI आवाज.",
  "Check these details before you start.": "सुरू करण्यापूर्वी या तपशीलांची तपासणी करा.",
  "Say your deal": "तुमची डील सांगा",
  "Item, their price, your price": "वस्तू, त्यांची किंमत, तुमची किंमत",
@@ -254,5 +256,6 @@
  "Below your target, so you have room to move up.": "तुमच्या टार्गेटच्या खाली, त्यामुळे तुम्ही किंमत वाढवू शकता.",
  "Above your target but within your maximum.": "तुमच्या टार्गेटच्या वर पण जास्तीत जास्त मर्यादेत.",
  "Within your maximum. Your call.": "तुमच्या जास्तीत जास्त मर्यादेत. आता निर्णय तुमचा.",
- "Still above your maximum. Walking away is a good move.": "अजूनही तुमच्या जास्तीत जास्त मर्यादेच्या वर. निघून जाणं ही चांगली चाल आहे."
+ "Still above your maximum. Walking away is a good move.": "अजूनही तुमच्या जास्तीत जास्त मर्यादेच्या वर. निघून जाणं ही चांगली चाल आहे.",
+ "A 26-second video": "26 सेकंदांचा व्हिडिओ"
 }

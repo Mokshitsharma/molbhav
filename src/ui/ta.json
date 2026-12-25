@@ -127,6 +127,8 @@
  "Can't talk right now? Play the recorded demo": "இப்போ பேச முடியலையா? ரெக்கார்ட் செய்யப்பட்ட demo-வை ப்ளே பண்ணுங்க",
  "Which way of bargaining works? See the Strategy Lab": "எந்த பேரம் பேசும் முறை வேலை செய்யும்? Strategy Lab-ஐப் பாருங்க",
  "Bargain in your language": "உங்க மொழியில பேரம் பேசுங்க",
+ "A 26-second video": "26 விநாடி வீடியோ",
+ "Example prices. AI voice.": "உதாரண விலைகள். AI voice.",
  "Check these details before you start.": "தொடங்குறதுக்கு முன்னாடி இந்த விவரங்களை செக் பண்ணிக்கோங்க.",
  "Say your deal": "உங்க டீலை சொல்லுங்க",
  "Item, their price, your price": "பொருள், அவங்க விலை, உங்க விலை",
@@ -254,5 +256,6 @@
  "Below your target, so you have room to move up.": "உங்களுடைய இலக்கிற்குக் கீழே உள்ளது, எனவே நீங்கள் விலையை உயர்த்த இடமுள்ளது.",
  "Above your target but within your maximum.": "உங்களுடைய இலக்கிற்கு மேலே உள்ளது ஆனால் உங்களின் அதிகபட்ச வரம்பிற்குள் உள்ளது.",
  "Within your maximum. Your call.": "உங்களின் அதிகபட்ச வரம்பிற்குள் உள்ளது. உங்களுடைய முடிவு.",
- "Still above your maximum. Walking away is a good move.": "இன்னும் உங்களின் அதிகபட்ச வரம்பிற்கு மேலே உள்ளது. விலகிச் செல்வது ஒரு நல்ல நகர்வு."
+ "Still above your maximum. Walking away is a good move.": "இன்னும் உங்களின் அதிகபட்ச வரம்பிற்கு மேலே உள்ளது. விலகிச் செல்வது ஒரு நல்ல நகர்வு.",
+ "Three steps to bargain": "பேரம் பேச மூன்று படிகள்"
 }

@@ -12,6 +12,7 @@ import { Keeper, KEEPER_NAMES } from "./Keeper";
 import { LanguagePicker } from "./LanguagePicker";
 import { QuickFill } from "./QuickFill";
 import { useLang } from "./lang";
+import { Lesson } from "./Lesson";
 import { Frame } from "./ui";
 
 export const SAMPLE: Quote = { item: "Mixer grinder", askingPrice: 4500, targetPrice: 3600, shopkeeperId: "friendly", lang: "hinglish" };
@@ -44,7 +45,7 @@ export function Landing({ initial, starting, error, onStart, onDemo, onBill, onS
     <Frame scroll>
       <form className="flex flex-1 flex-col gap-5 px-5 pt-4 pb-8" onSubmit={(e) => { e.preventDefault(); if (!problem) onStart({ item: item.trim(), askingPrice: a, targetPrice: t, shopkeeperId: keeper, lang }); }}>
         <div className="text-center">
-          <h1 className="font-display text-[2rem] leading-tight font-extrabold text-balance">{tr("Practise the bargain before you pay")}</h1>
+          <h1 className="font-display text-[1.6rem] leading-tight min-[360px]:text-[2rem] font-extrabold text-balance">{tr("Practise the bargain before you pay")}</h1>
           <p className="mt-1.5 text-ink/80">{tr("Talk to a shopkeeper who bluffs. Learn when “final price” is not final.")}</p>
         </div>
 
@@ -89,6 +90,8 @@ export function Landing({ initial, starting, error, onStart, onDemo, onBill, onS
           <b className="font-display text-lg text-teal">{goal ? tr("My {year} savings goal", { year: goal.year }) : tr("Set a New Year savings goal")}</b>
           {goal ? <GoalBar /> : <span className="block text-sm leading-snug">{real.length ? tr("You reported saving {amount} so far", { amount: formatRupees(totalSaved(real)) }) : tr("Track what you really save, and see which tricks you fall for")}</span>}
         </button>
+
+        <Lesson />
 
         <p className="text-center text-xs text-ink/75">
           {tr("Your voice and photos are sent to Sarvam AI for processing. This app does not store them. The shopkeepers are simulated and speak with AI-generated voices. Their limits are not market prices.")}
