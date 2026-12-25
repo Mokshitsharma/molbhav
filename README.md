@@ -72,7 +72,7 @@ Eleven Sarvam products, each doing one job:
 | Dictate | Turns one spoken sentence into the item, their price and your price | [dictate.ts](src/lib/sarvam/dictate.ts) |
 | Dubbing API (Content Studio) | Dubs the 26-second bargaining lesson from Hindi, with captions. Tamil so far | [dub-lesson.ts](scripts/dub-lesson.ts) |
 | Voice Agents | Runs the hands-free practice call. Our engine still sets every price: [how it works](docs/voice-agent.md) | [Call.tsx](src/components/Call.tsx), [call routes](src/app/api/call) |
-| Cowork | Drafted all 40 lines of the [tricks phrasebook](https://molbhav-six.vercel.app/tricks). `npm run cowork` builds that page from [the file Cowork wrote](cowork/shopkeeper-tricks.csv) and [our edits to 10 lines](cowork/edits.json): [how it works](cowork/README.md) | [cowork.ts](src/lib/cowork.ts), [cowork-tricks.ts](scripts/cowork-tricks.ts), [Tricks.tsx](src/components/Tricks.tsx) |
+| Cowork | Drafted all 40 lines of the [tricks phrasebook](https://molbhav-six.vercel.app/tricks). `npm run cowork` builds that page from [the file Cowork wrote](cowork/shopkeeper-tricks.csv) and [our edits to 10 lines](cowork/edits.json). A Cowork agent can also call MolBhav through our connector, for bargaining lines and bill checks: [how it works](cowork/README.md) | [connector](src/app/api/mcp/route.ts), [its tools](src/lib/server/connector.ts), [cowork.ts](src/lib/cowork.ts), [cowork-tricks.ts](scripts/cowork-tricks.ts), [Tricks.tsx](src/components/Tricks.tsx) |
 | Mayura and Sarvam Translate | Reads typed lines, and puts hints and shop advice into the buyer's language | [translate.ts](src/lib/sarvam/translate.ts) |
 
 ### Getting the price right in ten languages
