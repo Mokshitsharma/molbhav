@@ -1,0 +1,54 @@
+{
+ "titles": {
+  "fake final price": "“This is the final price”",
+  "hurry": "“Hurry, last piece”",
+  "I am losing money": "“I am losing money”",
+  "family talk": "“It is for your family”",
+  "praising quality": "“Look at this quality”",
+  "other shops charge more": "“Others charge more”",
+  "adding extra charges late": "“That charge is extra”",
+  "refusing to bargain": "“No bargaining here”"
+ },
+ "lines": {
+  "Saree at a clothes shop": {
+   "they": "भाई, इसमें तो मेरा loss हो जाएगा, कुछ नहीं बचेगा।",
+   "you": "समझता हूँ, पर मैं {offer} से ज़्यादा नहीं दे सकता। नुकसान हो तो मत बेचिए।",
+   "theyEn": "I will make a loss on this, nothing will be left for me.",
+   "youEn": "I understand, but I cannot pay more than {offer}. Please do not sell at a loss."
+  },
+  "Child's school uniform at a clothes shop": {
+   "they": "भाई, family के लिए ले रहे हैं तो quality लीजिए, मोलभाव मत कीजिए।"
+  },
+  "Fresh greens for the family at the vegetable market": {
+   "they": "बच्चों के लिए ले रहे हैं, तो अच्छी सब्ज़ी लीजिए, मोलभाव क्यों करते हैं?"
+  },
+  "Phone repair for his wife at a repair shop": {
+   "where": "Repairing a family member's phone",
+   "they": "घर वालों का phone है ना, तो अच्छी battery लगवाइए, मोलभाव मत कीजिए।",
+   "you": "हाँ, इसीलिए अच्छी repair चाहिए। {offer} में होगा?",
+   "theyEn": "It is a family member's phone, so fit a good battery and do not bargain.",
+   "youEn": "Yes, that is why I want a good repair. Can you do it for {offer}?",
+   "why": "Buying for someone you love makes you want to look generous."
+  },
+  "Mixer grinder at an appliance shop": {
+   "they": "घर के लिए ले रहे हैं, तो भरोसे का सामान लीजिए, मोलभाव मत कीजिए।"
+  },
+  "Phone display replacement at a repair shop": {
+   "why": "Talk of skill makes a cheaper repair feel risky."
+  },
+  "Phone speaker repair at a repair shop": {
+   "they": "भाई, बाहर की दुकानें इससे ज़्यादा charge करती हैं, मैं कम में कर रहा हूँ।"
+  },
+  "Toll charge on an auto ride": {
+   "you": "चलिए, toll सहित कुल {offer} दूँगा। ठीक है?",
+   "youEn": "Alright, I will pay {offer} in total, including toll. Is that fine?",
+   "why": "A toll charge sounds official and hard to argue with."
+  },
+  "Carrots at the vegetable market": {
+   "they": "भाई, मेरे यहाँ मोलभाव नहीं होता, जो rate बोला वही।"
+  },
+  "Phone camera repair at a repair shop": {
+   "they": "भाई, हम fixed rate पर काम करते हैं, मोलभाव नहीं होता।"
+  }
+ }
+}
