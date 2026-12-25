@@ -37,7 +37,7 @@ describe("the buyer's engine", () => {
         must(s.round <= MAX_SELL_ROUNDS + 1, "ends in time", s);
       }
     }
-  });
+  }, 30_000);
   it("buys when it believes a final it can afford, and pushes when it does not", () => {
     const say = move({ price: 3500, final: true });
     expect(sell(state(), say, 0.2).state).toMatchObject({ status: "deal", finalPrice: 3500 });

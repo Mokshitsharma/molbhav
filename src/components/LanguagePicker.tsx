@@ -1,20 +1,16 @@
 "use client";
 
 import { useLang } from "./lang";
-import { LANGUAGE_NAMES, LANGUAGES } from "@/lib/engine/languages";
+import { LANGUAGE_NAMES, LANGUAGES, type Language } from "@/lib/engine/languages";
 
-export function LanguagePicker() {
-  const { lang: value, setLang: onChange, t } = useLang();
+export function LanguagePicker({ small = false }: { small?: boolean }) {
+  const { lang, setLang, t } = useLang();
   return (
-    <fieldset>
-      <legend className="mx-auto mb-2 text-sm font-semibold">{t("Bargain in your language")}</legend>
-      <div className="flex flex-wrap justify-center gap-1.5">
-        {LANGUAGES.map((id) => (
-          <label key={id} title={LANGUAGE_NAMES[id].name} className={`cursor-pointer rounded-full border-2 px-3 py-1 text-sm font-semibold has-focus-visible:outline-3 has-focus-visible:outline-teal ${value === id ? "border-teal bg-teal text-white" : "border-ink/25 bg-white"}`}>
-            <input type="radio" name="lang" className="sr-only" checked={value === id} onChange={() => onChange(id)} aria-label={LANGUAGE_NAMES[id].name} />{LANGUAGE_NAMES[id].label}
-          </label>
-        ))}
-      </div>
-    </fieldset>
+    <label className="min-w-0 text-sm font-semibold">
+      <span className={small ? "sr-only" : ""}>{t("Bargain in your language")}</span>
+      <select className={small ? "btn-2 h-10 w-32 cursor-pointer px-3.5 text-left" : "field"} value={lang} onChange={(e) => setLang(e.target.value as Language)}>
+        {LANGUAGES.map((id) => <option key={id} value={id}>{small || LANGUAGE_NAMES[id].label === LANGUAGE_NAMES[id].name ? LANGUAGE_NAMES[id].label : `${LANGUAGE_NAMES[id].label} (${LANGUAGE_NAMES[id].name})`}</option>)}
+      </select>
+    </label>
   );
 }

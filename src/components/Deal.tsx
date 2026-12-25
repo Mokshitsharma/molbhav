@@ -195,14 +195,14 @@ export function Deal({ first, focus, player, onClosed, onQuit, onDemo }: {
   const percent = p === null ? null : Math.round(p * 100);
   return (
     <Frame>
-      <section className="flex items-end justify-between gap-3 px-5 pt-2">
+      <section className="stage flex items-end justify-between gap-3 px-5 pt-3">
         <div className="relative h-28 shrink-0">
           <Keeper id={view.shopkeeperId} mood={phase === "ready" ? "idle" : phase} />
           <span className="absolute bottom-1.5 left-1/2 -translate-x-1/2 rounded-full border border-ink/25 bg-white px-2 py-0.5 text-xs font-semibold whitespace-nowrap">{t("AI voice")}</span>
         </div>
         <div className="tag mb-3 px-5 py-2.5 text-right" aria-live="polite">
           <p className="max-w-40 truncate text-xs font-semibold">{view.item}</p>
-          <p className="font-display text-4xl leading-none font-extrabold">{formatRupees(view.currentPrice)}</p>
+          <p className="font-display text-4xl leading-none font-medium">{formatRupees(view.currentPrice)}</p>
           <p className="mt-1 text-xs">{view.currentPrice < view.askingPrice && <s className="mr-2 opacity-70">{formatRupees(view.askingPrice)}</s>}{t("target")} {formatRupees(view.targetPrice)}</p>
         </div>
       </section>
@@ -212,14 +212,14 @@ export function Deal({ first, focus, player, onClosed, onQuit, onDemo }: {
           <p className="font-semibold">{t("Patience")}</p>
           <div className="mt-1 flex gap-1" role="meter" aria-label="Patience" aria-valuemin={0} aria-valuemax={view.maxPatience} aria-valuenow={view.patience}>
             {Array.from({ length: view.maxPatience }, (_, i) => (
-              <span key={i} className={`h-2.5 flex-1 rounded-sm transition-colors ${i < view.patience ? (view.patience <= 2 ? "bg-chilli-light" : "bg-marigold") : "bg-white/20"}`} />
+              <span key={i} className={`h-2.5 flex-1 rounded-sm transition-colors ${i < view.patience ? (view.patience <= 2 ? "bg-clay-light" : "bg-saffron") : "bg-white/20"}`} />
             ))}
           </div>
           <p className="mt-1 text-xs opacity-85">{view.patience} / {view.maxPatience}</p>
         </div>
         <div>
           <p className="flex justify-between font-semibold"><span>{t("Bluff meter")}</span><span className="tabular-nums">{percent === null ? "" : `${percent}%`}</span></p>
-          <div className={`relative mt-1 h-2.5 rounded-sm bg-gradient-to-r from-chilli-light via-marigold to-[#7fd08a] transition-opacity ${percent === null ? "opacity-30" : ""}`} role="meter" aria-label="Estimated chance that this final price is a bluff" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent ?? undefined}>
+          <div className={`relative mt-1 h-2.5 rounded-sm bg-gradient-to-r from-clay-light via-saffron to-[#7fd08a] transition-opacity ${percent === null ? "opacity-30" : ""}`} role="meter" aria-label="Estimated chance that this final price is a bluff" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent ?? undefined}>
             {percent !== null && <span className="absolute -top-1 h-4.5 w-1.5 -translate-x-1/2 rounded-full bg-white ring-2 ring-ink transition-[left] duration-500" style={{ left: `${percent}%` }} />}
           </div>
           <p className="mt-1 text-xs leading-tight opacity-85">{percent !== null ? t(percent >= 50 ? "Likely a bluff (estimate)" : "Maybe real (estimate)") : read?.tactic && TACTIC_TEXT[read.tactic] ? t(TACTIC_TEXT[read.tactic]) : t("Wakes up at “final price”")}</p>
@@ -227,25 +227,25 @@ export function Deal({ first, focus, player, onClosed, onQuit, onDemo }: {
       </section>
 
       <section className="min-h-0 flex-1 space-y-2.5 overflow-y-auto px-5 py-3" aria-label="Conversation" aria-live="polite">
-        {focus && <p className="rounded-lg bg-marigold/40 px-4 py-2 text-sm"><b>{t("Practise this:")}</b> {t(focus)}</p>}
+        {focus && <p className="rounded-lg bg-saffron/40 px-4 py-2 text-sm"><b>{t("Practise this:")}</b> {t(focus)}</p>}
         {lines.map((l, i) => (
           <Bubble key={i} who={l.who} name={view.shopkeeperName}>
             {l.text}
-            {l.final && <span className="mt-1 block text-xs font-semibold text-chilli">{t("Said “final”. Real or bluff?")}</span>}
+            {l.final && <span className="mt-1 block text-xs font-semibold text-clay">{t("Said “final”. Real or bluff?")}</span>}
           </Bubble>
         ))}
         {error && (
-          <p role="alert" className="rounded-lg bg-chilli/10 px-4 py-2 text-sm text-chilli">
+          <p role="alert" className="rounded-lg bg-clay/10 px-4 py-2 text-sm text-clay">
             {t(errorText(error))} {OUTAGE.has(error) && <button onClick={onDemo} className="font-semibold underline">{t("Play the recorded demo")}</button>}
           </p>
         )}
         <div ref={end} />
       </section>
 
-      <footer className="border-t border-ink/10 bg-cloth px-5 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <footer className="border-t border-ink/10 bg-paper px-5 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         {over ? (
           <div className="py-2 text-center">
-            <p className="font-display text-2xl font-extrabold">
+            <p className="font-display text-2xl font-medium">
               {view.finalPrice !== null ? t("Deal at {price}", { price: formatRupees(view.finalPrice) }) : view.status === "buyer_left" ? t("You walked away") : t("{name} ended the talk", { name: view.shopkeeperName })}
             </p>
             <button onClick={() => onClosed(token.current)} className="btn mt-2 w-full py-3 text-lg">{t("See my scorecard")}</button>
@@ -253,7 +253,7 @@ export function Deal({ first, focus, player, onClosed, onQuit, onDemo }: {
         ) : (
           <>
             {showHint && read && (
-              <div className="mb-2 rounded-xl border-2 border-teal/30 bg-white px-4 py-2 text-sm">
+              <div className="mb-2 rounded-2xl border border-ink/15 bg-white px-4 py-2 text-sm">
                 <p className="text-ink/80">{t(read.hint.why)}</p>
                 <p className="mt-0.5 text-base font-semibold">&ldquo;{read.hint.line}&rdquo;</p>
               </div>

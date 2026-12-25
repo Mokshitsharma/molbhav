@@ -48,23 +48,23 @@ export function BillFlow({ onPractice, onShop, onBack }: { onPractice: (q: FromB
     return (
       <Frame scroll>
         <div className="flex flex-1 flex-col gap-5 px-5 pt-5 pb-8">
-          <h1 className="font-display text-3xl leading-tight font-extrabold">{tr("Check a bill or quote")}</h1>
+          <h1 className="font-display text-3xl leading-tight font-medium">{tr("Check a bill or quote")}</h1>
           <p className="text-ink/80">{tr("Take a photo. We read the lines, check the adding up, and show what you can bargain on.")}</p>
           {reading ? (
-            <div role="status" className="rounded-xl bg-white p-6 text-center"><p className="font-display text-xl font-bold">{tr("Reading your bill…")}</p><p className="mt-1 text-sm text-ink/75">{tr("Usually about 10 seconds.")}</p><div className="reading mt-4" /></div>
+            <div role="status" className="rounded-2xl bg-white p-6 text-center border border-ink/10"><p className="font-display text-xl font-medium">{tr("Reading your bill…")}</p><p className="mt-1 text-sm text-ink/75">{tr("Usually about 10 seconds.")}</p><div className="reading mt-4" /></div>
           ) : (
             <>
-              <label className="btn cursor-pointer py-4 text-center text-xl has-focus-visible:outline-3 has-focus-visible:outline-teal">{tr("Choose a photo or PDF")}
+              <label className="btn cursor-pointer py-4 text-center text-xl has-focus-visible:outline-3 has-focus-visible:outline-navy">{tr("Choose a photo or PDF")}
                 <input type="file" accept="image/*,application/pdf" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void read(async () => f); }} />
               </label>
-              <button onClick={() => read(async () => (await fetch("/sample/bill.jpg")).blob())} className="flex items-center gap-4 rounded-xl border-2 border-ink/20 bg-white p-3 text-left">
+              <button onClick={() => read(async () => (await fetch("/sample/bill.jpg")).blob())} className="flex items-center gap-4 rounded-2xl border border-ink/15 bg-white p-3 text-left">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/sample/bill.jpg" alt="" className="h-20 w-20 rounded object-cover object-top" />
                 <span><b className="font-display text-lg">{tr("Try the sample quote")}</b><span className="block text-sm text-ink/75">{tr("A made-up shop, with one mistake in it.")}</span></span>
               </button>
             </>
           )}
-          {error && <p role="alert" className="text-chilli">{tr(error)}</p>}
+          {error && <p role="alert" className="text-clay">{tr(error)}</p>}
           <p className="text-xs text-ink/75">{tr("Your file is sent to Sarvam AI to be read. Sarvam's documentation lists an 8-day retention window for Document AI. This app does not keep the file. Cover phone numbers or addresses you don't want to share.")}</p>
           <button onClick={onBack} className="self-start font-semibold underline">{tr("Back")}</button>
         </div>
@@ -83,9 +83,9 @@ export function BillFlow({ onPractice, onShop, onBack }: { onPractice: (q: FromB
     <Frame scroll>
       <div className="flex flex-1 flex-col gap-5 px-5 pt-5 pb-8">
         <section>
-          <h1 className="font-display text-2xl font-extrabold">{tr("Is this right?")}</h1>
+          <h1 className="font-display text-2xl font-medium">{tr("Is this right?")}</h1>
           <p className="text-sm text-ink/75">{bill.seller ? `${bill.seller}. ` : ""}{tr("Fix any number we misread.")}</p>
-          <div className="mt-2 divide-y divide-ink/15 rounded-xl bg-white px-4">
+          <div className="mt-2 divide-y divide-ink/15 rounded-2xl bg-white px-4 border border-ink/10">
             {bill.items.map((x, i) => <Row key={`i${i}`} label={x.quantity > 1 ? `${x.name} × ${x.quantity}` : x.name} value={x.amount} onChange={(n) => setItem(i, n)} />)}
             {bill.charges.map((x, i) => <Row key={`c${i}`} label={x.label} value={x.amount} onChange={(n) => setCharge(i, n)} />)}
             {bill.taxes.map((x, i) => <Row key={`t${i}`} label={x.label} value={x.amount} onChange={(n) => setBill({ ...bill, taxes: bill.taxes.map((y, k) => (k === i ? { ...y, amount: n } : y)) })} />)}
@@ -95,28 +95,28 @@ export function BillFlow({ onPractice, onShop, onBack }: { onPractice: (q: FromB
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-extrabold">{tr("What you can bargain on")}</h2>
+          <h2 className="font-display text-2xl font-medium">{tr("What you can bargain on")}</h2>
           <ul className="mt-2 space-y-2">
             {billTips(bill).map((tip, i) => (
-              <li key={i} className={`rounded-xl px-4 py-3 ${tip.kind === "maths" ? "bg-chilli text-white" : "bg-white"}`}><b>{tr(tip.title, tip.values)}</b><span className="block text-sm opacity-90">{tr(tip.why, tip.values)}</span></li>
+              <li key={i} className={`rounded-2xl px-4 py-3 ${tip.kind === "maths" ? "bg-clay text-white" : "border border-ink/10 bg-white"}`}><b>{tr(tip.title, tip.values)}</b><span className="block text-sm opacity-90">{tr(tip.why, tip.values)}</span></li>
             ))}
           </ul>
         </section>
 
-        <section className="rounded-xl bg-teal px-5 py-4 text-white">
-          <h2 className="font-display text-xl font-bold">{tr("Three things to say")}</h2>
+        <section className="rounded-2xl counter px-5 py-4 text-white">
+          <h2 className="font-display text-xl font-medium">{tr("Three things to say")}</h2>
           <ol className="mt-1 list-decimal space-y-1.5 pl-5">{threeLines(bill).map(({ line, values }, i) => <li key={i}>{tr(line, values)}</li>)}</ol>
         </section>
 
         <section>
-          <label className="font-display text-xl font-bold">{tr("What do you want to pay? (₹)")}
+          <label className="font-display text-xl font-medium">{tr("What do you want to pay? (₹)")}
             <input className="field text-lg" inputMode="numeric" value={target} placeholder={tr("Less than {amount}", { amount: q.toLocaleString("en-IN") })} onChange={(e) => setTarget(e.target.value.replace(/\D/g, "").slice(0, 8))} />
           </label>
           {plain !== null && plain < q && <button onClick={() => setTarget(String(plain))} className="mt-2 text-left text-sm font-semibold underline">{tr("Use {amount}: this bill without its add-ons", { amount: formatRupees(plain) })}</button>}
           <p className="mt-1 text-xs text-ink/75">{tr("You choose the target. We don't know market prices.")}</p>
         </section>
         <button disabled={!ok} onClick={() => onPractice(out())} className="btn py-4 text-xl">{tr("Practise this bargain")}</button>
-        <button disabled={!ok} onClick={() => onShop(out())} className="rounded-[10px] border-2 border-teal bg-white py-3 font-display text-lg font-bold text-teal">{tr("I'm at the shop now")}</button>
+        <button disabled={!ok} onClick={() => onShop(out())} className="btn-2 py-3 text-lg">{tr("I'm at the shop now")}</button>
         <button onClick={() => setBill(null)} className="self-start font-semibold underline">{tr("Use another bill")}</button>
       </div>
     </Frame>

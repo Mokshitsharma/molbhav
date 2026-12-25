@@ -116,7 +116,7 @@ export function Copilot({ from, player, onBack, onSavings }: { from: FromBill | 
     return (
       <Frame scroll>
         <div className="flex flex-1 flex-col justify-center gap-4 px-5 text-center">
-          <p className="font-display text-5xl font-extrabold">{formatRupees(saved)}</p>
+          <p className="text-5xl font-medium tracking-tight">{formatRupees(saved)}</p>
           <p>{tr("less than the quoted price. Saved on this phone as your own report.")}</p>
           <GoalBar />
           <button onClick={onSavings} className="btn py-3 text-lg">{tr("See my savings goal")}</button>
@@ -129,7 +129,7 @@ export function Copilot({ from, player, onBack, onSavings }: { from: FromBill | 
     return (
       <Frame scroll>
         <form className="flex flex-1 flex-col gap-4 px-5 pt-5 pb-8" onSubmit={(e) => { e.preventDefault(); if (!problem && agreed) { player.unlock(); void send((f) => f.set("setup", JSON.stringify({ item: item.trim(), quoted: q, target: t, max: m, lang, ...(theirs && { theirs }) }))); } }}>
-          <h1 className="font-display text-3xl leading-tight font-extrabold">{tr("Help me at the shop")}</h1>
+          <h1 className="font-display text-3xl leading-tight font-medium">{tr("Help me at the shop")}</h1>
           <p className="text-ink/80">{tr("After the shopkeeper speaks, you get one line to say back. It never goes above your maximum.")}</p>
           <LanguagePicker />
           <label className="text-sm font-semibold">{tr("The shopkeeper's language")}
@@ -146,15 +146,15 @@ export function Copilot({ from, player, onBack, onSavings }: { from: FromBill | 
             <label>{tr("Target (₹)")}<input className="field" inputMode="numeric" value={target} onChange={(e) => setTarget(e.target.value.replace(/\D/g, ""))} /></label>
             <label>{tr("Maximum (₹)")}<input className="field" inputMode="numeric" value={max} onChange={(e) => setMax(e.target.value.replace(/\D/g, ""))} /></label>
           </div>
-          <div className="rounded-xl border-[3px] border-chilli bg-white px-4 py-3">
-            <p className="font-display text-xl font-bold">{tr("Ask the shopkeeper before listening")}</p>
+          <div className="rounded-2xl border border-ink/15 bg-white px-4 py-3">
+            <p className="font-display text-xl font-medium">{tr("Ask the shopkeeper before listening")}</p>
             <p className="mt-1 text-sm">{tr("Say")}: &ldquo;<span lang={languageCode(theirs ?? lang)}>{consentLine(theirs ?? lang)}</span>&rdquo;{theirs && lang !== theirs && <> ({consentLine(lang)})</>} {tr("The phone listens only when you tap. The clip goes to Sarvam AI to be written down. This app does not store it.")}</p>
-            {theirs && <button type="button" onClick={() => void askConsent()} className="mt-2 rounded-[10px] border-2 border-teal px-4 py-2 font-semibold text-teal">{tr("Play this to the shopkeeper (AI voice)")}</button>}
-            <label className="mt-2 flex items-start gap-3 font-semibold"><input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-1 size-5 accent-[#b3203a]" />{tr("I will ask first, and use typing if they say no.")}</label>
+            {theirs && <button type="button" onClick={() => void askConsent()} className="btn-2 mt-2 px-4 py-2">{tr("Play this to the shopkeeper (AI voice)")}</button>}
+            <label className="mt-2 flex items-start gap-3 font-semibold"><input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-1 size-5 accent-navy" />{tr("I will ask first, and use typing if they say no.")}</label>
           </div>
           <button disabled={Boolean(problem) || !agreed || phase !== "idle"} className="btn py-4 text-xl">{phase === "thinking" ? tr("Getting your first line…") : tr("Start")}</button>
           {problem && (item || quoted) && <p className="text-sm text-ink/80">{tr(problem)}</p>}
-          {error && <p role="alert" className="text-chilli">{tr(errorText(error))}</p>}
+          {error && <p role="alert" className="text-clay">{tr(errorText(error))}</p>}
           <button type="button" onClick={onBack} className="self-start font-semibold underline">{tr("Back")}</button>
         </form>
       </Frame>
@@ -164,12 +164,12 @@ export function Copilot({ from, player, onBack, onSavings }: { from: FromBill | 
   const mv = advice.move;
   return (
     <Frame>
-      {phase === "listening" && <p role="status" className="animate-pulse bg-chilli py-2 text-center font-bold text-white">● {tr("Listening to the shopkeeper")}</p>}
+      {phase === "listening" && <p role="status" className="animate-pulse bg-clay py-2 text-center font-bold text-white">● {tr("Listening to the shopkeeper")}</p>}
       <section className="counter flex justify-between px-5 py-2.5 text-sm font-semibold"><span>{tr("Their price")} {formatRupees(advice.current)}</span>{/* The phone faces the shopkeeper when it speaks for you, so your limits stay hidden. */}{!theirs && <><span>{tr("target")} {formatRupees(t)}</span><span>{tr("maximum")} {formatRupees(m)}</span></>}</section>
       <section className="flex min-h-0 flex-1 flex-col justify-center-safe gap-3 overflow-y-auto px-5 py-4" aria-live="polite">
         {closing ? (
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); const n = num(paid); if (n > 0 && n <= q) { logReal({ item: item.trim(), quoted: q, paid: n }); setSaved(q - n); } }}>
-            <label className="font-display text-2xl font-bold">{tr("What did you pay? (₹)")}<input autoFocus className="field text-xl" inputMode="numeric" value={paid} onChange={(e) => setPaid(e.target.value.replace(/\D/g, ""))} /></label>
+            <label className="font-display text-2xl font-medium">{tr("What did you pay? (₹)")}<input autoFocus className="field text-xl" inputMode="numeric" value={paid} onChange={(e) => setPaid(e.target.value.replace(/\D/g, ""))} /></label>
             <button disabled={!num(paid) || num(paid) > q} className="btn w-full py-3 text-lg">{tr("Save")}</button>
             <button type="button" onClick={() => setClosing(false)} className="font-semibold underline">{tr("Keep bargaining")}</button>
           </form>
@@ -177,7 +177,7 @@ export function Copilot({ from, player, onBack, onSavings }: { from: FromBill | 
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); const n = num(price); if (n) void send((f) => { next(f); f.set("text", confirm.text); if (confirm.theirs) f.set("theirs", "yes"); f.set("price", String(n)); }, confirm.theirs); }}>
             <p className="text-ink/80">{tr("The app heard")}: &ldquo;{confirm.text}&rdquo;</p>
             {confirm.meaning && <p className="font-semibold">{tr("It means")}: &ldquo;{confirm.meaning}&rdquo;</p>}
-            <label className="font-display text-2xl font-bold">{tr("What is their price now? (₹)")}<input autoFocus className="field text-xl" inputMode="numeric" value={price} onChange={(e) => setPrice(e.target.value.replace(/\D/g, ""))} /></label>
+            <label className="font-display text-2xl font-medium">{tr("What is their price now? (₹)")}<input autoFocus className="field text-xl" inputMode="numeric" value={price} onChange={(e) => setPrice(e.target.value.replace(/\D/g, ""))} /></label>
             <button disabled={!num(price) || phase !== "idle"} className="btn w-full py-3 text-lg">{tr("Use this price")}</button>
             <button type="button" onClick={() => send((f) => { next(f); f.set("text", confirm.text); if (confirm.theirs) f.set("theirs", "yes"); f.set("price", String(advice.current)); }, confirm.theirs)} className="font-semibold underline">{tr("Their price did not change")}</button>
           </form>
@@ -185,28 +185,28 @@ export function Copilot({ from, player, onBack, onSavings }: { from: FromBill | 
           <>
             {advice.heard && <p className="text-ink/75">{tr("They said")}: &ldquo;{advice.heard}&rdquo;</p>}
             {advice.meaning && <p className="text-lg leading-snug font-semibold">{tr("It means")}: &ldquo;{advice.meaning}&rdquo;</p>}
-            <p className="font-display text-xl font-bold text-teal">{tr(HEAD[mv.action])}</p>
+            <p className="font-display text-xl font-medium text-navy">{tr(HEAD[mv.action])}</p>
             {advice.say ? (
-              <div className="rounded-xl bg-teal px-4 py-3 text-white">
+              <div className="rounded-2xl counter px-4 py-3 text-white">
                 <p lang={languageCode(advice.say.lang)} className="text-xl leading-snug font-bold">{advice.say.text}</p>
                 <p className="mt-1">{tr("It means")}: &ldquo;{mv.line}&rdquo;</p>
                 <button onClick={() => { setSaid(true); play(advice.speech!); }} className="btn mt-3 w-full py-3 text-lg">{tr("Play this to the shopkeeper (AI voice)")}</button>
               </div>
             ) : <p className="text-[2rem] leading-snug font-bold text-balance">{mv.line}</p>}
-            {!advice.speech && <p role="alert" className="text-sm text-chilli">{tr("We could not translate this line. Write down only the price and show it.")}</p>}
+            {!advice.speech && <p role="alert" className="text-sm text-clay">{tr("We could not translate this line. Write down only the price and show it.")}</p>}
             <p className="text-ink/80">{tr(mv.why)}</p>
-            {advice.tactic && ANSWER[advice.tactic] && <p className="rounded-lg bg-marigold/30 px-3 py-2 text-sm">{tr(ANSWER[advice.tactic])}</p>}
+            {advice.tactic && ANSWER[advice.tactic] && <p className="rounded-lg bg-saffron/30 px-3 py-2 text-sm">{tr(ANSWER[advice.tactic])}</p>}
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               {!advice.say && advice.speech && <button onClick={() => play(advice.speech!)} className="font-semibold underline">{tr("Play in earphones (AI voice)")}</button>}
-              {mv.action === "offer" && <label className="flex items-center gap-2 font-semibold"><input type="checkbox" checked={said} onChange={(e) => setSaid(e.target.checked)} className="size-5 accent-[#0b4f4a]" />{tr("I said this offer")}</label>}
+              {mv.action === "offer" && <label className="flex items-center gap-2 font-semibold"><input type="checkbox" checked={said} onChange={(e) => setSaid(e.target.checked)} className="size-5 accent-navy" />{tr("I said this offer")}</label>}
             </div>
           </>
         )}
-        {error && <p role="alert" className="rounded-lg bg-chilli/10 px-4 py-2 text-sm text-chilli">{tr(errorText(error))}</p>}
+        {error && <p role="alert" className="rounded-lg bg-clay/10 px-4 py-2 text-sm text-clay">{tr(errorText(error))}</p>}
       </section>
       {!closing && confirm === null && (
         <footer className="border-t border-ink/10 px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-          <button onClick={listen} disabled={phase === "thinking"} className={`btn w-full py-4 text-xl ${phase === "listening" ? "!bg-teal" : ""}`}>{phase === "listening" ? tr("Stop listening") : phase === "thinking" ? tr("Thinking…") : tr("Hear the shopkeeper")}</button>
+          <button onClick={listen} disabled={phase === "thinking"} className={`btn w-full py-4 text-xl ${phase === "listening" ? "!bg-navy" : ""}`}>{phase === "listening" ? tr("Stop listening") : phase === "thinking" ? tr("Thinking…") : tr("Hear the shopkeeper")}</button>
           <form className="mt-2.5 flex gap-2" onSubmit={(e) => { e.preventDefault(); if (typed.trim() && phase === "idle") void send((f) => { next(f); f.set("text", typed.trim()); }); }}>
             <input className="field mt-0 min-w-0 flex-1" value={typed} maxLength={300} aria-label={tr("Or type what they said")} placeholder={tr("Or type what they said")} onChange={(e) => setTyped(e.target.value)} /><button disabled={!typed.trim() || phase !== "idle"} aria-label={tr("Send")} className="btn px-4"><SendIcon /></button>
           </form>

@@ -15,7 +15,7 @@ export function Tricks() {
     <Frame scroll>
       <div className="flex flex-1 flex-col gap-4 px-5 pt-5 pb-8">
         <div>
-          <h1 className="font-display text-3xl leading-tight font-extrabold">8 shopkeeper tricks, and what to say</h1>
+          <h1 className="font-display text-3xl leading-tight font-medium">8 shopkeeper tricks, and what to say</h1>
           <p className="mt-2 text-ink/80">Sometimes the shopkeeper means it. A polite reply is fair either way.</p>
         </div>
         <label className="tag px-7 py-3 text-sm font-semibold">
@@ -24,17 +24,17 @@ export function Tricks() {
         </label>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Tricks">
           {tricks.map((t, i) => (
-            <button key={t.name} onClick={() => setPick(i)} aria-pressed={pick === i} className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${pick === i ? "border-teal bg-teal text-white" : "border-ink/30 bg-white"}`}>{t.name}</button>
+            <button key={t.name} onClick={() => setPick(i)} aria-pressed={pick === i} className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${pick === i ? "border-navy bg-navy text-white" : "border-ink/30 bg-white"}`}>{t.name}</button>
           ))}
         </div>
         <ul className="space-y-3">
           {tricks[pick]!.rows.map((r) => (
-            <li key={r.where} className="rounded-xl bg-white px-4 py-3">
+            <li key={r.where} className="rounded-2xl bg-white px-4 py-3 border border-ink/10">
               <h2 className="text-sm font-semibold text-ink/75">{r.where}</h2>
               <p className="mt-1" lang="hi">&ldquo;{r.they}&rdquo;</p>
               <p className="text-sm text-ink/75">{r.theyEn}</p>
-              <div className="mt-2 rounded-lg bg-teal px-3 py-2 text-white">
-                <p className="text-sm font-semibold text-marigold">You say</p>
+              <div className="mt-2 rounded-lg bg-navy px-3 py-2 text-white">
+                <p className="text-sm font-semibold text-saffron">You say</p>
                 <p className="text-lg leading-snug font-semibold" lang="hi">&ldquo;{r.you.replace("{offer}", price)}&rdquo;</p>
                 <p className="text-sm">{r.youEn.replace("{offer}", price)}</p>
               </div>

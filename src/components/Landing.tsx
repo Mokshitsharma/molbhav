@@ -15,10 +15,12 @@ import { LanguagePicker } from "./LanguagePicker";
 import { QuickFill } from "./QuickFill";
 import { useLang } from "./lang";
 import { Lesson } from "./Lesson";
-import { Frame } from "./ui";
+import { Wordmark } from "./ui";
 
 export const SAMPLE: Quote = { item: "Mixer grinder", askingPrice: 4500, targetPrice: 3600, shopkeeperId: "friendly", lang: "hinglish" };
 const MANNER: Record<ShopkeeperId, string> = { friendly: "Warm, patient", stubborn: "Proud, rarely lowers the price", fast: "Quick, bluffs a lot" };
+const VIDEO = "https://youtu.be/tokeYQYr9mY";
+const ROW = "block rounded-2xl border border-ink/12 bg-white px-5 py-4 text-left leading-snug hover:border-ink/30";
 
 export function Landing({ initial, starting, error, onStart, onCall, onDemo, onBill, onShop, onSavings }: {
   initial: Quote; starting: boolean; error: string | null; onStart: (q: Quote) => void; onCall: (q: Quote) => void; onDemo: () => void; onBill: () => void; onShop: () => void; onSavings: () => void;
@@ -44,84 +46,128 @@ export function Landing({ initial, starting, error, onStart, onCall, onDemo, onB
   };
 
   const chosen: Quote = { item: item.trim(), askingPrice: a, targetPrice: t, shopkeeperId: keeper, lang };
-  const savings = (
-    <button type="button" onClick={onSavings} className="rounded-xl border-2 border-teal bg-white px-4 py-3 text-left">
-      <b className="font-display text-lg text-teal">{goal ? tr("My {year} savings goal", { year: goal.year }) : tr("Set a New Year savings goal")}</b>
-      {goal ? <GoalBar /> : <span className="block text-sm leading-snug">{real.length ? tr("You reported saving {amount} so far", { amount: formatRupees(totalSaved(real)) }) : tr("Track what you really save, and see which tricks you fall for")}</span>}
-    </button>
-  );
   return (
-    <Frame scroll>
-      <form className="flex flex-1 flex-col gap-5 px-5 pt-4 pb-8" onSubmit={(e) => { e.preventDefault(); if (!problem) onStart(chosen); }}>
-        <div className="text-center">
-          <h1 className="font-display text-[1.6rem] leading-tight min-[360px]:text-[2rem] font-extrabold text-balance">{tr("Practise the bargain before you pay")}</h1>
-          <p className="mt-1.5 text-ink/80">{tr("Talk to a shopkeeper who bluffs. Learn when “final price” is not final.")}</p>
+    <main className="dawn">
+      <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 pt-20 sm:px-8">
+        <Wordmark />
+        <div className="flex min-w-0 items-center gap-2">
+          <a className="btn-2 hidden px-5 py-2 text-sm sm:block" href={VIDEO} target="_blank" rel="noopener">{tr("Watch the demo")}</a>
+          <LanguagePicker small />
         </div>
+      </header>
 
-        <fieldset>
-          <legend className="sr-only">{tr("Choose a shopkeeper")}</legend>
-          <div className="grid grid-cols-3 gap-2">
-            {(Object.keys(KEEPER_NAMES) as ShopkeeperId[]).map((id) => (
-              <label key={id} className={`cursor-pointer overflow-hidden rounded-xl border-[3px] bg-white text-center has-focus-visible:outline-3 has-focus-visible:outline-teal ${keeper === id ? "border-chilli" : "border-transparent"}`}>
-                <input type="radio" name="keeper" className="sr-only" checked={keeper === id} onChange={() => setKeeper(id)} />
-                <span className="flex h-20 items-end justify-center overflow-hidden pt-2"><Keeper id={id} mood="idle" /></span>
-                <span className="block px-1 pt-1 font-display font-bold">{KEEPER_NAMES[id]}</span>
-                <span className="block px-1 pb-2 text-xs leading-tight text-ink/75">{tr(MANNER[id])}</span>
-              </label>
-            ))}
+      <div className="mx-auto max-w-3xl px-5 pt-10 text-center sm:pt-14">
+        <h1 className="hero font-display text-[2.6rem] leading-[1.06] font-normal text-balance sm:text-6xl">{tr("“Final price” is not always final")}</h1>
+        <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-ink/80 text-balance">{tr("Practise here, where a mistake costs nothing. Then use it in a real shop.")}</p>
+      </div>
+
+      {/* The shop counter: pick who stands behind it, see the price, start. */}
+      <form className="mx-auto mt-9 max-w-4xl px-3 sm:px-8" onSubmit={(e) => { e.preventDefault(); if (!problem) onStart(chosen); }}>
+        <div className="overflow-hidden rounded-3xl border-4 border-white/70 bg-white shadow-[0_30px_80px_-40px_#1e203380]">
+          <fieldset>
+            <legend className="sr-only">{tr("Choose a shopkeeper")}</legend>
+            <div className="grid grid-cols-3 bg-[#eef0f6]">
+              {(Object.keys(KEEPER_NAMES) as ShopkeeperId[]).map((id) => (
+                <label key={id} className={`cursor-pointer px-2 py-3 text-center has-focus-visible:outline-3 has-focus-visible:-outline-offset-3 has-focus-visible:outline-indigo ${keeper === id ? "bg-white" : "text-ink/75 hover:bg-white/50"}`}>
+                  <input type="radio" name="keeper" className="sr-only" checked={keeper === id} onChange={() => setKeeper(id)} />
+                  <span className={`block font-semibold ${keeper === id ? "text-indigo" : ""}`}>{KEEPER_NAMES[id]}</span>
+                  <span className="block text-xs leading-tight text-ink/75">{tr(MANNER[id])}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div className="grid sm:grid-cols-[1fr_1.1fr]">
+            <div className="stage relative flex items-end justify-center pt-6 sm:pt-10">
+              <span className="h-40 sm:h-64"><Keeper id={keeper} mood="idle" /></span>
+              <p className="absolute top-4 right-4 rounded-2xl rounded-bl-sm bg-white px-4 py-1.5 font-display text-2xl shadow-soft sm:top-7 sm:right-6 sm:text-3xl">{Number.isFinite(a) && a > 0 ? formatRupees(a) : "…"}</p>
+            </div>
+            <div className="flex flex-col justify-center gap-4 p-5 sm:p-8">
+              <div>
+                <p className="text-ink/75">{item === SAMPLE.item && a === SAMPLE.askingPrice ? tr("Sample quote") : tr("Your quote")}</p>
+                <p className="font-display text-3xl leading-tight sm:text-4xl">{item || "…"}</p>
+                <p className="mt-1 text-lg text-ink/75"><b className="text-ink">{Number.isFinite(a) ? formatRupees(a) : "–"}</b>, {tr("target")} <b className="text-ink">{target ? formatRupees(t) : "–"}</b></p>
+              </div>
+              <button disabled={starting || Boolean(problem)} className="btn py-3.5 text-lg">{starting ? tr("Opening the shop…") : tr("Bargain now")}</button>
+              {/* The voice agent speaks Hindi and English for now. */}
+              {!isRegional(lang) && <button type="button" disabled={starting || Boolean(problem)} onClick={() => onCall(chosen)} className="btn-2 -mt-1.5 py-3">{tr("Practise on a call (beta)")}</button>}
+              {(error || problem) && <p role="alert" className="text-clay">{tr(error ?? problem!)}</p>}
+            </div>
           </div>
-        </fieldset>
-
-        <LanguagePicker />
-
-        <button disabled={starting || Boolean(problem)} className="btn py-4 text-xl">{starting ? tr("Opening the shop…") : tr("Bargain now")}</button>
-        {/* The voice agent speaks Hindi and English for now. */}
-        {!isRegional(lang) && <button type="button" disabled={starting || Boolean(problem)} onClick={() => onCall(chosen)} className="-mt-2 rounded-[10px] border-2 border-chilli bg-white py-3 font-display text-lg font-bold text-chilli disabled:opacity-50">{tr("Practise on a call (beta)")}</button>}
-        {(error || problem) && <p role="alert" className="text-center text-chilli">{tr(error ?? problem!)}</p>}
-
-        <details className="tag px-7 py-3" open={initial.item !== SAMPLE.item || initial.askingPrice !== SAMPLE.askingPrice || initial.targetPrice !== SAMPLE.targetPrice}>
-          <summary className="cursor-pointer">
-            <span className="text-sm font-semibold">{item === SAMPLE.item && a === SAMPLE.askingPrice ? tr("Sample quote") : tr("Your quote")}: {item || "…"}</span>
-            <span className="block"><b className="font-display text-2xl">{Number.isFinite(a) ? formatRupees(a) : "–"}</b> · {tr("target")} {Number.isFinite(t) ? formatRupees(t) : "–"}</span>
-            <span className="text-sm underline">{tr("Use my own item and price")}</span>
-          </summary>
-          <div className="mt-3"><QuickFill lang={lang} onFill={fill} /></div>
-          <div className="mt-3 grid grid-cols-2 gap-3 pb-1 text-sm font-semibold">
-            <label className="col-span-2">{tr("Item")}<input className="field" value={item} maxLength={80} onChange={(e) => setItem(e.target.value)} /></label>
-            <label>{tr("Quoted price (₹)")}<input className="field" inputMode="numeric" value={asking} onChange={(e) => setAsking(e.target.value.replace(/\D/g, ""))} /></label>
-            <label>{tr("Your target (₹)")}<input className="field" inputMode="numeric" value={target} onChange={(e) => setTarget(e.target.value.replace(/\D/g, ""))} /></label>
-          </div>
-        </details>
-
-        <Link href="/sell" className="flex items-center gap-3 overflow-hidden rounded-xl border-[3px] border-marigold bg-white pr-4">
-          <span className="h-18 shrink-0 self-end pt-2 pl-1"><Keeper id="buyer" mood="idle" /></span>
-          <span className="py-2"><b className="font-display text-lg">{tr("You be the shopkeeper")}</b><span className="block text-sm leading-snug">{tr("Say “final price” in your own voice. Can you fool the AI buyer?")}</span></span>
-        </Link>
-        <div className="grid grid-cols-2 gap-3">
-          <button type="button" onClick={onBill} className="rounded-xl bg-teal px-4 py-3 text-left text-white"><b className="font-display text-lg">{tr("Check a bill")}</b><span className="block text-sm leading-snug opacity-90">{tr("Find add-on fees and adding mistakes")}</span></button>
-          <button type="button" onClick={onShop} className="rounded-xl bg-teal px-4 py-3 text-left text-white"><b className="font-display text-lg">{tr("At the shop now")}</b><span className="block text-sm leading-snug opacity-90">{tr("Get the next line to say, live")}</span></button>
+          <details className="border-t border-ink/10 px-5 py-3.5 sm:px-8" open={initial.item !== SAMPLE.item || initial.askingPrice !== SAMPLE.askingPrice || initial.targetPrice !== SAMPLE.targetPrice}>
+            <summary className="cursor-pointer font-semibold">{tr("Use my own item and price")}</summary>
+            <div className="mt-3"><QuickFill lang={lang} onFill={fill} /></div>
+            <div className="mt-3 grid grid-cols-2 gap-3 pb-2 text-sm font-semibold sm:grid-cols-3">
+              <label className="col-span-2 sm:col-span-1">{tr("Item")}<input className="field" value={item} maxLength={80} onChange={(e) => setItem(e.target.value)} /></label>
+              <label>{tr("Quoted price (₹)")}<input className="field" inputMode="numeric" value={asking} onChange={(e) => setAsking(e.target.value.replace(/\D/g, ""))} /></label>
+              <label>{tr("Your target (₹)")}<input className="field" inputMode="numeric" value={target} onChange={(e) => setTarget(e.target.value.replace(/\D/g, ""))} /></label>
+            </div>
+          </details>
         </div>
-
-        {goal && savings}
-        <details>
-          <summary className="cursor-pointer py-1 text-center font-display text-lg font-bold">{tr("More ways to practise and save")}</summary>
-          <div className="mt-3 flex flex-col gap-4">
-            {!goal && savings}
-            <Lesson />
-            <Link href="/tricks" className="rounded-xl border-2 border-teal bg-white px-4 py-3">
-              <b className="font-display text-lg text-teal">{tr("8 shopkeeper tricks")}</b>
-              <span className="block text-sm leading-snug">{tr("What they say, and a polite reply with your price")}</span>
-            </Link>
-            <Link href="/lab" className="text-center text-sm font-semibold underline">{tr("Which way of bargaining works? See the Strategy Lab")}</Link>
-            {FEEDBACK_ON && <Link href="/feedback" className="text-center text-sm font-semibold underline">{tr("Tell us what you think")}</Link>}
-          </div>
-        </details>
-        <button type="button" onClick={onDemo} className="text-center text-sm font-semibold underline">{tr("Can't talk right now? Play the recorded demo")}</button>
-
-        <p className="text-center text-xs text-ink/75">
-          {tr("Your voice and photos are sent to Sarvam AI for processing. This app does not store them. The shopkeepers are simulated and speak with AI-generated voices. Their limits are not market prices.")}
-        </p>
       </form>
-    </Frame>
+      <button type="button" onClick={onDemo} className="mx-auto mt-5 block px-5 font-semibold underline underline-offset-4">{tr("Can't talk right now? Play the recorded demo")}</button>
+
+      <section className="mx-auto mt-16 grid max-w-6xl gap-4 px-5 sm:mt-24 sm:px-8 md:grid-cols-2">
+        <button type="button" onClick={onShop} className="counter flex min-h-52 flex-col justify-end rounded-3xl p-7 text-left md:row-span-2 md:p-10">
+          {/* What the phone does: your line, then the same line in the shopkeeper's language. */}
+          <span aria-hidden className="mb-8 flex flex-col gap-2 text-lg md:mb-14 md:text-2xl">
+            <span className="w-fit rounded-2xl rounded-bl-sm bg-white/12 px-4 py-2" lang="hi">₹3,350 में दे दीजिए?</span>
+            <span className="ml-auto w-fit rounded-2xl rounded-br-sm bg-saffron px-4 py-2 text-ink" lang="ta">₹3,350க்கு தர முடியுமா?</span>
+          </span>
+          <b className="font-display text-3xl font-normal sm:text-5xl">{tr("At the shop now")}</b>
+          <span className="mt-2 text-lg text-white/85">{tr("Get the next line to say, live")}</span>
+          <span className="mt-1 text-white/85">{tr("10 Indian languages, plus Hinglish and English")}</span>
+        </button>
+        <Link href="/sell" className="stage flex items-end gap-2 overflow-hidden rounded-3xl pr-4 shadow-soft sm:pr-6">
+          <span className="h-24 shrink-0 pl-1 min-[360px]:h-28 sm:h-40"><Keeper id="buyer" mood="idle" /></span>
+          <span className="min-w-0 flex-1 self-center py-5 wrap-anywhere"><b className="font-display text-xl leading-tight font-normal sm:text-3xl">{tr("You be the shopkeeper")}</b><span className="mt-1 block leading-snug text-ink/80">{tr("Say “final price” in your own voice. Can you fool the AI buyer?")}</span></span>
+        </Link>
+        <button type="button" onClick={onBill} className="rounded-3xl bg-white p-7 text-left shadow-soft">
+          <b className="font-display text-2xl font-normal sm:text-3xl">{tr("Check a bill")}</b>
+          <span className="mt-1 block text-ink/80">{tr("Find add-on fees and adding mistakes")}</span>
+        </button>
+      </section>
+
+      <section className="mx-auto mt-16 max-w-6xl px-5 sm:mt-24 sm:px-8">
+        <ol className="grid gap-x-10 gap-y-5 md:grid-cols-3">
+          {[tr("Bargain by voice with a shopkeeper who bluffs"), tr("See which “finals” were bluffs, and what to say next time"), tr("Take the right words into a real shop")].map((s, i) => (
+            <li key={i} className="flex gap-4 border-t border-ink/15 pt-4 text-lg leading-snug md:block"><span className="font-display text-2xl text-indigo md:mb-2 md:block">{i + 1}</span>{s}</li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="mx-auto mt-16 max-w-6xl px-5 sm:mt-24 sm:px-8">
+        <h2 className="font-display text-3xl font-normal sm:text-4xl">{tr("More ways to practise and save")}</h2>
+        <div className="mt-6 grid items-start gap-3 md:grid-cols-2">
+          <button type="button" onClick={onSavings} className={ROW}>
+            <b>{goal ? tr("My {year} savings goal", { year: goal.year }) : tr("Set a New Year savings goal")}</b>
+            {goal ? <GoalBar /> : <span className="block text-ink/75">{real.length ? tr("You reported saving {amount} so far", { amount: formatRupees(totalSaved(real)) }) : tr("Track what you really save, and see which tricks you fall for")}</span>}
+          </button>
+          <Link href="/tricks" className={ROW}><b>{tr("8 shopkeeper tricks")}</b><span className="block text-ink/75">{tr("What they say, and a polite reply with your price")}</span></Link>
+          <Lesson />
+          <Link href="/lab" className={ROW}><b>{tr("Which way of bargaining works? See the Strategy Lab")}</b></Link>
+          {FEEDBACK_ON && <Link href="/feedback" className={ROW}><b>{tr("Tell us what you think")}</b></Link>}
+        </div>
+      </section>
+
+      <footer className="mt-16 border-t border-ink/10 bg-[#f4f5fa] sm:mt-24">
+        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 sm:px-8 md:grid-cols-[1fr_auto]">
+          <div className="max-w-2xl space-y-3">
+            <p className="text-lg">{tr("Every price comes from our own code. The AI only says it.")}<span className="block">{tr("Free, with no login")}</span></p>
+            <p className="flex flex-wrap gap-x-5 gap-y-1 font-semibold underline underline-offset-4">
+              <a href={VIDEO} target="_blank" rel="noopener">{tr("Watch the demo")}</a>
+              <a href="https://github.com/Mokshitsharma/molbhav" target="_blank" rel="noopener">{tr("See the code")}</a>
+            </p>
+            <p className="text-sm text-ink/75">
+              {tr("Your voice and photos are sent to Sarvam AI for processing. This app does not store them. The shopkeepers are simulated and speak with AI-generated voices. Their limits are not market prices.")}
+            </p>
+          </div>
+          <div className="hidden items-center gap-4 md:flex">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/qr.svg" alt="" className="size-28 shrink-0 rounded-xl bg-white p-1.5" />
+            <p className="max-w-44"><b className="block">{tr("Open it on your phone")}</b>{tr("Point your phone's camera at this code.")}</p>
+          </div>
+        </div>
+      </footer>
+    </main>
   );
 }

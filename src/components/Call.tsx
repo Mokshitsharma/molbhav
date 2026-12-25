@@ -125,33 +125,33 @@ export function Call({ first, onClosed, onQuit }: { first: SessionReply; onClose
   const live = phase === "listening" || phase === "speaking" || phase === "connecting";
   return (
     <Frame>
-      <section className="flex items-end justify-between gap-3 px-5 pt-2">
+      <section className="stage flex items-end justify-between gap-3 px-5 pt-3">
         <div className="relative h-28 shrink-0">
           <Keeper id={view.shopkeeperId} mood={phase === "speaking" ? "speaking" : phase === "listening" ? "listening" : "idle"} />
           <span className="absolute bottom-1.5 left-1/2 -translate-x-1/2 rounded-full border border-ink/25 bg-white px-2 py-0.5 text-xs font-semibold whitespace-nowrap">{t("AI voice")}</span>
         </div>
         <div className="tag mb-3 px-5 py-2.5 text-right" aria-live="polite">
           <p className="max-w-40 truncate text-xs font-semibold">{view.item}</p>
-          <p className="font-display text-4xl leading-none font-extrabold">{formatRupees(view.currentPrice)}</p>
+          <p className="font-display text-4xl leading-none font-medium">{formatRupees(view.currentPrice)}</p>
           <p className="mt-1 text-xs">{view.currentPrice < view.askingPrice && <s className="mr-2 opacity-70">{formatRupees(view.askingPrice)}</s>}{t("target")} {formatRupees(view.targetPrice)}</p>
         </div>
       </section>
-      <section className="counter px-5 py-2.5 text-sm font-semibold" role="status">{live && <span className="mr-2 inline-block size-2.5 animate-pulse rounded-full bg-chilli-light" aria-hidden />}{t(CALL_TEXT[phase])}</section>
+      <section className="counter px-5 py-2.5 text-sm font-semibold" role="status">{live && <span className="mr-2 inline-block size-2.5 animate-pulse rounded-full bg-clay-light" aria-hidden />}{t(CALL_TEXT[phase])}</section>
 
       <section className="min-h-0 flex-1 space-y-2.5 overflow-y-auto px-5 py-3" aria-label="Conversation" aria-live="polite">
         {phase === "before" ? (
           <div className="space-y-3">
-            <h1 className="font-display text-2xl leading-tight font-extrabold">{t("Practise like a phone call")}</h1>
+            <h1 className="font-display text-2xl leading-tight font-medium">{t("Practise like a phone call")}</h1>
             <p>{t("No buttons to press. Talk to Gupta ji, cut in when you like, and hang up when you are done. A call lasts up to 3 minutes.")}</p>
-            <p className="rounded-lg bg-marigold/40 px-4 py-2 text-sm">{t("This call runs on Sarvam Voice Agents. Sarvam keeps a record of the call, so do not share personal details.")}</p>
+            <p className="rounded-lg bg-saffron/40 px-4 py-2 text-sm">{t("This call runs on Sarvam Voice Agents. Sarvam keeps a record of the call, so do not share personal details.")}</p>
           </div>
         ) : lines.map((l, i) => <Bubble key={i} who={l.who} name={view.shopkeeperName}>{l.text}</Bubble>)}
-        {error && <p role="alert" className="rounded-lg bg-chilli/10 px-4 py-2 text-sm text-chilli">{t(errorText(error))}</p>}
+        {error && <p role="alert" className="rounded-lg bg-clay/10 px-4 py-2 text-sm text-clay">{t(errorText(error))}</p>}
         <div ref={end} />
       </section>
 
-      <footer className="border-t border-ink/10 bg-cloth px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-center">
-        {closed && <p className="font-display text-2xl font-extrabold">{view.finalPrice !== null ? t("Deal at {price}", { price: formatRupees(view.finalPrice) }) : view.status === "buyer_left" ? t("You walked away") : t("{name} ended the talk", { name: view.shopkeeperName })}</p>}
+      <footer className="border-t border-ink/10 bg-paper px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-center">
+        {closed && <p className="font-display text-2xl font-medium">{view.finalPrice !== null ? t("Deal at {price}", { price: formatRupees(view.finalPrice) }) : view.status === "buyer_left" ? t("You walked away") : t("{name} ended the talk", { name: view.shopkeeperName })}</p>}
         {/* No need to wait for the goodbye: leaving this screen hangs up. */}
         {closed ? <button onClick={() => onClosed(state.token)} className="btn mt-2 w-full py-3 text-lg">{t("See my scorecard")}</button>
           : phase === "before" ? <button onClick={call} className="btn w-full py-4 text-xl">{t("Start the call")}</button>

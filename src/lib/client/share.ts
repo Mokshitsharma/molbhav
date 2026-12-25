@@ -21,31 +21,37 @@ function wrap(g: CanvasRenderingContext2D, text: string, x: number, y: number, w
 export async function scoreImage(card: Scorecard, item: string, name: string): Promise<Blob | null> {
   await document.fonts.ready;
   const css = getComputedStyle(document.documentElement);
-  const display = css.getPropertyValue("--font-baloo") || "sans-serif";
-  const body = css.getPropertyValue("--font-mukta") || "sans-serif";
+  const family = (...names: string[]) => [...names.map((n) => css.getPropertyValue(n)).filter(Boolean), "sans-serif"].join(", ");
+  const display = family("--font-newsreader", "--font-tiro");
+  const body = family("--font-hanken", "--font-mukta");
   const c = document.createElement("canvas");
   c.width = c.height = 1080;
   const g = c.getContext("2d");
   if (!g) return null;
-  g.fillStyle = "#fbe9d0"; g.fillRect(0, 0, 1080, 1080);
-  g.fillStyle = "#0b4f4a"; g.fillRect(0, 0, 1080, 200);
-  for (let i = 0; i < 12; i++) { g.fillStyle = i % 2 ? "#fff6e6" : "#b3203a"; g.fillRect(i * 90, 0, 90, 40); g.beginPath(); g.arc(i * 90 + 45, 40, 45, 0, Math.PI); g.fill(); }
-  g.textAlign = "center";
-  g.fillStyle = "#f5ae1c"; g.font = `800 72px ${display}`; g.fillText("मोलभाव MolBhav", 540, 168);
+  const ink = "#1f1f24";
+  // The same light as the home page: saffron, then periwinkle, then white.
+  g.fillStyle = "#fcfcfd"; g.fillRect(0, 0, 1080, 1080);
+  const sky = g.createRadialGradient(540, -500, 420, 540, -500, 1300);
+  for (const [at, colour] of [[0, "#ff7a0e"], [0.22, "#ff8f36"], [0.48, "#cbd0f5"], [0.75, "#e6eaff"], [1, "#fcfcfd"]] as const) sky.addColorStop(at, colour);
+  g.fillStyle = sky; g.fillRect(0, 0, 1080, 1080);
+  for (let x = 0; x < 1080; x += 108) { g.fillStyle = "#ffffff3d"; g.fillRect(x, 0, 54, 44); g.beginPath(); g.arc(x + 27, 44, 27, 0, Math.PI); g.fill(); }
+  g.fillStyle = ink; g.textAlign = "center"; g.font = `500 60px ${display}`; g.fillText("मोलभाव MolBhav", 540, 150);
   g.textAlign = "left";
-  g.fillStyle = "#2a1712"; g.font = `800 230px ${display}`; g.fillText(String(card.score), 70, 440);
+  g.font = `500 220px ${body}`; g.fillText(String(card.score), 70, 420);
   const w = g.measureText(String(card.score)).width;
-  g.font = `700 70px ${display}`; g.fillText("/100", 80 + w, 440);
-  g.font = `600 40px ${body}`; g.fillText(`Bargaining with ${name}`, 74, 510);
-  g.fillStyle = "#f5ae1c"; g.beginPath(); g.moveTo(70, 650); g.lineTo(100, 560); g.lineTo(1010, 560); g.lineTo(1010, 740); g.lineTo(100, 740); g.fill();
-  g.fillStyle = "#2a1712"; g.font = `600 38px ${body}`; wrap(g, item, 130, 620, 840, 44, 1);
-  g.font = `800 62px ${display}`;
-  g.fillText(card.finalPrice === null ? "No deal this time" : `${formatRupees(card.askingPrice)} → ${formatRupees(card.finalPrice)}`, 130, 705);
-  g.font = `700 46px ${body}`;
+  g.font = `500 66px ${body}`; g.fillText("/100", 84 + w, 420);
+  g.font = `600 40px ${body}`; g.fillText(`Bargaining with ${name}`, 74, 495);
+  const navy = g.createLinearGradient(0, 550, 0, 735);
+  navy.addColorStop(0, "#3a3f5c"); navy.addColorStop(1, "#1e2033");
+  g.fillStyle = navy; g.beginPath(); g.roundRect(70, 550, 940, 185, 32); g.fill();
+  g.fillStyle = "#fff"; g.font = `600 38px ${body}`; wrap(g, item, 115, 617, 850, 44, 1);
+  g.font = `400 66px ${display}`;
+  g.fillText(card.finalPrice === null ? "No deal this time" : `${formatRupees(card.askingPrice)} to ${formatRupees(card.finalPrice)}`, 115, 696);
+  g.fillStyle = ink; g.font = `600 46px ${body}`;
   const bluffs = card.claims.filter((x) => x.bluff);
   if (card.finalPrice !== null) g.fillText(`Practice savings ${formatRupees(card.practiceSavings)}`, 74, 810);
-  if (bluffs.length) { g.fillStyle = "#b3203a"; g.fillText(`Bluffs caught: ${bluffs.filter((x) => x.caught).length} of ${bluffs.length}`, 74, 870); }
-  g.fillStyle = "#2a1712"; g.font = `400 40px ${body}`;
+  if (bluffs.length) { g.fillStyle = "#bf3f0c"; g.fillText(`Bluffs caught: ${bluffs.filter((x) => x.caught).length} of ${bluffs.length}`, 74, 870); }
+  g.fillStyle = ink; g.font = `400 40px ${body}`;
   if (card.bestLine) wrap(g, `Best line: “${card.bestLine.text}”`, 74, 935, 930, 48, 2);
   g.font = `400 30px ${body}`; g.fillText(`Practice deal, not real money. ${location.host}`, 74, 1045);
   return new Promise((r) => c.toBlob(r, "image/png"));

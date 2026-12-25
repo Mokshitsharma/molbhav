@@ -66,15 +66,15 @@ export function QuickFill({ lang, onFill }: { lang: Language; onFill: (f: Filled
     }
   }
 
-  const button = "rounded-xl border-2 px-3 py-2.5 text-left font-semibold disabled:opacity-60";
+  const button = "rounded-xl border px-3 py-2.5 text-left font-semibold disabled:opacity-60";
   return (
     <div>
       <div className="grid grid-cols-2 gap-3">
-        <button type="button" onClick={talk} disabled={phase === "thinking"} className={`${button} ${phase === "listening" ? "border-chilli bg-chilli text-white" : "border-teal bg-white text-teal"}`}>
+        <button type="button" onClick={talk} disabled={phase === "thinking"} className={`${button} ${phase === "listening" ? "border-clay bg-clay text-white" : "border-ink/20 bg-white"}`}>
           {phase === "listening" ? t("Listening… tap when done") : t("Say your deal")}
           <span className="block text-xs leading-snug font-normal">{t("Item, their price, your price")}</span>
         </button>
-        <button type="button" onClick={() => picker.current?.click()} disabled={phase !== "idle"} className={`${button} border-teal bg-white text-teal`}>
+        <button type="button" onClick={() => picker.current?.click()} disabled={phase !== "idle"} className={`${button} border-ink/20 bg-white`}>
           {t("Photo of the price tag")}
           <span className="block text-xs leading-snug font-normal">{t("Fills the item and price")}</span>
         </button>
@@ -84,7 +84,7 @@ export function QuickFill({ lang, onFill }: { lang: Language; onFill: (f: Filled
         e.target.value = "";
         if (file) void send("/api/look", async (f) => f.set("file", await preparePhoto(file), "tag.jpg"));
       }} />
-      <p role="status" className={`text-sm ${phase === "thinking" || note ? "mt-2" : ""} ${note?.bad ? "text-chilli" : "text-ink/80"}`}>{phase === "thinking" ? t("Reading…") : note?.text}</p>
+      <p role="status" className={`text-sm ${phase === "thinking" || note ? "mt-2" : ""} ${note?.bad ? "text-clay" : "text-ink/80"}`}>{phase === "thinking" ? t("Reading…") : note?.text}</p>
     </div>
   );
 }

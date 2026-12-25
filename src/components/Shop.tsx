@@ -11,7 +11,6 @@ import { Deal } from "./Deal";
 import { Landing, SAMPLE } from "./Landing";
 import { LangProvider, useLang } from "./lang";
 import { Savings } from "./Savings";
-import { Sides } from "./Sides";
 import { Result } from "./Result";
 
 const Demo = dynamic(() => import("./Demo").then((m) => m.Demo));
@@ -21,7 +20,7 @@ const Copilot = dynamic(() => import("./Copilot").then((m) => m.Copilot));
 
 type Screen = { at: "landing" } | { at: "demo" } | { at: "savings" } | { at: "bill" } | { at: "copilot"; from: FromBill | null } | { at: "deal" | "call"; first: SessionReply } | { at: "result"; token: string };
 
-export const Shop = () => <LangProvider><Sides /><Screens /></LangProvider>;
+export const Shop = () => <LangProvider><Screens /></LangProvider>;
 
 /** A friend's link: /?c=… */
 const fromLink = () => new URLSearchParams(location.search).get("c");

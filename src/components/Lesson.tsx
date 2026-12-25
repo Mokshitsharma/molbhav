@@ -16,15 +16,15 @@ export function Lesson() {
   if (!DUBBED.includes(voice)) return null;
   if (!open) {
     return (
-      <button type="button" onClick={() => setOpen(true)} className="flex items-center gap-3 rounded-xl border-2 border-teal bg-white px-4 py-3 text-left">
-        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-chilli text-white"><svg viewBox="0 0 24 24" className="size-5" fill="currentColor" aria-hidden><path d="M7 4l13 8-13 8z" /></svg></span>
-        <span><b className="font-display text-lg text-teal">{t("Three steps to bargain")}</b><span className="block text-sm leading-snug">{t("A 26-second video")}</span></span>
+      <button type="button" onClick={() => setOpen(true)} className="flex items-center gap-3 rounded-2xl border border-ink/15 bg-white px-4 py-3 text-left">
+        <span className="grid size-11 shrink-0 place-items-center rounded-full counter"><svg viewBox="0 0 24 24" className="size-5" fill="currentColor" aria-hidden><path d="M7 4l13 8-13 8z" /></svg></span>
+        <span><b className="block">{t("Three steps to bargain")}</b><span className="block leading-snug text-ink/75">{t("A 26-second video")}</span></span>
       </button>
     );
   }
   return (
     <figure>
-      <video key={voice} controls autoPlay playsInline className="aspect-4/3 w-full rounded-xl bg-cloth" src={`/lesson/${voice}.mp4`}>
+      <video key={voice} controls autoPlay playsInline className="aspect-4/3 w-full rounded-xl bg-paper" src={`/lesson/${voice}.mp4`}>
         {/* Shown below the picture, which is small on a phone. */}
         <track
           default kind="captions" srcLang={languageCode(voice)} src={`/lesson/${voice}.vtt`}

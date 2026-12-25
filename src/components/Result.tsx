@@ -41,18 +41,18 @@ export function Result({ token, item, keeper, onRetry, onChange, onSavings, onSh
   const actions = (
     <div className="grid grid-cols-2 gap-3">
       {card && dare && <div className="col-span-2"><ChallengeButton token={dare} item={item} askingPrice={card.askingPrice} finalPrice={card.finalPrice} /></div>}
-      <button onClick={onRetry} className={`${dare ? "rounded-[10px] border-2 border-ink/30 bg-white font-display font-bold" : "btn"} py-3 text-lg`}>{t("Try again")}</button>
-      <button onClick={onChange} className="rounded-[10px] border-2 border-ink/30 bg-white py-3 font-display text-lg font-bold">{t("Change deal")}</button>
+      <button onClick={onRetry} className={`${dare ? "btn-2" : "btn"} py-3 text-lg`}>{t("Try again")}</button>
+      <button onClick={onChange} className="btn-2 py-3 text-lg">{t("Change deal")}</button>
       {card && (
-        <section className="col-span-2 mt-1 rounded-xl border-2 border-teal bg-white px-5 py-4">
-          <h2 className="font-display text-xl font-bold text-teal">{t("Buying it for real?")}</h2>
+        <section className="col-span-2 mt-1 rounded-2xl border border-ink/15 bg-white px-5 py-4">
+          <h2 className="font-display text-xl font-medium text-navy">{t("Buying it for real?")}</h2>
           <p className="mt-0.5">{t("Take your target of {price} into the shop. The app gives you one line to say at a time.", { price: formatRupees(card.targetPrice) })}</p>
-          <button onClick={onShop} className="mt-3 w-full rounded-[10px] bg-teal py-3 font-display text-lg font-bold text-white">{t("Help me at the shop")}</button>
+          <button onClick={onShop} className="mt-3 w-full btn py-3 text-lg">{t("Help me at the shop")}</button>
         </section>
       )}
       {card && FEEDBACK_ON && (
-        <details className="col-span-2 rounded-xl border-2 border-ink/30 bg-white px-5 py-3">
-          <summary className="cursor-pointer font-display text-lg font-bold">{t("Tell us what you think")}</summary>
+        <details className="col-span-2 rounded-2xl border border-ink/15 bg-white px-5 py-3">
+          <summary className="cursor-pointer font-display text-lg font-medium">{t("Tell us what you think")}</summary>
           <div className="mt-3"><FeedbackForm /></div>
         </details>
       )}
@@ -87,10 +87,10 @@ export function Card({ card, item, keeper, earlier, rival = null, children }: {
   const top = { name: lab.strategies.find((s) => s.id === winner.strategy)!.name, discount: winner.discount };
   return (
     <div className="flex flex-1 flex-col gap-4 px-5 pt-4 pb-8">
-      <div className="flex items-end justify-between gap-4 border-b-[5px] border-[#8a4e30]">
+      <div className="flex items-end justify-between gap-4 stage -mx-5 px-5 pt-3">
         <div className="h-28 shrink-0"><Keeper id={keeper} mood="idle" /></div>
         <div className="pb-2 text-right">
-          <p className="font-display text-6xl leading-none font-extrabold">{card.score}<span className="text-2xl">/100</span></p>
+          <p className="text-6xl leading-none font-medium tracking-tight tabular-nums">{card.score}<span className="text-2xl">/100</span></p>
           <p className="text-sm font-semibold">
             {change === null ? t("First attempt on this quote") : change === 0 ? t("Same as last time") : t(change > 0 ? "Up {n} from last time" : "Down {n} from last time", { n: Math.abs(change) })}
           </p>
@@ -101,16 +101,16 @@ export function Card({ card, item, keeper, earlier, rival = null, children }: {
 
       <div className="tag px-7 py-3">
         <p className="text-sm font-semibold">{item}</p>
-        <p className="font-display text-2xl font-extrabold">
-          {card.finalPrice === null ? t("No deal") : <><s className="font-bold opacity-60">{formatRupees(card.askingPrice)}</s> {formatRupees(card.finalPrice)}</>}
+        <p className="font-display text-2xl font-medium">
+          {card.finalPrice === null ? t("No deal") : <><s className="opacity-60">{formatRupees(card.askingPrice)}</s> {formatRupees(card.finalPrice)}</>}
         </p>
         <p>
           {card.finalPrice !== null && <><b>{t("Practice savings {amount}", { amount: formatRupees(card.practiceSavings) })}</b>. </>}{card.hitTarget ? t("Target reached.") : t("Your target was {price}.", { price: formatRupees(card.targetPrice) })}
         </p>
       </div>
 
-      <section className="rounded-xl bg-teal px-5 py-4 text-white">
-        <h2 className="font-display text-xl font-bold">{t("The bluff reveal")}</h2>
+      <section className="rounded-2xl counter px-5 py-4 text-white">
+        <h2 className="font-display text-xl font-medium">{t("The bluff reveal")}</h2>
         {card.claims.length === 0 ? <p className="mt-1">{t("{name} never said “final” this time.", { name })}</p> : (
           <>
             <p className="mt-1">
@@ -121,7 +121,7 @@ export function Card({ card, item, keeper, earlier, rival = null, children }: {
               {card.claims.map((c, i) => (
                 <li key={i} className="flex items-center justify-between rounded-lg bg-white/10 px-3 py-1.5">
                   <span>&ldquo;{formatRupees(c.price)}, final&rdquo;</span>
-                  <b className={c.bluff ? "text-marigold" : ""}>{c.bluff ? (c.caught ? t("Bluff, caught") : t("Bluff, missed")) : t("True")}</b>
+                  <b className={c.bluff ? "text-saffron" : ""}>{c.bluff ? (c.caught ? t("Bluff, caught") : t("Bluff, missed")) : t("True")}</b>
                 </li>
               ))}
             </ul>
@@ -129,15 +129,15 @@ export function Card({ card, item, keeper, earlier, rival = null, children }: {
         )}
       </section>
 
-      <dl className="divide-y divide-ink/15 rounded-xl bg-white px-5">
-        <div className="py-3"><dt className="text-sm font-semibold text-teal">{t("Your best line")}</dt><dd>{card.bestLine ? <>&ldquo;{card.bestLine.text}&rdquo; <span className="whitespace-nowrap font-semibold">{t("took off {amount}", { amount: formatRupees(card.bestLine.drop) })}</span></> : t("No line moved the price this time.")}</dd></div>
-        <div className="py-3"><dt className="text-sm font-semibold text-chilli">{t("Biggest mistake")}</dt><dd>{t(card.mistakeText)}</dd></div>
-        <div className="py-3"><dt className="text-sm font-semibold text-teal">{t("Say this next time")}</dt><dd className="text-lg font-semibold">&ldquo;{card.betterLine}&rdquo;</dd></div>
+      <dl className="divide-y divide-ink/15 rounded-2xl bg-white px-5 border border-ink/10">
+        <div className="py-3"><dt className="text-sm font-semibold text-navy">{t("Your best line")}</dt><dd>{card.bestLine ? <>&ldquo;{card.bestLine.text}&rdquo; <span className="whitespace-nowrap font-semibold">{t("took off {amount}", { amount: formatRupees(card.bestLine.drop) })}</span></> : t("No line moved the price this time.")}</dd></div>
+        <div className="py-3"><dt className="text-sm font-semibold text-clay">{t("Biggest mistake")}</dt><dd>{t(card.mistakeText)}</dd></div>
+        <div className="py-3"><dt className="text-sm font-semibold text-navy">{t("Say this next time")}</dt><dd className="text-lg font-semibold">&ldquo;{card.betterLine}&rdquo;</dd></div>
       </dl>
 
       {card.hitTarget && keeper !== "stubborn" && <p className="text-center">{t("Ready for a harder one? Try {name}, or set a lower target.", { name: KEEPER_NAMES.stubborn })}</p>}
       {children}
-      <button onClick={() => void shareScore(card, item, name)} className="rounded-[10px] border-2 border-teal bg-white py-3 font-display text-lg font-bold text-teal">{t("Share my scorecard")}</button>
+      <button onClick={() => void shareScore(card, item, name)} className="btn-2 py-3 text-lg">{t("Share my scorecard")}</button>
       <p className="text-sm text-ink/80"><b>What works on {name}?</b> In {lab.perCell} simulated bargains, &ldquo;{top.name.toLowerCase()}&rdquo; got {top.discount}% off on average. Believing the first &ldquo;final&rdquo; got {believe.discount}%. <Link href="/lab" className="font-semibold underline">See the Strategy Lab</Link></p>
       <details className="text-sm">
         <summary className="cursor-pointer text-ink/75">{t("How this score works")}</summary>
