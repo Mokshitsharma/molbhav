@@ -193,8 +193,10 @@ export function Deal({ first, player, onClosed, onQuit, onDemo }: {
   return (
     <Frame>
       <section className="flex items-end justify-between gap-3 px-5 pt-2">
-        <div className="h-28 shrink-0"><Keeper id={view.shopkeeperId} mood={phase === "ready" ? "idle" : phase} /></div>
-        <span className="mr-auto mb-3 rounded-full border border-ink/25 bg-white px-2 py-0.5 text-xs font-semibold whitespace-nowrap">AI voice</span>
+        <div className="relative h-28 shrink-0">
+          <Keeper id={view.shopkeeperId} mood={phase === "ready" ? "idle" : phase} />
+          <span className="absolute bottom-1.5 left-1/2 -translate-x-1/2 rounded-full border border-ink/25 bg-white px-2 py-0.5 text-xs font-semibold whitespace-nowrap">AI voice</span>
+        </div>
         <div className="tag mb-3 px-5 py-2.5 text-right" aria-live="polite">
           <p className="max-w-40 truncate text-xs font-semibold">{view.item}</p>
           <p className="font-display text-4xl leading-none font-extrabold">{formatRupees(view.currentPrice)}</p>
