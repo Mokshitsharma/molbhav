@@ -166,7 +166,7 @@ export function Copilot({ from, player, onBack, onSavings }: { from: FromBill | 
     <Frame>
       {phase === "listening" && <p role="status" className="animate-pulse bg-chilli py-2 text-center font-bold text-white">● {tr("Listening to the shopkeeper")}</p>}
       <section className="counter flex justify-between px-5 py-2.5 text-sm font-semibold"><span>{tr("Their price")} {formatRupees(advice.current)}</span>{/* The phone faces the shopkeeper when it speaks for you, so your limits stay hidden. */}{!theirs && <><span>{tr("target")} {formatRupees(t)}</span><span>{tr("maximum")} {formatRupees(m)}</span></>}</section>
-      <section className="flex min-h-0 flex-1 flex-col justify-center gap-3 overflow-y-auto px-5 py-4" aria-live="polite">
+      <section className="flex min-h-0 flex-1 flex-col justify-center-safe gap-3 overflow-y-auto px-5 py-4" aria-live="polite">
         {closing ? (
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); const n = num(paid); if (n > 0 && n <= q) { logReal({ item: item.trim(), quoted: q, paid: n }); setSaved(q - n); } }}>
             <label className="font-display text-2xl font-bold">{tr("What did you pay? (₹)")}<input autoFocus className="field text-xl" inputMode="numeric" value={paid} onChange={(e) => setPaid(e.target.value.replace(/\D/g, ""))} /></label>
@@ -188,7 +188,7 @@ export function Copilot({ from, player, onBack, onSavings }: { from: FromBill | 
             <p className="font-display text-xl font-bold text-teal">{tr(HEAD[mv.action])}</p>
             {advice.say ? (
               <div className="rounded-xl bg-teal px-4 py-3 text-white">
-                <p lang={languageCode(advice.say.lang)} className="text-2xl leading-snug font-bold">{advice.say.text}</p>
+                <p lang={languageCode(advice.say.lang)} className="text-xl leading-snug font-bold">{advice.say.text}</p>
                 <p className="mt-1">{tr("It means")}: &ldquo;{mv.line}&rdquo;</p>
                 <button onClick={() => { setSaid(true); play(advice.speech!); }} className="btn mt-3 w-full py-3 text-lg">{tr("Play this to the shopkeeper (AI voice)")}</button>
               </div>

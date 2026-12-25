@@ -40,6 +40,12 @@ const fake = createServer((req, res) => {
       const content = system.startsWith("You label") ? '{"intent":"offer","tactic":"none","offer":3500}' : `चलिए ${price ?? ""} ${system.includes('Use the word "final"') ? "यह final है।" : "बताइए।"}`;
       return json({ id: "x", object: "chat.completion", created: 1, model: "fake", choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content } }] });
     }
+    if (url.includes("systemone")) { await sleep(150 * jitter); return json({ id: "x", object: "decision", created: 1, model: "fake", answers: { bluff: { type: "noul", noul: 0.6 }, tactic: { type: "choice", choice: "plain", probabilities: { plain: 1 } } } }); }
+    if (url.includes("translate")) {
+      await sleep(150 * jitter);
+      const b = JSON.parse(Buffer.concat(parts).toString()) as { input: string; target_language_code: string };
+      return json({ request_id: "x", source_language_code: "en-IN", translated_text: `${b.target_language_code === "ta-IN" ? "தமிழ்" : b.target_language_code === "hi-IN" ? "हिन्दी" : "Price"} ${(b.input.match(/₹?[\d,]*\d/g) ?? []).join(" ")}` });
+    }
     unknown.add(url);
     res.statusCode = 404;
     json({});
@@ -100,6 +106,41 @@ async function level(users: number, seconds: number, typed: boolean) {
   return { users, turns: ms.length, p50: at(ms, 0.5), p95: at(ms, 0.95), p99: at(ms, 0.99), fallbacks, errors };
 }
 
+/** The two newer features: selling to the AI buyer, and a shop in another language. One request a turn, plus its audio. */
+async function newer(users: number, seconds: number, path: "sell" | "copilot") {
+  const stop = Date.now() + seconds * 1000;
+  const ms: number[] = [];
+  const errors: Record<string, number> = {};
+  const setup = path === "sell" ? { good: "mixer", lang: "hinglish" } : { item: "Fan", quoted: 4500, target: 3000, max: 3900, lang: "hinglish", theirs: "ta" };
+  await Promise.all(Array.from({ length: users }, async () => {
+    await sleep(Math.random() * GAP_MS);
+    while (Date.now() < stop) {
+      const n = ++visitors;
+      const headers = { "x-real-ip": `10.${n >> 16}.${(n >> 8) & 255}.${n & 255}` };
+      const call = async (parts: Record<string, string | Blob>) => {
+        const f = new FormData();
+        for (const [k, v] of Object.entries(parts)) f.set(k, v);
+        const r = await fetch(`http://127.0.0.1:${APP}/api/${path}`, { method: "POST", headers, body: f, signal: AbortSignal.timeout(20_000) });
+        const d = (await r.json()) as { token: string; speech: string | null; error?: string };
+        if (!r.ok) throw new Error(d.error);
+        return d;
+      };
+      try {
+        const { token } = await call({ setup: JSON.stringify(setup) });
+        const t0 = performance.now();
+        const d = await call({ token, audio: clip });
+        if (!d.speech) throw new Error("no speech");
+        const a = await fetch(`http://127.0.0.1:${APP}/api/speak?t=${encodeURIComponent(d.speech)}`, { headers });
+        if (!a.ok) throw new Error(`speak ${a.status}`);
+        await a.arrayBuffer();
+        ms.push(performance.now() - t0);
+      } catch (e) { const k = e instanceof Error ? e.message : "network"; errors[k] = (errors[k] ?? 0) + 1; }
+      await sleep(GAP_MS * (0.75 + Math.random() * 0.5));
+    }
+  }));
+  return { path, users, turns: ms.length, p50: at(ms, 0.5), p95: at(ms, 0.95), p99: at(ms, 0.99), errors };
+}
+
 async function main() {
   fake.listen(FAKE);
   const app = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", String(APP)], {
@@ -113,6 +154,13 @@ async function main() {
       await sleep(250);
     }
     await level(10, 3, false); // warm up
+    if (process.argv.includes("--newer")) {
+      const rows = [];
+      for (const path of ["sell", "copilot"] as const) for (const users of [100, 400]) { const r = await newer(users, SECONDS, path); console.log(JSON.stringify(r)); rows.push(r); }
+      if (unknown.size) console.log("unknown paths", [...unknown]);
+      writeFileSync("evals/results/load-newer.json", JSON.stringify({ ranAt: new Date().toISOString(), cpu: cpus()[0].model, cores: cpus().length, note: "Like load.json. Time is from sending a clip to the end of the reply audio.", gapMs: GAP_MS, rows }, null, 1));
+      return;
+    }
     down = true;
     await level(5, 2, true); // let the breakers open
     const before = calls;

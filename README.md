@@ -128,6 +128,8 @@ The speech came from Bulbul voices and the lines were written by Sarvam 105B, so
 
 **Load** (`npm run load`, one server process on a laptop, with Sarvam replaced by a local stand-in that answers after similar delays): 400 people bargaining at once, twice, no errors, p95 1.44 s from sending a clip to the first byte of the reply audio. Above that, an earlier run on this laptop was uneven: 500 passed once and failed once. Real capacity also depends on Sarvam's rate limits, which this test does not touch.
 
+The two newer features were tested the same way (`npm run load -- --newer`), timed to the end of the reply audio. With 400 people at once there were no errors: p95 0.69 s for **You be the shopkeeper** and 1.34 s for a shop in another language.
+
 **Hands-free call** (25 Dec): in a scripted call the shopkeeper's voice started 1.1 to 1.4 s after the buyer stopped, over 3 replies. In a second call, in Chrome on the hosted site with a computer-voiced buyer, the price tag matched the engine at every step up to the deal. No real person, phone or English call has been tested yet.
 
 **Sarvam down** (same test, every call failing, 200 people typing): all 237 lines still got a correct template reply, p95 0.03 s. The app tried each of the two models once in those 10 seconds instead of making everyone wait. Voice needs Sarvam, so the page then offers typing and a recorded demo.

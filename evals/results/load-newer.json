@@ -1,0 +1,45 @@
+{
+ "ranAt": "2026-12-25T17:56:03.422Z",
+ "cpu": "Intel(R) Core(TM) i5-7300U CPU @ 2.60GHz",
+ "cores": 4,
+ "note": "Like load.json. Time is from sending a clip to the end of the reply audio.",
+ "gapMs": 8000,
+ "rows": [
+  {
+   "path": "sell",
+   "users": 100,
+   "turns": 120,
+   "p50": 558,
+   "p95": 758,
+   "p99": 864,
+   "errors": {}
+  },
+  {
+   "path": "sell",
+   "users": 400,
+   "turns": 460,
+   "p50": 560,
+   "p95": 685,
+   "p99": 766,
+   "errors": {}
+  },
+  {
+   "path": "copilot",
+   "users": 100,
+   "turns": 122,
+   "p50": 608,
+   "p95": 947,
+   "p99": 1129,
+   "errors": {}
+  },
+  {
+   "path": "copilot",
+   "users": 400,
+   "turns": 443,
+   "p50": 693,
+   "p95": 1343,
+   "p99": 1439,
+   "errors": {}
+  }
+ ]
+}
