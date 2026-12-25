@@ -2,7 +2,7 @@
 
 **Practise the bargain before you pay.** A voice bargaining coach for Indian shoppers, built on Sarvam AI for the Sarvam Year-End Hackathon, track: Save More Money.
 
-Try it: https://molbhav-blush.vercel.app (no login; tap **Bargain now** and speak)
+Try it: https://molbhav-six.vercel.app (no login; tap **Bargain now** and speak)
 
 Shopkeepers say "final price" all the time. Often it is not final. MolBhav lets you practise against a shopkeeper who bluffs, shows you afterwards which "finals" were bluffs, and then helps you in a real shop.
 
@@ -67,7 +67,7 @@ It catches 97% of bluffs but recognises only 33% of honest finals, so it leans t
 
 One line it misread: "sava do hazaar" (2,250) was heard as 2,500. When the model and our own number parser disagree, the shopkeeper asks "did you say...?" instead of guessing.
 
-**Voice delay**, end of your turn to first sound: p50 1.52 s, p95 1.54 s over 4 turns in Chrome on a laptop running the app locally on 25 Dec. An earlier test on the hosted site had p50 1.5 s, but 2 of 6 turns stalled for about 12 s before the request left the browser. The app now warms up the connection and retries; that fix has not been measured on the hosted site yet.
+**Voice delay**, end of your turn to first sound: p50 1.43 s, slowest 1.73 s over 4 turns on the hosted site, in Chrome on a laptop with a recorded voice clip (25 Dec). In an earlier hosted test, 2 of 6 turns stalled for about 12 s before the request left the browser. The app now warms up the connection and retries, and none of these 4 turns stalled. That is a small sample, and phones on mobile data are not measured yet.
 
 ## Privacy and safety
 
