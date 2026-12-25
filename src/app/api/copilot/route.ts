@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { copilotMove, heardPrice, honestLine, type CopilotState } from "@/lib/engine/copilot";
+import { copilotMove, heardPrice, honestLine, withoutOneRupee, type CopilotState } from "@/lib/engine/copilot";
 import { inScript, isRegional, LANGUAGES, type Language } from "@/lib/engine/languages";
 import { MAX_PRICE, MIN_PRICE } from "@/lib/engine/engine";
 import { hearingsDiffer } from "@/lib/engine/interpret";
@@ -101,7 +101,7 @@ export async function POST(req: Request) {
   if (Number.isInteger(fixed) && fixed >= 1 && fixed <= MAX_PRICE) price = fixed;
   else {
     if (!text) return fail("bad_request");
-    const heard = english && hearingsDiffer(text, english) ? "unclear" : heardPrice(english ?? text, s);
+    const heard = english && hearingsDiffer(withoutOneRupee(text), withoutOneRupee(english)) ? "unclear" : heardPrice(english ?? text, s);
     if (heard === "unclear") return Response.json({ state: "confirm", heard: text, token: seal("copilot", s, SESSION_TTL) });
     price = heard;
   }

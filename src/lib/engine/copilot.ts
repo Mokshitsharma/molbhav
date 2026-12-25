@@ -23,7 +23,7 @@ export type CopilotAction = "offer" | "accept" | "hold" | "walk";
 export interface CopilotMove { action: CopilotAction; price: number | null; why: string; line: string }
 
 const OPENERS_EN = ["Please give it for {p}, I will pay right now.", "Please reduce the price a little. Can you give it for {p}?", "Can we do it for {p}?"];
-const OPENERS = ["{p} में दे दीजिए, अभी payment कर देंगे।", "थोड़ा और कम कीजिए, {p} में final करते हैं।", "{p} में बात बन सकती है?"];
+const OPENERS = ["{p} में दे दीजिए, अभी payment कर देंगे।", "थोड़ा और कम कीजिए, {p} में बात पक्की करते हैं।", "{p} में बात बन सकती है?"];
 
 export function copilotMove(s: CopilotState): CopilotMove {
   const hindi = usesHindi(s.lang ?? "hinglish");
@@ -47,22 +47,26 @@ export function copilotMove(s: CopilotState): CopilotMove {
 
 /**
  * Things the shopper cannot honestly say: invented quotes or faults, threats,
- * and "this is my limit" while they still have room below their maximum.
+ * and "this is my limit" or "final" while they still have room below their maximum.
  */
 const LIES = /(दूसर[ीे] (दुकान|shop)|बगल वाल|other shop|another shop|online|amazon|flipkart|खराब|scratch|police|पुलिस|complaint|broken|defective|damaged)/i;
-const LIMIT = /(बस इतना|इतना ही|इससे ज़्यादा|इससे ज्यादा|इससे ऊपर|से ज़्यादा नहीं|से ज्यादा नहीं|budget|बजट|last price|आख़िरी|आखिरी|मेरे पास|हमारे पास|can't go|cannot go|\bonly\b|at most|maximum|limit)/i;
+const LIMIT = /(बस इतना|इतना ही|इससे ज़्यादा|इससे ज्यादा|इससे ऊपर|से ज़्यादा नहीं|से ज्यादा नहीं|budget|बजट|last price|final|फ़ाइनल|फाइनल|आख़िरी|आखिरी|मेरे पास|हमारे पास|can't go|cannot go|\bonly\b|at most|maximum|limit)/i;
 
 export function honestLine(line: string, move: CopilotMove, max: number): boolean {
   if (LIES.test(line)) return false;
   return !LIMIT.test(line) || (move.price !== null && move.price >= max);
 }
 
+/** "Not one rupee less than 4,000" names one price, not two. */
+const ONE_RUPEE = /(?<![\d,.\p{L}\p{M}])(?:₹\s?1(?![\d,.])|(?:₹\s?)?(?:1|एक|ek|one|a single)\s+(?:रुपया|रुपये|रुपए|रूपया|रुपैया|पैसा|rupaya|rupaiya|rupee|paisa))(?:\s+(?:भी|bhi))?\s+(?:कम|kam|less|lower)(?![\p{L}\p{M}])/giu;
+export const withoutOneRupee = (text: string) => text.replace(ONE_RUPEE, " ");
+
 /**
  * The seller's new price from their words. Returns "unclear" instead of
  * guessing, and null when they named no price.
  */
 export function heardPrice(text: string, s: Pick<CopilotState, "current" | "quoted">): number | null | "unclear" {
-  const found = parseAmounts(text);
+  const found = parseAmounts(withoutOneRupee(text));
   if (!found.length) return null;
   const likely = found.filter((a) => !a.ambiguous && a.value <= s.quoted * 1.5 && a.value >= s.quoted * 0.2);
   const unique = [...new Set(likely.map((a) => Math.round(a.value)))];
