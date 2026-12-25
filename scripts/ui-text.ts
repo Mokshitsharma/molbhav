@@ -19,6 +19,7 @@ const NOTES: Record<string, string> = {
   "Did I fool the AI?": "button to see the result", "Practise as a buyer": "link: play as the buyer instead",
   Send: "button that sends the typed text", Say: "button that sends the buyer's typed line to the shopkeeper",
   Met: "table heading: how many times the user met this trick", "Fell for": "table heading: how many times the trick fooled the user", True: "the shopkeeper's 'final price' claim was true",
+  "Last final: {n}%": "bluff meter reading for the previous time the shopkeeper said final price. Use the English word final",
   target: "the price the buyer wants to pay", maximum: "the most the buyer will pay", Item: "the product being bought", Done: "button that closes the screen",
   Start: "button that starts", Save: "button that saves what was paid", Back: "button to the previous screen", Patience: "how much patience the shopkeeper has left",
   "Leave shop": "button: the buyer walks away", "Quoted (₹)": "the price the shopkeeper asked", "Quoted price (₹)": "the price the shopkeeper asked", "First price (₹)": "the first price the shopkeeper asked",

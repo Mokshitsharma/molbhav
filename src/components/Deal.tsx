@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { codeOf, errorText, OUTAGE, post, warmUp, type ReadReply, type SessionReply, type TurnReply } from "@/lib/client/api";
 import { soundsFinished } from "@/lib/client/endpoint";
+import { meter } from "@/lib/client/meter";
 import type { Player } from "@/lib/client/player";
 import { startRecording, type Recording } from "@/lib/client/recorder";
 import { formatRupees } from "@/lib/engine/numbers";
@@ -35,6 +36,7 @@ export function Deal({ first, focus, player, onClosed, onQuit, onDemo }: {
   const [draft, setDraft] = useState("");
   const [log, setLog] = useState<TurnLog[]>([]);
   const [read, setRead] = useState<ReadReply | null>(null);
+  const [lastFinal, setLastFinal] = useState<number | null>(null);
   const [showHint, setShowHint] = useState(false);
 
   const token = useRef(first.token);
@@ -63,7 +65,10 @@ export function Deal({ first, focus, player, onClosed, onQuit, onDemo }: {
   /** Prism runs beside the voice, so it never delays the reply. */
   const readSeller = useCallback((from: string) => {
     post<ReadReply>("/api/read", () => JSON.stringify({ token: from }))
-      .then((r) => { if (alive.current && token.current === from) setRead(r); })
+      .then((r) => { if (!alive.current || token.current !== from) return;
+        setRead(r);
+        if (r.bluff !== null) setLastFinal(Math.round(r.bluff * 100));
+      })
       .catch(() => {});
   }, []);
 
@@ -191,8 +196,7 @@ export function Deal({ first, focus, player, onClosed, onQuit, onDemo }: {
   }
 
   const over = view.status !== "open";
-  const p = read?.bluff ?? null;
-  const percent = p === null ? null : Math.round(p * 100);
+  const { percent, old, tactic } = meter(Boolean(lines.at(-1)?.final), read, lastFinal);
   return (
     <Frame>
       <section className="stage flex items-end justify-between gap-3 px-5 pt-3">
@@ -218,11 +222,11 @@ export function Deal({ first, focus, player, onClosed, onQuit, onDemo }: {
           <p className="mt-1 text-xs opacity-85">{view.patience} / {view.maxPatience}</p>
         </div>
         <div>
-          <p className="flex justify-between font-semibold"><span>{t("Bluff meter")}</span><span className="tabular-nums">{percent === null ? "" : `${percent}%`}</span></p>
-          <div className={`relative mt-1 h-2.5 rounded-sm bg-gradient-to-r from-clay-light via-saffron to-[#7fd08a] transition-opacity ${percent === null ? "opacity-30" : ""}`} role="meter" aria-label="Estimated chance that this final price is a bluff" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent ?? undefined}>
+          <p className="flex flex-wrap justify-between gap-x-2 font-semibold"><span>{t("Bluff meter")}</span><span className={`tabular-nums ${old ? "font-normal opacity-85" : ""}`}>{percent === null ? "" : old ? t("Last final: {n}%", { n: percent }) : `${percent}%`}</span></p>
+          <div className={`relative mt-1 h-2.5 rounded-sm bg-gradient-to-r from-clay-light via-saffron to-[#7fd08a] transition-opacity ${percent === null ? "opacity-30" : old ? "opacity-45" : ""}`} role="meter" aria-label="Estimated chance that this final price is a bluff" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent ?? undefined}>
             {percent !== null && <span className="absolute -top-1 h-4.5 w-1.5 -translate-x-1/2 rounded-full bg-white ring-2 ring-ink transition-[left] duration-500" style={{ left: `${percent}%` }} />}
           </div>
-          <p className="mt-1 text-xs leading-tight opacity-85">{percent !== null ? t(percent >= 50 ? "Likely a bluff (estimate)" : "Maybe real (estimate)") : read?.tactic && TACTIC_TEXT[read.tactic] ? t(TACTIC_TEXT[read.tactic]) : t("Wakes up at “final price”")}</p>
+          <p className="mt-1 text-xs min-h-4 leading-tight opacity-85">{percent !== null && !old ? t(percent >= 50 ? "Likely a bluff (estimate)" : "Maybe real (estimate)") : tactic && TACTIC_TEXT[tactic] ? t(TACTIC_TEXT[tactic]) : old ? "" : t("Wakes up at “final price”")}</p>
         </div>
       </section>
 

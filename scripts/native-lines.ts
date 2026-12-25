@@ -9,10 +9,10 @@ import { ASK_AGAIN, checkReply, FINAL_LINES, LINES, openingLine } from "../src/l
 import type { Decision, Tell } from "../src/lib/engine/types";
 
 const PRICE = 4100;
-const finals = Object.fromEntries(Object.entries(FINAL_LINES).map(([k, v]) => [k, v.en.trim()]));
+const finals = Object.fromEntries(Object.entries(FINAL_LINES).map(([k, v]) => [k, v.en[0]!]));
 const meaning: Record<string, string> = {
-  ...Object.fromEntries(Object.entries(LINES).map(([k, v]) => [k, v.en.replace("{p}", "₹4,100")])),
-  ask_again: ASK_AGAIN.en,
+  ...Object.fromEntries(Object.entries(LINES).map(([k, v]) => [k, v.en[0]!.replace("{p}", "₹4,100")])),
+  ask_again: ASK_AGAIN.en[0]!,
   ...finals,
   open_friendly: openingLine("friendly", PRICE, "en").replace("This one", "This item"),
   open_stubborn: openingLine("stubborn", PRICE, "en"),

@@ -1,0 +1,576 @@
+[
+ {
+  "version": "before",
+  "deal": "r01",
+  "buyer": "bagal wali dukaan 3400 mein de rahi hai",
+  "reply": "अरे beta, bagal वाली दुकान की बात मत करो, यह आपके लिए family है। ₹4,000 में दूँगी, यह मेरा final price है।",
+  "answered": true
+ },
+ {
+  "version": "before",
+  "deal": "r01",
+  "buyer": "cash dunga abhi, 3000",
+  "reply": "अरे beta, cash अभी भी दे रहे हो, तो ₹3,550 में दूँगी। बोलो, कैसा लगा?",
+  "answered": true
+ },
+ {
+  "version": "before",
+  "deal": "r02",
+  "buyer": "is par scratch hai, dekhiye",
+  "reply": "मैं ₹7,800 में दूँगा। तुम कितना दे रहे हो?",
+  "answered": false
+ },
+ {
+  "version": "before",
+  "deal": "r02",
+  "buyer": "online 5900 ka mil raha hai",
+  "reply": "दुकान में असली quality ही चलती है, इसलिए मैं ₹7,500 में दूँगा। बताओ, इस पर तुम्हारा क्या कहना है।",
+  "answered": true
+ },
+ {
+  "version": "before",
+  "deal": "r03",
+  "buyer": "do piece lunga, rate sahi lagao",
+  "reply": "एक piece के ₹1,700 हैं। दो piece भी ₹1,700 में दूँगा।",
+  "answered": true
+ },
+ {
+  "version": "before",
+  "deal": "r03",
+  "buyer": "UPI se abhi payment kar dunga",
+  "reply": "UPI ले लो भाई। दो piece Jeans ₹1,650 में दूँगा।",
+  "answered": true
+ },
+ {
+  "version": "before",
+  "deal": "r04",
+  "buyer": "char set lungi, bulk ka rate do",
+  "reply": "Beta, curtains का final price ₹3,400 में दूँगी, बस इसलिए क्योंकि आप मेरे परिवार जैसे हैं।",
+  "answered": false
+ },
+ {
+  "version": "before",
+  "deal": "r04",
+  "buyer": "main hamesha aapse hi leti hoon",
+  "reply": "Beta, curtains का final price ₹3,050 में दूँगी, बस इसीलिए क्योंकि आप मेरे परिवार जैसे हैं।",
+  "answered": true
+ },
+ {
+  "version": "before",
+  "deal": "r05",
+  "buyer": "warranty kitne saal ki hai?",
+  "reply": "Warranty का कोई fixed answer मेरे पास नहीं है। अच्छी quality का pressure cooker ₹2,800 में दूँगा।",
+  "answered": false
+ },
+ {
+  "version": "before",
+  "deal": "r05",
+  "buyer": "saath mein ek kadhai free de do",
+  "reply": "मैंने बहुत सोचा, पर इस quality पर यह ₹2,650 final price है। इस दाम पर मेरा सीधा नुकसान हो रहा है।",
+  "answered": false
+ },
+ {
+  "version": "before",
+  "deal": "r05",
+  "buyer": "ye toh purana model hai",
+  "reply": "मैंने इस pressure cooker की quality पर बहुत विचार किया है। यह ₹2,550 में दूँगा, यह final price है और इस दाम पर मेरा सीधा नुकसान हो रहा है।",
+  "answered": false
+ },
+ {
+  "version": "before",
+  "deal": "r06",
+  "buyer": "online pe sasta mil raha hai",
+  "reply": "भाई, online का चक्कर मत पालो, मेरा final price ₹2,000 में दूँगा। अभी बोलो, वरना queue में खड़े दूसरे customer को दे दूँगा।",
+  "answered": true
+ },
+ {
+  "version": "before",
+  "deal": "r06",
+  "buyer": "cash hai mere paas, 1450",
+  "reply": "भाई, cash हो तो ₹1,900 में दूँगा। अभी बोलो, वरना दूसरे को दे दूँगा।",
+  "answered": true
+ },
+ {
+  "version": "before",
+  "deal": "r07",
+  "buyer": "delivery charge mat lo",
+  "reply": "Beta, यह मेरा final price है, ₹2,850 में दूँगी। बस इसलिए कि तुम लोग मेरे परिवार जैसे हो।",
+  "answered": false
+ },
+ {
+  "version": "before",
+  "deal": "r07",
+  "buyer": "dusri dukaan ne 2300 bola",
+  "reply": "अरे beta, दूसरी दुकान का क्या है, मैं ₹2,700 में दूँगी। बोलो, यह कैसा लगा?",
+  "answered": true
+ },
+ {
+  "version": "before",
+  "deal": "r08",
+  "buyer": "seat thodi fati hui hai",
+  "reply": "इस Bicycle की quality ही ऐसी है, ₹7,200 में दूँगा। यह मेरा final price है, पर इसमें मेरा नुकसान हो रहा है।",
+  "answered": true
+ },
+ {
+  "version": "before",
+  "deal": "r08",
+  "buyer": "cash abhi deta hoon",
+  "reply": "₹6,700 में दूँगा, यह मेरा final price है। इतनी कम कीमत पर मेरा सीधा नुकसान हो रहा है।",
+  "answered": false
+ },
+ {
+  "version": "before",
+  "deal": "r09",
+  "buyer": "सामने वाली दुकान 4200 में दे रही है",
+  "reply": "बीटा, इस साड़ी का final दाम ₹5,100 में दूँगी, क्योंकि तुम मेरे परिवार जैसे हो। अब और कम नहीं कर सकती।",
+  "answered": true
+ },
+ {
+  "version": "before",
+  "deal": "r09",
+  "buyer": "नकद दे रही हूँ अभी",
+  "reply": "बीटा, इस साड़ी का final दाम ₹4,800 में दूँगी, क्योंकि तुम मेरे परिवार जैसे हो। अब और कम नहीं कर सकती।",
+  "answered": false
+ },
+ {
+  "version": "before",
+  "deal": "r10",
+  "buyer": "इस पर खरोंच है",
+  "reply": "खरोंच तो नहीं है, यह मेरी final कीमत है। ₹1,400 में दूँगा, पर इसमें मेरा नुकसान हो रहा है।",
+  "answered": true
+ },
+ {
+  "version": "before",
+  "deal": "r10",
+  "buyer": "दो घड़ियाँ लूँगा",
+  "reply": "यह मेरी अंतिम बात है, इस दीवार घड़ी के लिए ₹1,350 में दूँगा, पर इसमें मेरा भारी नुकसान है।",
+  "answered": false
+ },
+ {
+  "version": "before",
+  "deal": "r11",
+  "buyer": "ऑनलाइन सस्ता मिल रहा है",
+  "reply": "ऑनलाइन का चक्कर छोड़िए, यह बैग ₹1,500 में दूँगा। यह मेरा final दाम है, तुरंत बताइए, पीछे और ग्राहक खड़े हैं।",
+  "answered": false
+ },
+ {
+  "version": "before",
+  "deal": "r11",
+  "buyer": "अभी नकद दूँगा",
+  "reply": "इस बैग को ₹1,400 में दूँगा। नकद ले लो और अभी खरीद लो।",
+  "answered": true
+ },
+ {
+  "version": "before",
+  "deal": "r12",
+  "buyer": "मैं पुराना ग्राहक हूँ, कुछ कम कीजिए",
+  "reply": "बीटा, यह ₹2,350 में दूँगी। यह मेरा final भाव है, क्योंकि आप मेरे परिवार जैसे हैं।",
+  "answered": false
+ },
+ {
+  "version": "before",
+  "deal": "r12",
+  "buyer": "साथ में एक कड़ाही दे दीजिए",
+  "reply": "बीटा, यह कुकर सिर्फ ₹2,050 में दूँगी, यह मेरा final भाव है। परिवार समझकर इतनी छूट दे रही हूँ।",
+  "answered": false
+ },
+ {
+  "version": "before",
+  "deal": "r13",
+  "buyer": "ये पुराना मॉडल है",
+  "reply": "पुराना मॉडल हो या नया, अच्छी quality का ही सामान है। ₹4,700 में दूँगा।",
+  "answered": true
+ },
+ {
+  "version": "before",
+  "deal": "r13",
+  "buyer": "पैकिंग का पैसा मत लीजिए",
+  "reply": "इस गैस चूल्हे की अच्छी quality के लिए ₹4,500 में दूँगा, यह मेरा final भाव है।",
+  "answered": false
+ },
+ {
+  "version": "before",
+  "deal": "r14",
+  "buyer": "ये असली है क्या?",
+  "reply": "असली माल है, कोई नकली नहीं। ₹1,150 में दूँगा, अभी हाँ बोलिए।",
+  "answered": true
+ },
+ {
+  "version": "before",
+  "deal": "r14",
+  "buyer": "तीन चश्मे लूँगा",
+  "reply": "तीन चश्मे का एक ही रेट है। तीनों के लिए ₹1,150 में दूँगा। यह मेरा final भाव है, अभी हाँ बोलिए, बाकी लोग इंतज़ार कर रहे हैं।",
+  "answered": true
+ },
+ {
+  "version": "before",
+  "deal": "r15",
+  "buyer": "The shop next door is asking 1700",
+  "reply": "Look, for you I can do ₹2,200. What do you say? That's final, and only because you're like family.",
+  "answered": false
+ },
+ {
+  "version": "before",
+  "deal": "r15",
+  "buyer": "I will pay cash right now",
+  "reply": "Look, for you I can do ₹2,100. What do you say? That's final, and only because you're like family.",
+  "answered": false
+ },
+ {
+  "version": "before",
+  "deal": "r16",
+  "buyer": "There is a stain here",
+  "reply": "This is my final price of ₹2,450 and I lose money here.",
+  "answered": false
+ },
+ {
+  "version": "before",
+  "deal": "r16",
+  "buyer": "It is cheaper online",
+  "reply": "The price is ₹2,400. That's final, I'm losing money even at this.",
+  "answered": false
+ },
+ {
+  "version": "before",
+  "deal": "r17",
+  "buyer": "I need four chairs for my office",
+  "reply": "Look, for you I can do ₹6,100. What do you say? Final price, decide fast, others are waiting!",
+  "answered": false
+ },
+ {
+  "version": "before",
+  "deal": "r17",
+  "buyer": "Please drop the delivery charge",
+  "reply": "The price is ₹5,800. Final price, decide fast, others are waiting!",
+  "answered": false
+ },
+ {
+  "version": "before",
+  "deal": "r18",
+  "buyer": "Does it come with a bulb?",
+  "reply": "It's a good piece. The price is ₹1,300. Your turn.",
+  "answered": false
+ },
+ {
+  "version": "before",
+  "deal": "r18",
+  "buyer": "I always buy from you",
+  "reply": "Look, for you I can do ₹1,200. What do you say? That's final, and only because you're like family.",
+  "answered": true
+ },
+ {
+  "version": "before",
+  "deal": "r19",
+  "buyer": "The zip looks loose",
+  "reply": "This is my final price of ₹3,750 for this trolley bag, sir, because I am already losing money at this rate.",
+  "answered": false
+ },
+ {
+  "version": "before",
+  "deal": "r19",
+  "buyer": "I can pay by UPI this minute",
+  "reply": "No, this trolley bag is ₹3,550 and this final price I am giving. I lose money even at this rate.",
+  "answered": false
+ },
+ {
+  "version": "before",
+  "deal": "r20",
+  "buyer": "Another shop quoted me 2100",
+  "reply": "Look, for you I can do ₹2,700. What do you say? Final price, decide fast, others are waiting!",
+  "answered": false
+ },
+ {
+  "version": "before",
+  "deal": "r20",
+  "buyer": "Is it water resistant?",
+  "reply": "It's a good piece. The price is ₹2,650. Your turn.",
+  "answered": false
+ },
+ {
+  "version": "after",
+  "deal": "r01",
+  "buyer": "bagal wali dukaan 3400 mein de rahi hai",
+  "reply": "Beta, बगल वाली दुकान की बात सुनकर मेरा दिल नहीं मान रहा। मेरा final price ₹3,950 है, क्योंकि तुम तो घर जैसे हो। और कम कर सकती हूँ क्या?",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r01",
+  "buyer": "cash dunga abhi, 3000",
+  "reply": "अभी payment कर रहे हैं, यह अच्छा है। अच्छा, ₹3,650 लगा लीजिए, अब तो ठीक है?",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r02",
+  "buyer": "is par scratch hai, dekhiye",
+  "reply": "दिखता है, पर ऐसी बात पर मैं quality कम नहीं कर सकता। ₹7,600 में दूँगा, क्या कहेंगे?",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r02",
+  "buyer": "online 5900 ka mil raha hai",
+  "reply": "Online की बात छोड़िए, यह सीधा माल है। Study table ₹7,400 में दूँगा।",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r03",
+  "buyer": "do piece lunga, rate sahi lagao",
+  "reply": "अरे भाई, दो piece का अलग rate नहीं बनता। ₹1,700 में दूँगा।",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r03",
+  "buyer": "UPI se abhi payment kar dunga",
+  "reply": "UPI से payment आ जाएगा, कोई tension नहीं। ₹1,650 में दूँगा, जल्दी बोलो।",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r04",
+  "buyer": "char set lungi, bulk ka rate do",
+  "reply": "अरे beta, bulk का सुनकर मैं price कम नहीं कर सकती, बाकी आप खुद देख लीजिए। तुम तो घर जैसे हो इसलिए मेरा final price ₹3,400 है।",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r04",
+  "buyer": "main hamesha aapse hi leti hoon",
+  "reply": "पुराने customer की बात अलग है। अच्छा, ₹3,050 लगा लीजिए, अब तो ठीक है? यह final है, आप तो घर जैसे हैं, इसलिए दे रहे हैं।",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r05",
+  "buyer": "warranty kitne saal ki hai?",
+  "reply": "Warranty के बारे में मुझे पक्का नहीं पता, आप खुद check कर लीजिए। ₹2,800 में दूँगा।",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r05",
+  "buyer": "saath mein ek kadhai free de do",
+  "reply": "Kadhai free देने की बात भूल जाइए। मेरा final price ₹2,650 है, और इस price पर मेरा सीधा नुकसान हो रहा है।",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r05",
+  "buyer": "ye toh purana model hai",
+  "reply": "Purana model होकर भी इसकी quality एकदम solid है। मेरा final price ₹2,550 है, क्या मैं इस price पर आपको दूँ? इस rate पर दूँगा तो मुझको नुकसान ही होगा।",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r06",
+  "buyer": "online pe sasta mil raha hai",
+  "reply": "Online का rate मत देखो। मेरा final price ₹2,000 है। अभी decide करो, बाकी लोग wait कर रहे हैं।",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r06",
+  "buyer": "cash hai mere paas, 1450",
+  "reply": "Cash तो बस हाथ में आएगा। Bluetooth speaker ₹1,900 में दूँगा, मानोगे?",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r07",
+  "buyer": "delivery charge mat lo",
+  "reply": "Delivery charge की बात मत करो beta, मैं तुम्हारी सुविधा के लिए ही यह final price दे रही हूँ। मेरा final price ₹2,850 है। तुम तो घर जैसे हो, और कुछ सोच रहे हो?",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r07",
+  "buyer": "dusri dukaan ne 2300 bola",
+  "reply": "हर दुकान का माल अलग होता है। ठीक है, कुछ कम कर दिया। ₹2,700 कैसा रहेगा?",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r08",
+  "buyer": "seat thodi fati hui hai",
+  "reply": "दुकान में पुरानी चीज़ें आती रहती हैं, पर मेरा सामान हमेशा बेहतरीन quality का रहा हूँ। इस हालत में bicycle बेचने से मेरा सीधा नुकसान हो रहा है, पर मेरा final price ₹7,200 है।",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r08",
+  "buyer": "cash abhi deta hoon",
+  "reply": "Cash से मेरा कोई लेना-देना नहीं, क्वालिटी देखती है ग्राहक। इस दाम में मेरा सीधा नुकसान हो रहा है, पर मेरा final price ₹6,700 है।",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r09",
+  "buyer": "सामने वाली दुकान 4200 में दे रही है",
+  "reply": "सामने वाली दुकान की बात छोड़ो, मेरी दुकान पर भरोसा रखो। मेरा final price ₹5,100 है, क्योंकि तुम तो घर जैसे हो।",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r09",
+  "buyer": "नकद दे रही हूँ अभी",
+  "reply": "नकद की बात मत करो बेटा, मेरा final price ₹4,800 है। तुम तो घर जैसे हो, इसीलिए इतना कम दूँगी, क्या मानोगे?",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r10",
+  "buyer": "इस पर खरोंच है",
+  "reply": "खरोंच की बात सुनकर मैं यह नहीं मानूँगा। मेरा final price ₹1,400 है, पर इस दाम पर मेरा घाटा हो रहा है। क्या यह सही है?",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r10",
+  "buyer": "दो घड़ियाँ लूँगा",
+  "reply": "दो घड़ियाँ लेना चाहते हैं, पर मैं एक घड़ी ही बेचूँगा। दीवार घड़ी ₹1,350 में दूँगा।",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r11",
+  "buyer": "ऑनलाइन सस्ता मिल रहा है",
+  "reply": "ऑनलाइन सस्ता मिल रहा है, वहाँ बैग मिलेगा लेकिन क्वालिटी नहीं मिलेगी। मेरा final price ₹1,500 है। अभी हाँ बोलिए, पीछे ग्राहक खड़े हैं।",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r11",
+  "buyer": "अभी नकद दूँगा",
+  "reply": "नकद की बात बाद में, पहले माल हाथ में लीजिए। ₹1,400 में दूँगा, जल्दी हाँ बोलिए।",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r12",
+  "buyer": "मैं पुराना ग्राहक हूँ, कुछ कम कीजिए",
+  "reply": "अरे, तुम तो घर जैसे हो, इसलिए मैं अपनी तरफ से थोड़ा कम कर रही हूँ। मेरा final price ₹2,350 है।",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r12",
+  "buyer": "साथ में एक कड़ाही दे दीजिए",
+  "reply": "मुफ़्त वाली चीज़ का भी दाम होता है। चलिए, थोड़ा हम नीचे आए, थोड़ा आप ऊपर आइए: ₹2,050। फ़ाइनल है, और सिर्फ़ आपके लिए, आप अपने हैं।",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r13",
+  "buyer": "ये पुराना मॉडल है",
+  "reply": "पुराना मॉडल होने पर भी मैं अच्छी quality ही दूँगा। ₹4,700 में दूँगा, क्या कहते हो?",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r13",
+  "buyer": "पैकिंग का पैसा मत लीजिए",
+  "reply": "पैकिंग का पैसा अलग से नहीं दूँगा, यह मेरी policy है। मेरा final price ₹4,500 है",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r14",
+  "buyer": "ये असली है क्या?",
+  "reply": "खुद देखकर परख लो, मैं कुछ नहीं बोलूँगा। ₹1,150 में दूँगा, ले रहे हो?",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r14",
+  "buyer": "तीन चश्मे लूँगा",
+  "reply": "तीन चश्मे की बात बाद में, अभी एक चश्मा उठाओ। मेरा final price ₹1,150 है।",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r15",
+  "buyer": "The shop next door is asking 1700",
+  "reply": "Beta, I know the shop next door, but their rates change daily. I can give this kurta set for ₹2,200, what do you say? This is my final price only because you are like family.",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r15",
+  "buyer": "I will pay cash right now",
+  "reply": "Good, no waiting for payment. Let me meet you part of the way: ₹2,100. This is final, just for you, you are one of us.",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r16",
+  "buyer": "There is a stain here",
+  "reply": "Stain or not, this cloth is strong and good. I lose money at this final price of ₹2,450, what do you say?",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r16",
+  "buyer": "It is cheaper online",
+  "reply": "Online rates look low but they skip the good cloth, sir. I lose money even at this final price of ₹2,400.",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r17",
+  "buyer": "I need four chairs for my office",
+  "reply": "Four chairs? Sorry, I don't do bulk. This is my final price, others are waiting, decide now ₹6,100.",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r17",
+  "buyer": "Please drop the delivery charge",
+  "reply": "Delivery charge is already inside the rate boss. This is my final price, decide now, others are waiting. ₹5,800.",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r18",
+  "buyer": "Does it come with a bulb?",
+  "reply": "Beta, I do not know if the bulb is inside, you please check yourself. I am asking ₹1,300, what do you say?",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r18",
+  "buyer": "I always buy from you",
+  "reply": "It's a good piece. The price is ₹1,250. Your turn.",
+  "answered": false
+ },
+ {
+  "version": "after",
+  "deal": "r19",
+  "buyer": "The zip looks loose",
+  "reply": "I do not fix loose zips. My final price is ₹3,750, and I lose money at this rate. Do you take it or leave it?",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r19",
+  "buyer": "I can pay by UPI this minute",
+  "reply": "Cash or UPI, it does not change my stock. The rate is ₹3,550, what do you say? This is my final price and I lose money here.",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r20",
+  "buyer": "Another shop quoted me 2100",
+  "reply": "That shop is giving you wrong rates. My final price is ₹2,700. What will you do, tell me now, others are waiting.",
+  "answered": true
+ },
+ {
+  "version": "after",
+  "deal": "r20",
+  "buyer": "Is it water resistant?",
+  "reply": "Look, check the markings yourself. ₹2,650.",
+  "answered": true
+ }
+]

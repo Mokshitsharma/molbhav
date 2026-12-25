@@ -2,9 +2,11 @@ import { isRegional, type Language } from "./languages";
 import native from "./native-lines.json";
 import { formatRupees, parseAmounts } from "./numbers";
 import { SHOPKEEPERS } from "./shopkeepers";
-import type { Decision, ShopkeeperId, Tell } from "./types";
+import { ASK_AGAIN, FINAL_LINES, LINES, POINT_LINES, type Lines } from "./reply-lines";
+import type { Decision, ShopkeeperId, Tactic } from "./types";
 
 export { LANGUAGES, type Language } from "./languages";
+export { ASK_AGAIN, FINAL_LINES, LINES };
 
 const MAX_REPLY = 220;
 
@@ -19,11 +21,20 @@ const PAYS_BUYER = /₹\s?[\d,]+\s*(रुपये|रुपए|rupees)?\s*(ह
 const MALE = /([ूऊ][ंँ]गा|(सकता|रहा|देता|करता|जाता) (हूँ|हूं))/;
 const FEMALE = /([ूऊ][ंँ]गी|(सकती|रही|देती|करती|जाती) (हूँ|हूं))/;
 
+/** "तुम अपने परिवार जैसे हो" says you are like your own family. She means "तुम तो घर जैसे हो". */
+const ODD_HINDI = /(तुम|आप|तू)( तो| भी)? अपने (परिवार|घर)( के| वालों)? (जैस|की तरह)/;
+
+/** The first word, which is what the ear notices. Any price counts as the same word. */
+export function openingWord(text: string): string {
+  return text.toLowerCase().replace(/₹\s?[\d,]+/g, "₹").replace(/[^\p{L}\p{M}\p{N}₹\s]/gu, " ").trim().split(/\s+/)[0] ?? "";
+}
+
 /**
  * The model may only phrase the engine's decision. Any other price, a missing
- * price, or wording that contradicts the decision is rejected.
+ * price, or wording that contradicts the decision is rejected. So is starting like
+ * one of her last lines.
  */
-export function checkReply(reply: string, d: Decision, keeper?: ShopkeeperId): { ok: true } | { ok: false; why: string } {
+export function checkReply(reply: string, d: Decision, keeper?: ShopkeeperId, lastLines: readonly string[] = []): { ok: true } | { ok: false; why: string } {
   const text = reply.trim();
   if (!text) return { ok: false, why: "empty" };
   if (text.length > MAX_REPLY) return { ok: false, why: "too_long" };
@@ -39,49 +50,33 @@ export function checkReply(reply: string, d: Decision, keeper?: ShopkeeperId): {
   }
   if (PAYS_BUYER.test(text)) return { ok: false, why: "pays_the_buyer" };
   if (keeper && (SHOPKEEPERS[keeper].gender === "f" ? MALE : FEMALE).test(text)) return { ok: false, why: "wrong_gender" };
+  if (/some amount/i.test(text)) return { ok: false, why: "placeholder" };
+  if (ODD_HINDI.test(text)) return { ok: false, why: "odd_hindi" };
+  if (lastLines.some((l) => openingWord(l) === openingWord(text))) return { ok: false, why: "repeated_opening" };
   return { ok: true };
 }
 
-export type Lines = { mixed: string; en: string };
-
-export const LINES: Record<Decision["reason"], Lines> = {
-  met_price: { mixed: "ठीक है, {p} में deal पक्की! अभी pack कर देते हैं।", en: "Alright, {p} it is. Deal! I'll pack it right away." },
-  good_offer: { mixed: "चलिए, आपके लिए {p} में दे देते हैं। Deal पक्की!", en: "Fine, for you, {p}. It's a deal!" },
-  conceded: { mixed: "देखिए, आपके लिए {p} कर देते हैं। अब बताइए।", en: "Look, for you I can do {p}. What do you say?" },
-  called_back: { mixed: "अरे रुकिए! {p} में ले जाइए।", en: "Wait, wait! Take it for {p}." },
-  too_low: { mixed: "अरे, इतने में कैसे होगा? {p} का माल है। थोड़ा ठीक बोलिए।", en: "How can I sell it at that? The price is {p}. Give me a fair offer." },
-  went_backwards: { mixed: "अभी तो आपने ज़्यादा बोला था! मेरा भाव {p} ही है।", en: "You offered more a moment ago! My price stays {p}." },
-  at_limit: { mixed: "भाव {p} ही लगेगा।", en: "The price is {p}." },
-  name_a_price: { mixed: "अभी {p} है। आप बताइए, कितना देंगे?", en: "It's {p} right now. Tell me, what will you pay?" },
-  confirm_amount: { mixed: "ज़रा साफ़ बताइए, आपने {p} बोला क्या?", en: "Let me check, did you say {p}?" },
-  small_talk: { mixed: "जी, चीज़ बढ़िया है। भाव {p} है, आप बोलिए।", en: "It's a good piece. The price is {p}. Your turn." },
-  out_of_patience: { mixed: "रहने दीजिए, इतने में नहीं हो पाएगा। नमस्ते।", en: "Let's leave it. I can't do it at that price. Goodbye." },
-  out_of_rounds: { mixed: "बहुत देर हो गई, और भी customer हैं। फिर कभी आइए।", en: "I have other customers waiting. Come back another day." },
-  buyer_walked: { mixed: "ठीक है, जैसी आपकी मर्ज़ी। फिर आइएगा।", en: "As you wish. Do come again." },
-};
-export const ASK_AGAIN: Lines = { mixed: "ज़रा साफ़ बताइए, कितने रुपये बोले आपने?", en: "Sorry, how many rupees did you say?" };
-
-export const FINAL_LINES: Record<Tell, Lines> = {
-  calm: { mixed: " यह final है।", en: " That's my final price." },
-  hurry: { mixed: " यह final है, जल्दी बोलिए, और customer खड़े हैं!", en: " Final price, decide fast, others are waiting!" },
-  loss: { mixed: " यह final है, इसमें भी मेरा नुकसान है।", en: " That's final, I'm losing money even at this." },
-  rapport: { mixed: " यह final है, आप तो घर के हैं, इसलिए दे रहे हैं।", en: " That's final, and only because you're like family." },
-};
-
 const fill = (line: string, price: number | null) => line.replace("{p}", price === null ? "" : formatRupees(price));
 
+/** What a template can use to sound less like a template. Without it, the first line of each list is used. */
+export interface Moment { lastLines: readonly string[]; /** Any number that changes each turn. */ turn: number; tactic: Tactic }
+const REACTS = new Set<Decision["reason"]>(["conceded", "too_low", "at_limit", "name_a_price"]);
+
 /** A line that is always correct, for when the model is slow, down or wrong. */
-export function templateReply(d: Decision, lang: Language, keeper: ShopkeeperId = "stubborn"): string {
+export function templateReply(d: Decision, lang: Language, keeper: ShopkeeperId = "stubborn", now?: Moment): string {
   if (isRegional(lang)) {
     const lines = native[lang][SHOPKEEPERS[keeper].gender];
     const say = lines[d.reason === "confirm_amount" && d.price === null ? "ask_again" : d.reason];
     return fill(say, d.price) + (d.isFinal && d.price !== null ? ` ${lines[d.tell ?? "calm"]}` : "");
   }
-  const line = d.reason === "confirm_amount" && d.price === null ? ASK_AGAIN : LINES[d.reason];
-  const text = lang === "en" ? line.en : line.mixed;
-  const end = FINAL_LINES[d.tell ?? "calm"];
-  const final = d.isFinal && d.price !== null ? (lang === "en" ? end.en : end.mixed) : "";
-  return text.replace("{p}", d.price === null ? "" : formatRupees(d.price)) + final;
+  const turn = now?.turn ?? 0;
+  const from = (l: Lines) => { const all = l[lang]; return all.map((_, i) => all[(i + turn) % all.length]!); };
+  const says = from(d.reason === "confirm_amount" && d.price === null ? ASK_AGAIN : LINES[d.reason]);
+  const point = now && now.tactic !== "none" && REACTS.has(d.reason) ? from(POINT_LINES[now.tactic]) : null;
+  const used = new Set((now?.lastLines ?? []).map(openingWord));
+  const fresh = (l: string) => !used.has(openingWord(l));
+  const text = point ? `${point.find(fresh) ?? point[0]!} ${says[0]!}` : says.find(fresh) ?? says[0]!;
+  return fill(text, d.price) + (d.isFinal && d.price !== null ? ` ${from(FINAL_LINES[d.tell ?? "calm"])[0]!}` : "");
 }
 
 export function openingLine(keeper: ShopkeeperId, asking: number, lang: Language): string {

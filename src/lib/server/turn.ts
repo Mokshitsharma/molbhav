@@ -2,7 +2,7 @@ import { decide } from "@/lib/engine/engine";
 import { heuristicIntent, understand, type RawIntent } from "@/lib/engine/interpret";
 import { recordTurn } from "@/lib/engine/score";
 import { inScript } from "@/lib/engine/languages";
-import { checkReply, templateReply } from "@/lib/engine/reply";
+import { checkReply, openingWord, templateReply } from "@/lib/engine/reply";
 import type { Decision } from "@/lib/engine/types";
 import { phrase, readIntent } from "@/lib/sarvam/chat";
 import { sarvamFailure } from "./http";
@@ -38,12 +38,16 @@ export async function takeTurn(session: Session, transcript: string, english: st
 
   // 3. The model phrases it; the check rejects any other price.
   const guessed = JSON.stringify(guess) === JSON.stringify(decision);
-  let reply = templateReply(decision, session.lang, state.shopkeeperId);
+  const lastLines = session.recent.filter((r) => r.who === "shopkeeper").map((r) => r.text).slice(-3);
+  // The words in this line decide what she reacts to. The model may still be thinking of an earlier point.
+  let reply = templateReply(decision, session.lang, state.shopkeeperId, { lastLines, turn: state.seed + state.round, tactic: rules().tactic });
   let replyBy: "model" | "template" = "template";
   let rejected: string | null = null;
   try {
     const said = await timed("phrase", () => (guessed ? early : word(decision)));
-    const check = checkReply(said, decision, state.shopkeeperId);
+    // The nine regional languages have one template a situation. If that would repeat her too, the model's line is better.
+    const canVary = !lastLines.some((l) => openingWord(l) === openingWord(reply));
+    const check = checkReply(said, decision, state.shopkeeperId, canVary ? lastLines : []);
     if (check.ok && !inScript(said, session.lang)) rejected = "wrong_language";
     else if (check.ok) {
       reply = said;
