@@ -1,4 +1,4 @@
-import { randomInt } from "node:crypto";
+import { randomInt, randomUUID } from "node:crypto";
 import { z } from "zod";
 import { createDeal, MAX_PRICE, MIN_PRICE, publicView } from "@/lib/engine/engine";
 import { LANGUAGES, openingLine } from "@/lib/engine/reply";
@@ -24,7 +24,7 @@ export async function POST(req: Request) {
 
   const deal = createDeal({ ...input, random: randomInt(0, 1_000_000) / 1_000_000 });
   const reply = openingLine(deal.shopkeeperId, deal.askingPrice, lang);
-  const session: Session = { deal, lang, recent: [{ who: "shopkeeper", text: reply }], turns: [] };
+  const session: Session = { deal, lang, recent: [{ who: "shopkeeper", text: reply }], turns: [], call: randomUUID() };
   const ticket: SpeechTicket = { text: reply, keeper: deal.shopkeeperId, lang };
   return Response.json({
     token: seal("deal", session, SESSION_TTL),

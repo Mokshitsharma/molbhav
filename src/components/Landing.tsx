@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { Filled, Quote } from "@/lib/client/api";
 import { useHistory } from "@/lib/client/history";
+import { isRegional } from "@/lib/engine/languages";
 import { formatRupees } from "@/lib/engine/numbers";
 import type { ShopkeeperId } from "@/lib/engine/types";
 import { totalSaved } from "@/lib/engine/progress";
@@ -18,8 +19,8 @@ import { Frame } from "./ui";
 export const SAMPLE: Quote = { item: "Mixer grinder", askingPrice: 4500, targetPrice: 3600, shopkeeperId: "friendly", lang: "hinglish" };
 const MANNER: Record<ShopkeeperId, string> = { friendly: "Warm, patient", stubborn: "Proud, rarely lowers the price", fast: "Quick, bluffs a lot" };
 
-export function Landing({ initial, starting, error, onStart, onDemo, onBill, onShop, onSavings }: {
-  initial: Quote; starting: boolean; error: string | null; onStart: (q: Quote) => void; onDemo: () => void; onBill: () => void; onShop: () => void; onSavings: () => void;
+export function Landing({ initial, starting, error, onStart, onCall, onDemo, onBill, onShop, onSavings }: {
+  initial: Quote; starting: boolean; error: string | null; onStart: (q: Quote) => void; onCall: (q: Quote) => void; onDemo: () => void; onBill: () => void; onShop: () => void; onSavings: () => void;
 }) {
   const [keeper, setKeeper] = useState<ShopkeeperId>(initial.shopkeeperId);
   const { lang, t: tr } = useLang();
@@ -41,9 +42,10 @@ export function Landing({ initial, starting, error, onStart, onDemo, onBill, onS
     if (f.target || f.item || f.quoted) setTarget(f.target ? String(f.target) : "");
   };
 
+  const chosen: Quote = { item: item.trim(), askingPrice: a, targetPrice: t, shopkeeperId: keeper, lang };
   return (
     <Frame scroll>
-      <form className="flex flex-1 flex-col gap-5 px-5 pt-4 pb-8" onSubmit={(e) => { e.preventDefault(); if (!problem) onStart({ item: item.trim(), askingPrice: a, targetPrice: t, shopkeeperId: keeper, lang }); }}>
+      <form className="flex flex-1 flex-col gap-5 px-5 pt-4 pb-8" onSubmit={(e) => { e.preventDefault(); if (!problem) onStart(chosen); }}>
         <div className="text-center">
           <h1 className="font-display text-[1.6rem] leading-tight min-[360px]:text-[2rem] font-extrabold text-balance">{tr("Practise the bargain before you pay")}</h1>
           <p className="mt-1.5 text-ink/80">{tr("Talk to a shopkeeper who bluffs. Learn when “final price” is not final.")}</p>
@@ -66,6 +68,8 @@ export function Landing({ initial, starting, error, onStart, onDemo, onBill, onS
         <LanguagePicker />
 
         <button disabled={starting || Boolean(problem)} className="btn py-4 text-xl">{starting ? tr("Opening the shop…") : tr("Bargain now")}</button>
+        {/* The voice agent speaks Hindi and English for now. */}
+        {!isRegional(lang) && <button type="button" disabled={starting || Boolean(problem)} onClick={() => onCall(chosen)} className="-mt-2 rounded-[10px] border-2 border-chilli bg-white py-3 font-display text-lg font-bold text-chilli disabled:opacity-50">{tr("Practise on a call (beta)")}</button>}
         {(error || problem) && <p role="alert" className="text-center text-chilli">{tr(error ?? problem!)}</p>}
 
         <details className="tag px-7 py-3" open={initial.item !== SAMPLE.item || initial.askingPrice !== SAMPLE.askingPrice || initial.targetPrice !== SAMPLE.targetPrice}>

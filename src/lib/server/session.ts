@@ -9,6 +9,8 @@ export interface Session {
   recent: { who: "buyer" | "shopkeeper"; text: string }[];
   /** What each buyer line did, for the scorecard. */
   turns: TurnRecord[];
+  /** Names the deal in a voice agent call. */
+  call?: string;
 }
 
 export interface SpeechTicket {

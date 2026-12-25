@@ -8,10 +8,11 @@ vi.mock("@/lib/sarvam/chat", () => mocks);
 
 process.env.SESSION_SECRET = "test-secret-that-is-at-least-32-chars";
 const { POST: callTurn } = await import("@/app/api/call/turn/route");
+const { POST: callState } = await import("@/app/api/call/state/route");
 const { GET: callLink } = await import("@/app/api/call/link/[...path]/route");
 
 const deal = createDeal({ item: "kurta", askingPrice: 2000, targetPrice: 1400, shopkeeperId: "stubborn", random: 0.5 });
-const sealed = (d = deal) => seal("deal", { deal: d, lang: "hinglish", recent: [], turns: [] } satisfies Session, 600);
+const sealed = (d = deal, call?: string) => seal("deal", { deal: d, lang: "hinglish", recent: [], turns: [], call } satisfies Session, 600);
 const say = async (deal_token: string, buyer_words: string) => {
   const res = await callTurn(new Request("http://x/api/call/turn", { method: "POST", body: JSON.stringify({ deal_token, buyer_words }) }));
   return { status: res.status, ...(await res.json()) };
@@ -49,6 +50,22 @@ describe("the voice agent's turn", () => {
     const codes = [];
     for (let i = 0; i < 5; i++) codes.push((await say(same, "1200")).status);
     expect(codes).toEqual([200, 200, 200, 200, 429]);
+  });
+});
+
+describe("the page during a call", () => {
+  const ask = async (token: string) => (await callState(new Request("http://x", { method: "POST", headers: { "x-real-ip": "10.2.0.1" }, body: JSON.stringify({ token }) }))).json();
+  it("sees the newest price of its own call, and never the floor", async () => {
+    const mine = sealed(deal, "call-1");
+    expect((await ask(mine)).view.currentPrice).toBe(2000);
+    const r = await say(mine, "1200 में दे दो");
+    const now = await ask(mine);
+    expect(now.token).toBe(r.token);
+    expect(now.view.round ?? now.view.currentPrice).toBeDefined();
+    expect(now.view.currentPrice).toBe(open<Session>("deal", r.token)!.deal.currentPrice);
+    expect(JSON.stringify(now.view)).not.toMatch(/floor|seed/);
+    expect((await ask(sealed(deal, "call-2"))).view.currentPrice).toBe(2000);
+    expect((await ask("junk")).error).toBe("expired");
   });
 });
 

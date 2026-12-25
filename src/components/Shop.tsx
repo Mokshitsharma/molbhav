@@ -13,9 +13,10 @@ import { Result } from "./Result";
 
 const Demo = dynamic(() => import("./Demo").then((m) => m.Demo));
 const BillFlow = dynamic(() => import("./BillFlow").then((m) => m.BillFlow));
+const Call = dynamic(() => import("./Call").then((m) => m.Call));
 const Copilot = dynamic(() => import("./Copilot").then((m) => m.Copilot));
 
-type Screen = { at: "landing" } | { at: "demo" } | { at: "savings" } | { at: "bill" } | { at: "copilot"; from: FromBill | null } | { at: "deal"; first: SessionReply } | { at: "result"; token: string };
+type Screen = { at: "landing" } | { at: "demo" } | { at: "savings" } | { at: "bill" } | { at: "copilot"; from: FromBill | null } | { at: "deal" | "call"; first: SessionReply } | { at: "result"; token: string };
 
 export const Shop = () => <LangProvider><Screens /></LangProvider>;
 
@@ -29,7 +30,7 @@ function Screens() {
   const [player, setPlayer] = useState<Player | null>(null);
   const busy = useRef(false);
 
-  async function start(quoteNow: Quote, tip: string | null = null) {
+  async function start(quoteNow: Quote, tip: string | null = null, at: "deal" | "call" = "deal") {
     if (busy.current) return;
     const q = { ...quoteNow, lang };
     busy.current = true;
@@ -41,7 +42,7 @@ function Screens() {
     setPlayer(p);
     p.unlock();
     try {
-      setScreen({ at: "deal", first: await post<SessionReply>("/api/session", () => JSON.stringify(q)) });
+      setScreen({ at, first: await post<SessionReply>("/api/session", () => JSON.stringify(q)) });
     } catch (e) {
       setError(errorText(codeOf(e)));
       setScreen((s) => (s.at === "savings" ? s : { at: "landing" }));
@@ -65,6 +66,7 @@ function Screens() {
   if (screen.at === "deal" && player) {
     return <Deal key={screen.first.token} first={screen.first} focus={focus} player={player} onQuit={home} onDemo={demo} onClosed={(token) => setScreen({ at: "result", token })} />;
   }
+  if (screen.at === "call") return <Call key={screen.first.token} first={screen.first} onQuit={home} onClosed={(token) => setScreen({ at: "result", token })} />;
   if (screen.at === "result") return <Result token={screen.token} item={quote.item} keeper={quote.shopkeeperId} onRetry={() => start(quote, focus)} onSavings={() => setScreen({ at: "savings" })} onChange={home} />;
-  return <Landing initial={quote} starting={starting} error={error} onStart={start} onDemo={demo} onBill={() => setScreen({ at: "bill" })} onShop={() => shop(null)} onSavings={() => { setError(null); setScreen({ at: "savings" }); }} />;
+  return <Landing initial={quote} starting={starting} error={error} onStart={(q) => start(q)} onCall={(q) => start({ ...q, shopkeeperId: "stubborn" }, null, "call")} onDemo={demo} onBill={() => setScreen({ at: "bill" })} onShop={() => shop(null)} onSavings={() => { setError(null); setScreen({ at: "savings" }); }} />;
 }

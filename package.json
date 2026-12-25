@@ -20,6 +20,8 @@
     "smoke": "tsx --conditions=react-server --env-file=.env.local scripts/smoke.ts"
   },
   "dependencies": {
+    "@sarvam/voice-agents-sdk": "^0.0.42",
+    "@vercel/functions": "^4.0.8",
     "next": "16.5.3",
     "pdf-lib": "^1.17.1",
     "react": "19.3.1",

@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { z } from "zod";
+import { keepDeal } from "@/lib/server/calls";
 import { fail } from "@/lib/server/http";
 import { allow } from "@/lib/server/rate-limit";
 import { SESSION_TTL, type Session } from "@/lib/server/session";
@@ -25,5 +26,7 @@ export async function POST(req: Request) {
   if (!session) return fail("expired");
   if (session.deal.status !== "open") return fail("bad_request");
   const { next, reply } = await takeTurn(session, buyer_words, null, async (_step, run) => run());
-  return Response.json({ reply, token: seal("deal", next, SESSION_TTL), over: next.deal.status !== "open" });
+  const token = seal("deal", next, SESSION_TTL);
+  if (next.call) await keepDeal(next.call, token);
+  return Response.json({ reply, token, over: next.deal.status !== "open" });
 }
