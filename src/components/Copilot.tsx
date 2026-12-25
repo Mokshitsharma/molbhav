@@ -5,9 +5,8 @@ import { codeOf, errorText, post, warmUp } from "@/lib/client/api";
 import { logReal } from "@/lib/client/history";
 import type { Player } from "@/lib/client/player";
 import { startRecording, type Recording } from "@/lib/client/recorder";
-import { isRegional } from "@/lib/engine/languages";
-import native from "@/lib/engine/native-lines.json";
-import type { CopilotMove } from "@/lib/engine/copilot";
+import { languageCode, LANGUAGE_NAMES, LANGUAGES, needTranslator, type Language } from "@/lib/engine/languages";
+import { consentLine, type CopilotMove } from "@/lib/engine/copilot";
 import { formatRupees } from "@/lib/engine/numbers";
 import type { FromBill } from "./BillFlow";
 import { GoalBar } from "./GoalBar";
@@ -16,8 +15,8 @@ import { QuickFill } from "./QuickFill";
 import { useLang } from "./lang";
 import { Frame, SendIcon } from "./ui";
 
-interface Advice { state: "ok"; token: string; speech: string; move: CopilotMove; current: number; lastOffer: number | null; heard?: string; tactic: string | null }
-type Reply = Advice | { state: "silence" } | { state: "confirm"; heard: string; token: string };
+interface Advice { state: "ok"; token: string; /** Null when the line could not be put into the shopkeeper's language. */ speech: string | null; say: { text: string; lang: Language } | null; meaning?: string | null; move: CopilotMove; current: number; lastOffer: number | null; heard?: string; tactic: string | null }
+type Reply = Advice | { state: "silence" } | { state: "confirm"; heard: string; meaning: string | null; token: string };
 type Phase = "idle" | "listening" | "thinking";
 const HEAD: Record<CopilotMove["action"], string> = { offer: "Say this", accept: "You can agree at this price", hold: "Ask again", walk: "Time to walk away" };
 /** How to answer each kind of pressure Prism can name. */
@@ -38,7 +37,8 @@ export function Copilot({ from, player, onBack, onSavings }: { from: FromBill | 
   const [max, setMax] = useState("");
   const [agreed, setAgreed] = useState(false);
   const [advice, setAdvice] = useState<Advice | null>(null);
-  const [confirm, setConfirm] = useState<string | null>(null);
+  const [confirm, setConfirm] = useState<{ text: string; meaning: string | null; theirs: boolean } | null>(null);
+  const [other, setOther] = useState<Language | null>(null);
   const [phase, setPhase] = useState<Phase>("idle");
   const [error, setError] = useState<string | null>(null);
   const [said, setSaid] = useState(true);
@@ -55,17 +55,28 @@ export function Copilot({ from, player, onBack, onSavings }: { from: FromBill | 
     return () => { alive.current = false; recording.current?.cancel(); player.stop(); };
   }, [player]);
 
+  const theirs = other && needTranslator(lang, other) ? other : null;
+  const play = (ticket: string) => void player.play(ticket, { start: () => {}, end: (ok) => { if (!ok && alive.current) setError("no_voice"); } });
+  async function askConsent() {
+    player.unlock();
+    setError(null);
+    try {
+      const r = await post<{ speech: string }>("/api/copilot", () => { const f = new FormData(); f.set("consent", theirs ?? lang); return f; });
+      if (alive.current) play(r.speech);
+    } catch (e) { if (alive.current) setError(codeOf(e)); }
+  }
+
   const q = num(quoted), t = num(target), m = num(max);
   const problem = !item.trim() || !q || !t || !m ? "Fill in all four boxes." : q < 10 ? "The quoted price must be at least ₹10." : t >= q ? "Your target must be below the quoted price." : m < t || m > q ? "Your maximum must be between your target and the quoted price." : null;
 
-  async function send(fill: (f: FormData) => void) {
+  async function send(fill: (f: FormData) => void, fromClip = false) {
     setPhase("thinking");
     setError(null);
     try {
       const r = await post<Reply>("/api/copilot", () => { const f = new FormData(); fill(f); return f; });
       if (!alive.current) return;
       if (r.state === "silence") setError("silence");
-      else if (r.state === "confirm") { token.current = r.token; setConfirm(r.heard); setPrice(""); }
+      else if (r.state === "confirm") { token.current = r.token; setConfirm({ text: r.heard, meaning: r.meaning, theirs: fromClip }); setPrice(""); }
       else { token.current = r.token; setAdvice(r); setConfirm(null); setSaid(true); setTyped(""); }
     } catch (e) {
       if (alive.current) setError(codeOf(e));
@@ -81,7 +92,7 @@ export function Copilot({ from, player, onBack, onSavings }: { from: FromBill | 
     recording.current = null;
     const { audio, spoke } = await rec.stop();
     if (!alive.current) return;
-    if (spoke) return void send((f) => { next(f); f.set("audio", audio, "seller"); });
+    if (spoke) return void send((f) => { next(f); f.set("audio", audio, "seller"); }, true);
     setPhase("idle");
     setError("silence");
   }
@@ -117,10 +128,17 @@ export function Copilot({ from, player, onBack, onSavings }: { from: FromBill | 
   if (!advice) {
     return (
       <Frame scroll>
-        <form className="flex flex-1 flex-col gap-4 px-5 pt-5 pb-8" onSubmit={(e) => { e.preventDefault(); if (!problem && agreed) { player.unlock(); void send((f) => f.set("setup", JSON.stringify({ item: item.trim(), quoted: q, target: t, max: m, lang }))); } }}>
+        <form className="flex flex-1 flex-col gap-4 px-5 pt-5 pb-8" onSubmit={(e) => { e.preventDefault(); if (!problem && agreed) { player.unlock(); void send((f) => f.set("setup", JSON.stringify({ item: item.trim(), quoted: q, target: t, max: m, lang, ...(theirs && { theirs }) }))); } }}>
           <h1 className="font-display text-3xl leading-tight font-extrabold">{tr("Help me at the shop")}</h1>
           <p className="text-ink/80">{tr("After the shopkeeper speaks, you get one line to say back. It never goes above your maximum.")}</p>
           <LanguagePicker />
+          <label className="text-sm font-semibold">{tr("The shopkeeper's language")}
+            <select className="field" value={theirs ?? ""} onChange={(e) => setOther((e.target.value || null) as Language | null)}>
+              <option value="">{tr("The same language as me")}</option>
+              {LANGUAGES.filter((l) => l !== "hinglish" && needTranslator(lang, l)).map((l) => <option key={l} value={l}>{LANGUAGE_NAMES[l].label} ({LANGUAGE_NAMES[l].name})</option>)}
+            </select>
+          </label>
+          {theirs && <p className="-mt-2 text-sm text-ink/80">{tr("You read everything in your language. The phone says your line aloud in theirs.")}</p>}
           <QuickFill lang={lang} onFill={(f) => { if (f.item) setItem(f.item); if (f.quoted) setQuoted(String(f.quoted)); if (f.target) setTarget(String(f.target)); }} />
           <div className="grid grid-cols-3 items-end gap-3 text-sm leading-tight font-semibold">
             <label className="col-span-3">{tr("Item")}<input className="field" value={item} maxLength={80} onChange={(e) => setItem(e.target.value)} /></label>
@@ -130,7 +148,8 @@ export function Copilot({ from, player, onBack, onSavings }: { from: FromBill | 
           </div>
           <div className="rounded-xl border-[3px] border-chilli bg-white px-4 py-3">
             <p className="font-display text-xl font-bold">{tr("Ask the shopkeeper before listening")}</p>
-            <p className="mt-1 text-sm">{tr("Say")}: &ldquo;{isRegional(lang) ? native[lang].f.consent : lang === "en" ? "I am using my phone to help me understand our talk. Is that okay?" : "भैया, phone से बात समझने में help ले रहे हैं, ठीक है?"}&rdquo; {tr("The phone listens only when you tap. The clip goes to Sarvam AI to be written down. This app does not store it.")}</p>
+            <p className="mt-1 text-sm">{tr("Say")}: &ldquo;<span lang={languageCode(theirs ?? lang)}>{consentLine(theirs ?? lang)}</span>&rdquo;{theirs && lang !== theirs && <> ({consentLine(lang)})</>} {tr("The phone listens only when you tap. The clip goes to Sarvam AI to be written down. This app does not store it.")}</p>
+            {theirs && <button type="button" onClick={() => void askConsent()} className="mt-2 rounded-[10px] border-2 border-teal px-4 py-2 font-semibold text-teal">{tr("Play this to the shopkeeper (AI voice)")}</button>}
             <label className="mt-2 flex items-start gap-3 font-semibold"><input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-1 size-5 accent-[#b3203a]" />{tr("I will ask first, and use typing if they say no.")}</label>
           </div>
           <button disabled={Boolean(problem) || !agreed || phase !== "idle"} className="btn py-4 text-xl">{phase === "thinking" ? tr("Getting your first line…") : tr("Start")}</button>
@@ -146,7 +165,7 @@ export function Copilot({ from, player, onBack, onSavings }: { from: FromBill | 
   return (
     <Frame>
       {phase === "listening" && <p role="status" className="animate-pulse bg-chilli py-2 text-center font-bold text-white">● {tr("Listening to the shopkeeper")}</p>}
-      <section className="counter flex justify-between px-5 py-2.5 text-sm font-semibold"><span>{tr("Their price")} {formatRupees(advice.current)}</span><span>{tr("target")} {formatRupees(t)}</span><span>{tr("maximum")} {formatRupees(m)}</span></section>
+      <section className="counter flex justify-between px-5 py-2.5 text-sm font-semibold"><span>{tr("Their price")} {formatRupees(advice.current)}</span>{/* The phone faces the shopkeeper when it speaks for you, so your limits stay hidden. */}{!theirs && <><span>{tr("target")} {formatRupees(t)}</span><span>{tr("maximum")} {formatRupees(m)}</span></>}</section>
       <section className="flex min-h-0 flex-1 flex-col justify-center gap-3 overflow-y-auto px-5 py-4" aria-live="polite">
         {closing ? (
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); const n = num(paid); if (n > 0 && n <= q) { logReal({ item: item.trim(), quoted: q, paid: n }); setSaved(q - n); } }}>
@@ -155,21 +174,30 @@ export function Copilot({ from, player, onBack, onSavings }: { from: FromBill | 
             <button type="button" onClick={() => setClosing(false)} className="font-semibold underline">{tr("Keep bargaining")}</button>
           </form>
         ) : confirm !== null ? (
-          <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); const n = num(price); if (n) void send((f) => { next(f); f.set("text", confirm); f.set("price", String(n)); }); }}>
-            <p className="text-ink/80">{tr("The app heard")}: &ldquo;{confirm}&rdquo;</p>
+          <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); const n = num(price); if (n) void send((f) => { next(f); f.set("text", confirm.text); if (confirm.theirs) f.set("theirs", "yes"); f.set("price", String(n)); }, confirm.theirs); }}>
+            <p className="text-ink/80">{tr("The app heard")}: &ldquo;{confirm.text}&rdquo;</p>
+            {confirm.meaning && <p className="font-semibold">{tr("It means")}: &ldquo;{confirm.meaning}&rdquo;</p>}
             <label className="font-display text-2xl font-bold">{tr("What is their price now? (₹)")}<input autoFocus className="field text-xl" inputMode="numeric" value={price} onChange={(e) => setPrice(e.target.value.replace(/\D/g, ""))} /></label>
             <button disabled={!num(price) || phase !== "idle"} className="btn w-full py-3 text-lg">{tr("Use this price")}</button>
-            <button type="button" onClick={() => send((f) => { next(f); f.set("text", confirm); f.set("price", String(advice.current)); })} className="font-semibold underline">{tr("Their price did not change")}</button>
+            <button type="button" onClick={() => send((f) => { next(f); f.set("text", confirm.text); if (confirm.theirs) f.set("theirs", "yes"); f.set("price", String(advice.current)); }, confirm.theirs)} className="font-semibold underline">{tr("Their price did not change")}</button>
           </form>
         ) : (
           <>
             {advice.heard && <p className="text-ink/75">{tr("They said")}: &ldquo;{advice.heard}&rdquo;</p>}
+            {advice.meaning && <p className="text-lg leading-snug font-semibold">{tr("It means")}: &ldquo;{advice.meaning}&rdquo;</p>}
             <p className="font-display text-xl font-bold text-teal">{tr(HEAD[mv.action])}</p>
-            <p className="text-[2rem] leading-snug font-bold text-balance">{mv.line}</p>
+            {advice.say ? (
+              <div className="rounded-xl bg-teal px-4 py-3 text-white">
+                <p lang={languageCode(advice.say.lang)} className="text-2xl leading-snug font-bold">{advice.say.text}</p>
+                <p className="mt-1">{tr("It means")}: &ldquo;{mv.line}&rdquo;</p>
+                <button onClick={() => { setSaid(true); play(advice.speech!); }} className="btn mt-3 w-full py-3 text-lg">{tr("Play this to the shopkeeper (AI voice)")}</button>
+              </div>
+            ) : <p className="text-[2rem] leading-snug font-bold text-balance">{mv.line}</p>}
+            {!advice.speech && <p role="alert" className="text-sm text-chilli">{tr("We could not translate this line. Write down only the price and show it.")}</p>}
             <p className="text-ink/80">{tr(mv.why)}</p>
             {advice.tactic && ANSWER[advice.tactic] && <p className="rounded-lg bg-marigold/30 px-3 py-2 text-sm">{tr(ANSWER[advice.tactic])}</p>}
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-              <button onClick={() => void player.play(advice.speech, { start: () => {}, end: (ok) => !ok && setError("no_voice") })} className="font-semibold underline">{tr("Play in earphones (AI voice)")}</button>
+              {!advice.say && advice.speech && <button onClick={() => play(advice.speech!)} className="font-semibold underline">{tr("Play in earphones (AI voice)")}</button>}
               {mv.action === "offer" && <label className="flex items-center gap-2 font-semibold"><input type="checkbox" checked={said} onChange={(e) => setSaid(e.target.checked)} className="size-5 accent-[#0b4f4a]" />{tr("I said this offer")}</label>}
             </div>
           </>

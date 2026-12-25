@@ -29,6 +29,10 @@ const SCRIPT: Record<Regional, RegExp> = {
   bn: /[\u0980-\u09ff]/, gu: /[\u0a80-\u0aff]/, kn: /[\u0c80-\u0cff]/, ml: /[\u0d00-\u0d7f]/, mr: DEVANAGARI,
   od: /[\u0b00-\u0b7f]/, pa: /[\u0a00-\u0a7f]/, ta: /[\u0b80-\u0bff]/, te: /[\u0c00-\u0c7f]/,
 };
+/** Two people who need a translator. Hindi and Hinglish speakers do not. */
+export const needTranslator = (mine: Language, theirs: Language | undefined): theirs is Language =>
+  theirs !== undefined && theirs !== mine && !(usesHindi(mine) && usesHindi(theirs));
+
 /** Models sometimes slip into Hindi. Hindi and Marathi share a script, so that slip is not caught here. */
 export function inScript(text: string, lang: Language): boolean {
   if (lang === "en") return !DEVANAGARI.test(text);

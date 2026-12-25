@@ -1,5 +1,6 @@
 import { nextOffer } from "./coach";
-import { usesHindi, type Language } from "./languages";
+import { isRegional, usesHindi, type Language } from "./languages";
+import native from "./native-lines.json";
 import { formatRupees, parseAmounts } from "./numbers";
 
 /** A real shop. Prices here are what the user typed or what was heard. */
@@ -16,6 +17,8 @@ export interface CopilotState {
   heard: string[];
   /** Missing means Hinglish. */
   lang?: Language;
+  /** The shopkeeper's language, when it is not the shopper's. */
+  theirs?: Language;
   openers: number;
 }
 
@@ -56,6 +59,10 @@ export function honestLine(line: string, move: CopilotMove, max: number): boolea
   if (LIES.test(line)) return false;
   return !LIMIT.test(line) || (move.price !== null && move.price >= max);
 }
+
+/** What to ask before the phone listens, in the shopkeeper's language. */
+export const consentLine = (lang: Language): string =>
+  isRegional(lang) ? native[lang].f.consent : lang === "en" ? "I am using my phone to help me understand our talk. Is that okay?" : "भैया, phone से बात समझने में help ले रहे हैं, ठीक है?";
 
 /** "Not one rupee less than 4,000" names one price, not two. */
 const ONE_RUPEE = /(?<![\d,.\p{L}\p{M}])(?:₹\s?1(?![\d,.])|(?:₹\s?)?(?:1|एक|ek|one|a single)\s+(?:रुपया|रुपये|रुपए|रूपया|रुपैया|पैसा|rupaya|rupaiya|rupee|paisa))(?:\s+(?:भी|bhi))?\s+(?:कम|kam|less|lower)(?![\p{L}\p{M}])/giu;

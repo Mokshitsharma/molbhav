@@ -31,6 +31,7 @@ const NOTES: Record<string, string> = {
   "The app heard": "followed by what the app heard",
   "Deal at {price}": "heading: the deal was made at this price",
   "Get the next line to say, live": "the app gives the buyer the next sentence to say",
+  "It means": "followed by a translation of a sentence", "The shopkeeper's language": "label above a list of languages",
   "The bluff reveal": "heading: which 'final price' claims were bluffs. Use the word bluff",
   "Bluffs: {n}. You caught {caught}.": "use the word bluff",
   "AI voice": "a voice made by AI",

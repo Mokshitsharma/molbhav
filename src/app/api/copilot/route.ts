@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { copilotMove, heardPrice, honestLine, withoutOneRupee, type CopilotState } from "@/lib/engine/copilot";
-import { inScript, isRegional, LANGUAGES, type Language } from "@/lib/engine/languages";
+import { consentLine, copilotMove, heardPrice, honestLine, withoutOneRupee, type CopilotState } from "@/lib/engine/copilot";
+import { inScript, isRegional, LANGUAGES, needTranslator, type Language } from "@/lib/engine/languages";
 import { MAX_PRICE, MIN_PRICE } from "@/lib/engine/engine";
 import { hearingsDiffer } from "@/lib/engine/interpret";
 import { parseAmounts } from "@/lib/engine/numbers";
@@ -8,7 +8,7 @@ import { copilotLine } from "@/lib/sarvam/chat";
 import { hasKey } from "@/lib/sarvam/client";
 import { readSeller, type Reading } from "@/lib/sarvam/prism";
 import { transcribe } from "@/lib/sarvam/stt";
-import { fromEnglish, toEnglish } from "@/lib/sarvam/translate";
+import { fromEnglish, meaningOf, toEnglish } from "@/lib/sarvam/translate";
 import { fail, limited, sarvamFailure } from "@/lib/server/http";
 import { SESSION_TTL, SPEECH_TTL, type SpeechTicket } from "@/lib/server/session";
 import { open, seal } from "@/lib/server/token";
@@ -17,15 +17,16 @@ export const maxDuration = 30;
 const MAX_AUDIO = 2 * 1024 * 1024;
 
 const setup = z
-  .object({ item: z.string().trim().min(1).max(80), quoted: z.number().int().min(MIN_PRICE).max(MAX_PRICE), target: z.number().int().min(1), max: z.number().int().min(1), lang: z.enum(LANGUAGES).default("hinglish") })
+  .object({ item: z.string().trim().min(1).max(80), quoted: z.number().int().min(MIN_PRICE).max(MAX_PRICE), target: z.number().int().min(1), max: z.number().int().min(1), lang: z.enum(LANGUAGES).default("hinglish"), theirs: z.enum(LANGUAGES).optional() })
   .refine((s) => s.target <= s.max && s.max <= s.quoted && s.target < s.quoted);
 
 /** The move for the state we are in, worded and ready to say. */
 async function advise(s: CopilotState, reading: Reading | null) {
-  const move = copilotMove(s);
   const lang = s.lang ?? "hinglish";
+  const theirs = needTranslator(lang, s.theirs) ? s.theirs : null;
+  const move = copilotMove(theirs ? { ...s, lang: "en" } : s);
   // Honesty is checked in English first. Only a line that passed is translated.
-  const draft: Language = isRegional(lang) ? "en" : lang;
+  const draft: Language = theirs || isRegional(lang) ? "en" : lang;
   let line = move.line;
   let spoken: Language = draft;
   if (move.action !== "walk") {
@@ -38,18 +39,25 @@ async function advise(s: CopilotState, reading: Reading | null) {
       sarvamFailure("copilot-line", e);
     }
   }
-  if (isRegional(lang)) {
-    try {
-      line = await fromEnglish(line, lang);
-      spoken = lang;
-    } catch (e) {
-      sarvamFailure("translate", e);
-    }
+  const into = async (to: Language) => {
+    if (to === "en") return line;
+    try { return await fromEnglish(line, to); } catch (e) { sarvamFailure("translate", e); return null; }
+  };
+  /** For the shopkeeper's ears. Null means it could not be translated, and nothing is played. */
+  let say: { text: string; lang: Language } | null = null;
+  if (theirs) {
+    const [mine, other] = await Promise.all([into(lang), into(theirs)]);
+    if (other) say = { text: other, lang: theirs };
+    line = mine ?? line;
+  } else if (isRegional(lang)) {
+    const mine = await into(lang);
+    if (mine) { line = mine; spoken = lang; }
   }
   const next: CopilotState = { ...s, suggested: move.action === "offer" ? move.price : null, openers: s.openers + 1 };
-  const ticket: SpeechTicket = { text: line, keeper: "whisper", lang: spoken };
+  const ticket: SpeechTicket = say ? { text: say.text, keeper: "whisper", lang: say.lang } : { text: line, keeper: "whisper", lang: spoken };
   return {
-    token: seal("copilot", next, SESSION_TTL), speech: seal("speech", ticket, SPEECH_TTL),
+    token: seal("copilot", next, SESSION_TTL), speech: theirs && !say ? null : seal("speech", ticket, SPEECH_TTL),
+    say,
     move: { ...move, line }, current: s.current, lastOffer: s.lastOffer,
     tactic: reading?.tactic ?? null,
   };
@@ -60,6 +68,12 @@ export async function POST(req: Request) {
   if (Number(req.headers.get("content-length") ?? 0) > MAX_AUDIO + 64 * 1024) return fail("too_large");
   const form = await req.formData().catch(() => null);
   if (!form) return fail("bad_request");
+
+  const ask = z.enum(LANGUAGES).safeParse(form.get("consent"));
+  if (ask.success) {
+    const ticket: SpeechTicket = { text: consentLine(ask.data), keeper: "whisper", lang: ask.data };
+    return Response.json({ speech: seal("speech", ticket, SPEECH_TTL) });
+  }
 
   const start = form.get("setup");
   if (typeof start === "string") {
@@ -75,7 +89,10 @@ export async function POST(req: Request) {
   if (!s) return fail("expired");
   if (form.get("used") === "yes" && s.suggested !== null) s.lastOffer = Math.max(s.lastOffer ?? 0, s.suggested);
 
-  const lang = s.lang ?? "hinglish";
+  const mine = s.lang ?? "hinglish";
+  const translated = needTranslator(mine, s.theirs);
+  // Shoppers type in their own language. A clip, or its text sent back to confirm a price, is the shopkeeper's.
+  const lang = translated && (form.get("audio") instanceof Blob || form.get("theirs") === "yes") ? s.theirs! : mine;
   let text = "";
   let english: string | null = null;
   const audio = form.get("audio");
@@ -94,6 +111,7 @@ export async function POST(req: Request) {
     if (text && isRegional(lang)) english = await toEnglish(text.slice(0, 300), lang).catch(() => null);
   }
   text = text.slice(0, 300);
+  const meaning = lang !== mine && text ? meaningOf(text, english, lang, mine).catch((e) => { sarvamFailure("translate", e); return null; }) : Promise.resolve(null);
 
   // A price the user confirmed by hand always wins over what was heard.
   const fixed = Number(form.get("price"));
@@ -102,7 +120,7 @@ export async function POST(req: Request) {
   else {
     if (!text) return fail("bad_request");
     const heard = english && hearingsDiffer(withoutOneRupee(text), withoutOneRupee(english)) ? "unclear" : heardPrice(english ?? text, s);
-    if (heard === "unclear") return Response.json({ state: "confirm", heard: text, token: seal("copilot", s, SESSION_TTL) });
+    if (heard === "unclear") return Response.json({ state: "confirm", heard: text, meaning: await meaning, token: seal("copilot", s, SESSION_TTL) });
     price = heard;
   }
   if (price !== null) s.current = price;
@@ -117,5 +135,6 @@ export async function POST(req: Request) {
       sarvamFailure("prism", e);
     }
   }
-  return Response.json({ state: "ok", heard: text, ...(await advise(s, reading)) });
+  const [advice, means] = await Promise.all([advise(s, reading), meaning]);
+  return Response.json({ state: "ok", heard: text, meaning: means, ...advice });
 }

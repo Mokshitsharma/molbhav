@@ -80,6 +80,8 @@
  "Done": "થઈ ગયું",
  "Help me at the shop": "દુકાનમાં મારી મદદ કરો",
  "After the shopkeeper speaks, you get one line to say back. It never goes above your maximum.": "દુકાનદાર બોલ્યા પછી, તમારી પાસે જવાબ આપવા માટે એક લાઇન હોય છે. તે ક્યારેય તમારા મહત્તમ લક્ષ્યથી ઉપર જતી નથી.",
+ "The shopkeeper's language": "દુકાનદારની ભાષા",
+ "The same language as me": "મારા જેવી જ ભાષા",
  "Item": "વસ્તુ",
  "Quoted (₹)": "કૉટ કરેલ (₹)",
  "Target (₹)": "લક્ષ્ય (₹)",
@@ -87,6 +89,7 @@
  "Ask the shopkeeper before listening": "દુકાનદારને સાંભળતા પહેલાં પૂછો",
  "Say": "કહો",
  "The phone listens only when you tap. The clip goes to Sarvam AI to be written down. This app does not store it.": "તમે ટેપ કરો ત્યારે જ ફોન સાંભળે છે. ક્લિપ લખી લેવા માટે Sarvam AI પાસે જાય છે. આ app તેને સ્ટોર કરતું નથી.",
+ "Play this to the shopkeeper (AI voice)": "દુકાનદારને આ વગાડો (AI voice)",
  "I will ask first, and use typing if they say no.": "હું પહેલા પૂછીશ, અને જો તેઓ ના પાડે તો ટાઈપ કરીશ.",
  "Getting your first line…": "તમારી પહેલી લાઈન મેળવી રહ્યા છીએ…",
  "Start": "શરૂ કરો",
@@ -97,10 +100,12 @@
  "Save": "સેવ",
  "Keep bargaining": "ભાવતાલ ચાલુ રાખો",
  "The app heard": "એપે સાંભળ્યું",
+ "It means": "તેનો અર્થ છે",
  "What is their price now? (₹)": "હવે તેમનો ભાવ શું છે? (₹)",
  "Use this price": "આ ભાવનો ઉપયોગ કરો",
  "Their price did not change": "તેમનો ભાવ બદલાયો નથી",
  "They said": "તેમણે કહ્યું",
+ "We could not translate this line. Write down only the price and show it.": "અમે આ લાઇનનો અનુવાદ કરી શક્યા નથી. માત્ર કિંમત લખો અને બતાવો.",
  "Play in earphones (AI voice)": "ઈયરફોન પર પ્લે કરો (AI વોઈસ)",
  "I said this offer": "મેં આ ઓફર આપી",
  "Stop listening": "સાંભળવાનું બંધ કરો",
@@ -360,5 +365,6 @@
  "Below your target, so you have room to move up.": "તમારા લક્ષ્યથી નીચે છે, તેથી તમારી પાસે ભાવ વધારવાની જગ્યા છે.",
  "Above your target but within your maximum.": "તમારા લક્ષ્યથી ઉપર છે પણ તમારા મહત્તમ ભાવની અંદર છે.",
  "Within your maximum. Your call.": "તમારા મહત્તમ ભાવની અંદર છે. હવે તમારો નિર્ણય છે.",
- "Still above your maximum. Walking away is a good move.": "હજુ પણ તમારા મહત્તમ ભાવથી ઉપર છે. ત્યાંથી જતા રહેવું એ સારો નિર્ણય છે."
+ "Still above your maximum. Walking away is a good move.": "હજુ પણ તમારા મહત્તમ ભાવથી ઉપર છે. ત્યાંથી જતા રહેવું એ સારો નિર્ણય છે.",
+ "You read everything in your language. The phone says your line aloud in theirs.": "તમે તમારી ભાષામાં બધું વાંચો છો. ફોન તમારી લાઈન તેમની ભાષામાં મોટેથી બોલે છે."
 }
