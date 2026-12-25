@@ -16,6 +16,7 @@ Shopkeepers say "final price" all the time. Often it is not final. MolBhav lets 
 2. Say "दीदी, तीन हज़ार में दे दो", or type it.
 3. When she says "final", look at the bluff meter and offer a little more. Close the deal.
 4. The scorecard shows which "finals" were bluffs, and what to say next time.
+5. Tap **Challenge a friend**. Open the link in another tab and try to beat your own price.
 
 No microphone? Typing works, and there is a recorded demo at the bottom of the home page.
 
@@ -23,6 +24,7 @@ No microphone? Typing works, and there is a recorded demo at the bottom of the h
 
 1. **Bargain by voice** with one of three shopkeepers in Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, Hinglish or English. You can interrupt them. A bluff meter wakes up when they say "final".
 2. **Get a scorecard**: price reached, bluffs caught and missed, best line, biggest mistake, and a better line. Try again and compare.
+   **Beat my bargain**: send the deal to a friend. They get the same shopkeeper and the same secret lowest price, in their own language, and the app shows who did better. The link carries the deal encrypted, with no names and nothing either of you said. It works for seven days.
 3. **Check a bill**: photograph a quote. It finds add-on charges and checks the adding up, then gives you three things to say. You confirm every number.
 4. **At the shop now**: with the shopkeeper's permission, tap to hear their line and get one line to say back. It never goes above your maximum and never suggests a lie.
 5. **Skip the typing**: say "saree, he wants 2,000, I want it for 1,500" in your language, or photograph the price tag, and the form fills itself. You check it before you start.

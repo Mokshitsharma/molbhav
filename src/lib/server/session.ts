@@ -21,4 +21,6 @@ export interface SpeechTicket {
 }
 
 export const SESSION_TTL = 60 * 60;
+/** A challenge link works for a week. */
+export const CHALLENGE_TTL = 7 * 24 * 60 * 60;
 export const SPEECH_TTL = 5 * 60;

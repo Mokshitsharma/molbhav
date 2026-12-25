@@ -1,11 +1,12 @@
+import { makeChallenge, played } from "@/lib/engine/challenge";
 import { parseAmounts } from "@/lib/engine/numbers";
 import { scoreDeal } from "@/lib/engine/score";
 import { inScript, isRegional } from "@/lib/engine/languages";
 import { fromEnglish } from "@/lib/sarvam/translate";
 import { betterLine } from "@/lib/sarvam/chat";
 import { fail, limited, sarvamFailure } from "@/lib/server/http";
-import type { Session } from "@/lib/server/session";
-import { open } from "@/lib/server/token";
+import { CHALLENGE_TTL, type Session } from "@/lib/server/session";
+import { open, seal } from "@/lib/server/token";
 
 /** Score in code first; Sarvam 105B may only reword the suggested line. */
 export async function POST(req: Request) {
@@ -31,5 +32,6 @@ export async function POST(req: Request) {
   if (lineBy === "template" && isRegional(session.lang)) {
     card.betterLine = await fromEnglish(card.betterLine, session.lang).catch(() => card.betterLine);
   }
-  return Response.json({ card, lineBy });
+  const challenge = seal("challenge", makeChallenge(session.deal, played(card)), CHALLENGE_TTL);
+  return Response.json({ card, lineBy, challenge });
 }

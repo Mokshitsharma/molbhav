@@ -10,7 +10,7 @@ function key(): Buffer {
   return createHash("sha256").update(secret).digest();
 }
 
-export type TokenKind = "deal" | "speech" | "bill" | "copilot";
+export type TokenKind = "deal" | "speech" | "bill" | "copilot" | "challenge";
 
 export function seal(kind: TokenKind, data: unknown, ttlSeconds: number): string {
   const iv = randomBytes(12);

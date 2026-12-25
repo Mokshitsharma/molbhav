@@ -5,28 +5,32 @@ import { useEffect, useState } from "react";
 import { codeOf, errorText, post } from "@/lib/client/api";
 import { remember, type Attempt } from "@/lib/client/history";
 import { shareScore } from "@/lib/client/share";
+import { played, type Played } from "@/lib/engine/challenge";
 import { formatRupees } from "@/lib/engine/numbers";
 import type { Scorecard } from "@/lib/engine/score";
 import type { ShopkeeperId } from "@/lib/engine/types";
+import { ChallengeButton, Versus } from "./Challenge";
 import { Keeper, KEEPER_NAMES } from "./Keeper";
 import lab from "./lab.json";
 import { useLang } from "./lang";
 import { Frame } from "./ui";
 
-export function Result({ token, item, keeper, onRetry, onChange, onSavings, onShop }: {
-  token: string; item: string; keeper: ShopkeeperId; onRetry: () => void; onChange: () => void; onSavings: () => void; onShop: () => void;
+export function Result({ token, item, keeper, onRetry, onChange, onSavings, onShop, rival }: {
+  token: string; item: string; keeper: ShopkeeperId; onRetry: () => void; onChange: () => void; onSavings: () => void; onShop: () => void; /** The friend's result, when this deal came from their link. */ rival: Played | null;
 }) {
   const { t } = useLang();
   const [card, setCard] = useState<Scorecard | null>(null);
   const [earlier, setEarlier] = useState<Attempt[]>([]);
+  const [dare, setDare] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let live = true;
-    post<{ card: Scorecard }>("/api/coach", () => JSON.stringify({ token }))
+    post<{ card: Scorecard; challenge?: string }>("/api/coach", () => JSON.stringify({ token }))
       .then((r) => {
         if (!live) return;
         setEarlier(remember(r.card, item, keeper));
+        setDare(r.challenge ?? null);
         setCard(r.card);
       })
       .catch((e) => live && setError(codeOf(e)));
@@ -35,7 +39,8 @@ export function Result({ token, item, keeper, onRetry, onChange, onSavings, onSh
 
   const actions = (
     <div className="grid grid-cols-2 gap-3">
-      <button onClick={onRetry} className="btn py-3 text-lg">{t("Try again")}</button>
+      {card && dare && <div className="col-span-2"><ChallengeButton token={dare} item={item} askingPrice={card.askingPrice} finalPrice={card.finalPrice} /></div>}
+      <button onClick={onRetry} className={`${dare ? "rounded-[10px] border-2 border-ink/30 bg-white font-display font-bold" : "btn"} py-3 text-lg`}>{t("Try again")}</button>
       <button onClick={onChange} className="rounded-[10px] border-2 border-ink/30 bg-white py-3 font-display text-lg font-bold">{t("Change deal")}</button>
       {card && (
         <section className="col-span-2 mt-1 rounded-xl border-2 border-teal bg-white px-5 py-4">
@@ -57,11 +62,11 @@ export function Result({ token, item, keeper, onRetry, onChange, onSavings, onSh
       </Frame>
     );
   }
-  return <Frame scroll><Card card={card} item={item} keeper={keeper} earlier={earlier}>{actions}</Card></Frame>;
+  return <Frame scroll><Card card={card} item={item} keeper={keeper} earlier={earlier} rival={rival}>{actions}</Card></Frame>;
 }
 
-export function Card({ card, item, keeper, earlier, children }: {
-  card: Scorecard; item: string; keeper: ShopkeeperId; earlier: Attempt[]; children?: React.ReactNode;
+export function Card({ card, item, keeper, earlier, rival = null, children }: {
+  card: Scorecard; item: string; keeper: ShopkeeperId; earlier: Attempt[]; rival?: Played | null; children?: React.ReactNode;
 }) {
   const { t } = useLang();
   const last = earlier.at(-1);
@@ -84,6 +89,8 @@ export function Card({ card, item, keeper, earlier, children }: {
           </p>
         </div>
       </div>
+
+      {rival && <Versus me={played(card)} friend={rival} />}
 
       <div className="tag px-7 py-3">
         <p className="text-sm font-semibold">{item}</p>
