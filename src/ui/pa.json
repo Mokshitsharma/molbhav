@@ -45,6 +45,7 @@
  "Same shopkeeper, same item, same secret lowest price.": "ਉਹੀ ਦੁਕਾਨਦਾਰ, ਉਹੀ ਚੀਜ਼, ਉਹੀ ਗੁਪਤ ਸਭ ਤੋਂ ਘੱਟ ਕੀਮਤ।",
  "Price to beat": "ਹਰਾਉਣ ਲਈ ਕੀਮਤ",
  "No deal": "ਕੋਈ ਡੀਲ ਨਹੀਂ",
+ "Bluffs caught: {n} of {all}": "ਬਲੱਫ਼ ਫੜੇ ਗਏ: {all} ਵਿੱਚੋਂ {n}",
  "Opening the shop…": "ਦੁਕਾਨ ਖੋਲ੍ਹੀ ਜਾ ਰਹੀ ਹੈ…",
  "Take the challenge": "ਚੈਲੇਂਜ ਲਓ",
  "Your voice is sent to Sarvam AI for processing. This is a practice game with an AI shopkeeper, and no real money is involved.": "ਤੁਹਾਡੀ ਆਵਾਜ਼ ਪ੍ਰੋਸੈਸਿੰਗ ਲਈ Sarvam AI ਨੂੰ ਭੇਜੀ ਜਾਂਦੀ ਹੈ। ਇਹ ਇੱਕ AI ਦੁਕਾਨਦਾਰ ਨਾਲ ਅਭਿਆਸ ਦੀ ਗੇਮ ਹੈ, ਅਤੇ ਇਸ ਵਿੱਚ ਕੋਈ ਅਸਲੀ ਪੈਸੇ ਸ਼ਾਮਲ ਨਹੀਂ ਹਨ।",
@@ -156,6 +157,7 @@
  "Set a New Year savings goal": "ਨਵਾਂ ਸਾਲ ਬੱਚਤ ਟੀਚਾ ਸੈੱਟ ਕਰੋ",
  "You reported saving {amount} so far": "ਤੁਸੀਂ ਹੁਣ ਤੱਕ {amount} ਦੀ ਬੱਚਤ ਦੱਸੀ ਹੈ",
  "Track what you really save, and see which tricks you fall for": "ਟਰੈਕ ਕਰੋ ਕਿ ਤੁਸੀਂ ਅਸਲ ਵਿੱਚ ਕੀ ਬਚਾਉਂਦੇ ਹੋ, ਅਤੇ ਦੇਖੋ ਕਿ ਤੁਸੀਂ ਕਿਹੜੀਆਂ ਚਾਲਾਂ ਵਿੱਚ ਫਸਦੇ ਹੋ",
+ "8 shopkeeper tricks": "8 ਦੁਕਾਨਦਾਰ ਦੀਆਂ ਟ੍ਰਿਕਸ",
  "Your voice and photos are sent to Sarvam AI for processing. This app does not store them. The shopkeepers are simulated and speak with AI-generated voices. Their limits are not market prices.": "ਤੁਹਾਡੀ ਆਵਾਜ਼ ਅਤੇ ਫੋਟੋਆਂ ਪ੍ਰੋਸੈਸਿੰਗ ਲਈ Sarvam AI ਨੂੰ ਭੇਜੀਆਂ ਜਾਂਦੀਆਂ ਹਨ। ਇਹ ਐਪ ਇਹਨਾਂ ਨੂੰ ਸਟੋਰ ਨਹੀਂ ਕਰਦੀ। ਦੁਕਾਨਦਾਰ ਸਿਮੂਲੇਟ ਕੀਤੇ ਗਏ ਹਨ ਅਤੇ AI-ਜਨਰੇਟਿਡ ਆਵਾਜ਼ਾਂ ਨਾਲ ਬੋਲਦੇ ਹਨ। ਉਹਨਾਂ ਦੀਆਂ ਲਿਮਿਟਾਂ ਮਾਰਕੀਟ ਕੀਮਤਾਂ ਨਹੀਂ ਹਨ।",
  "Can't talk right now? Play the recorded demo": "ਹੁਣੇ ਗੱਲ ਨਹੀਂ ਕਰ ਸਕਦੇ? ਰਿਕਾਰਡ ਕੀਤਾ ਡੈਮੋ ਪਲੇ ਕਰੋ",
  "Which way of bargaining works? See the Strategy Lab": "ਕੀਮਤਾਂ ਘਟਾਉਣ ਦਾ ਕਿਹੜਾ ਤਰੀਕਾ ਕੰਮ ਕਰਦਾ ਹੈ? Strategy Lab ਦੇਖੋ",
@@ -307,5 +309,5 @@
  "Above your target but within your maximum.": "ਤੁਹਾਡੀ ਟਾਰਗੇਟ ਤੋਂ ਉੱਪਰ ਪਰ ਤੁਹਾਡੀ ਵੱਧ ਤੋਂ ਵੱਧ ਲਿਮਿਟ ਦੇ ਅੰਦਰ।",
  "Within your maximum. Your call.": "ਤੁਹਾਡੀ ਵੱਧ ਤੋਂ ਵੱਧ ਲਿਮਿਟ ਦੇ ਅੰਦਰ। ਫੈਸਲਾ ਤੁਹਾਡਾ ਹੈ।",
  "Still above your maximum. Walking away is a good move.": "ਅਜੇ ਵੀ ਤੁਹਾਡੀ ਵੱਧ ਤੋਂ ਵੱਧ ਲਿਮਿਟ ਤੋਂ ਉੱਪਰ ਹੈ। ਉੱਥੋਂ ਚਲੇ ਜਾਣਾ ਇੱਕ ਵਧੀਆ ਕਦਮ ਹੈ।",
- "Bluffs caught: {n} of {all}": "ਬਲੱਫ਼ ਫੜੇ ਗਏ: {all} ਵਿੱਚੋਂ {n}"
+ "What they say, and a polite reply with your price": "ਉਹ ਕੀ ਕਹਿੰਦੇ ਹਨ, ਅਤੇ ਤੁਹਾਡੀ ਕੀਮਤ ਨਾਲ ਇੱਕ ਨਿਮਰ ਜਵਾਬ"
 }

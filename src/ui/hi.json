@@ -45,6 +45,7 @@
  "Same shopkeeper, same item, same secret lowest price.": "वही दुकानदार, वही आइटम, वही सीक्रेट सबसे कम कीमत।",
  "Price to beat": "बीट करने के लिए कीमत",
  "No deal": "कोई डील नहीं",
+ "Bluffs caught: {n} of {all}": "ब्लफ पकड़े गए: {all} में से {n}",
  "Opening the shop…": "दुकान खुल रही है…",
  "Take the challenge": "चैलेंज लें",
  "Your voice is sent to Sarvam AI for processing. This is a practice game with an AI shopkeeper, and no real money is involved.": "आपकी आवाज़ प्रोसेस करने के लिए Sarvam AI को भेजी जाती है। यह एक AI दुकानदार के साथ प्रैक्टिस गेम है, और इसमें कोई असली पैसा शामिल नहीं है।",
@@ -156,6 +157,8 @@
  "Set a New Year savings goal": "नए साल का बचत लक्ष्य बनाएँ",
  "You reported saving {amount} so far": "आपके बताए अनुसार अब तक {amount} की बचत",
  "Track what you really save, and see which tricks you fall for": "आप असल में क्या सेव करते हैं, इसे ट्रैक करें और देखें कि आप किन ट्रिक्स में फंसते हैं",
+ "8 shopkeeper tricks": "दुकानदार की 8 ट्रिक्स",
+ "What they say, and a polite reply with your price": "वे क्या कहते हैं, और आपकी कीमत के साथ एक विनम्र जवाब",
  "Your voice and photos are sent to Sarvam AI for processing. This app does not store them. The shopkeepers are simulated and speak with AI-generated voices. Their limits are not market prices.": "प्रोसेसिंग के लिए आपकी आवाज़ और फोटो Sarvam AI को भेजी जाती हैं। यह ऐप इन्हें स्टोर नहीं करता। दुकानदार सिमुलेटेड हैं और AI-जनरेटेड आवाज़ों से बात करते हैं। उनकी लिमिट्स मार्केट प्राइस नहीं हैं।",
  "Can't talk right now? Play the recorded demo": "अभी बात नहीं कर सकते? रिकॉर्ड किया हुआ डेमो प्ले करें",
  "Which way of bargaining works? See the Strategy Lab": "मोलभाव का कौन सा तरीका काम करता है? स्ट्रैटेजी लैब देखें",
@@ -306,6 +309,5 @@
  "Below your target, so you have room to move up.": "आपके टारगेट से कम है, इसलिए आपके पास ऊपर जाने की गुंजाइश है।",
  "Above your target but within your maximum.": "आपके टारगेट से ऊपर लेकिन आपके मैक्सिमम के अंदर।",
  "Within your maximum. Your call.": "आपके मैक्सिमम के अंदर। अब आप तय करें।",
- "Still above your maximum. Walking away is a good move.": "अब भी आपके मैक्सिमम से ऊपर है। बिना खरीदे निकलना अच्छा रहेगा।",
- "Bluffs caught: {n} of {all}": "ब्लफ पकड़े गए: {all} में से {n}"
+ "Still above your maximum. Walking away is a good move.": "अब भी आपके मैक्सिमम से ऊपर है। बिना खरीदे निकलना अच्छा रहेगा।"
 }

@@ -96,6 +96,10 @@ export function Landing({ initial, starting, error, onStart, onCall, onDemo, onB
         </button>
 
         <Lesson />
+        <Link href="/tricks" className="rounded-xl border-2 border-teal bg-white px-4 py-3">
+          <b className="font-display text-lg text-teal">{tr("8 shopkeeper tricks")}</b>
+          <span className="block text-sm leading-snug">{tr("What they say, and a polite reply with your price")}</span>
+        </Link>
 
         <p className="text-center text-xs text-ink/75">
           {tr("Your voice and photos are sent to Sarvam AI for processing. This app does not store them. The shopkeepers are simulated and speak with AI-generated voices. Their limits are not market prices.")}

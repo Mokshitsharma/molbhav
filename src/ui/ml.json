@@ -45,6 +45,7 @@
  "Same shopkeeper, same item, same secret lowest price.": "അതേ കടക്കാരൻ, അതേ സാധനം, അതേ രഹസ്യ കുറഞ്ഞ വില.",
  "Price to beat": "തോൽപ്പിക്കേണ്ട വില",
  "No deal": "ഡീൽ ഇല്ല",
+ "Bluffs caught: {n} of {all}": "പിടിച്ച ബ്ലഫുകൾ: {all}-ൽ {n}",
  "Opening the shop…": "കട തുറക്കുന്നു…",
  "Take the challenge": "ചലഞ്ച് ഏറ്റെടുക്കുക",
  "Your voice is sent to Sarvam AI for processing. This is a practice game with an AI shopkeeper, and no real money is involved.": "നിങ്ങളുടെ ശബ്ദം പ്രോസസ്സിംഗിനായി Sarvam AI-ലേക്ക് അയക്കുന്നു. ഇതൊരു AI കടക്കാരനുമായുള്ള പ്രാക്ടീസ് ഗെയിം ആണ്, ഇതിൽ യഥാർത്ഥ പണമിടപാട് ഇല്ല.",
@@ -156,6 +157,8 @@
  "Set a New Year savings goal": "ഒരു പുതിയ വർഷത്തെ സേവിങ്സ് ലക്ഷ്യം വെക്കൂ",
  "You reported saving {amount} so far": "ഇതുവരെ {amount} ലാഭിച്ചതായി നിങ്ങൾ റിപ്പോർട്ട് ചെയ്തു",
  "Track what you really save, and see which tricks you fall for": "നിങ്ങൾ ശരിക്കും എത്ര സേവ് ചെയ്യുന്നുണ്ടെന്ന് ട്രാക്ക് ചെയ്യൂ, ഏതൊക്കെ തന്ത്രങ്ങളിൽ നിങ്ങൾ വീഴുന്നുണ്ടെന്ന് കാണൂ",
+ "8 shopkeeper tricks": "8 കടക്കാരന്റെ തന്ത്രങ്ങൾ",
+ "What they say, and a polite reply with your price": "അവർ പറയുന്നത്, പിന്നെ വിലയെക്കുറിച്ചുള്ള നിങ്ങളുടെ മാന്യമായ മറുപടി",
  "Your voice and photos are sent to Sarvam AI for processing. This app does not store them. The shopkeepers are simulated and speak with AI-generated voices. Their limits are not market prices.": "നിങ്ങളുടെ ശബ്ദവും ഫോട്ടോകളും പ്രോസസ്സിംഗിനായി Sarvam AI-ലേക്ക് അയക്കുന്നു. ഈ app അവ സ്റ്റോർ ചെയ്യുന്നില്ല. കടക്കാർ സിമുലേറ്റ് ചെയ്തവരാണ്, അവർ AI ജനറേറ്റ് ചെയ്ത ശബ്ദങ്ങളിലാണ് സംസാരിക്കുന്നത്. അവരുടെ പരിധികൾ മാർക്കറ്റ് വിലകളല്ല.",
  "Can't talk right now? Play the recorded demo": "ഇപ്പൊ സംസാരിക്കാൻ പറ്റില്ലേ? റെക്കോർഡ് ചെയ്ത ഡെമോ പ്ലേ ചെയ്യൂ",
  "Which way of bargaining works? See the Strategy Lab": "ഏത് വിലപേശൽ രീതിയാണ് വർക്ക് ചെയ്യുന്നത്? സ്ട്രാറ്റജി ലാബ് കാണൂ",
@@ -306,6 +309,5 @@
  "Below your target, so you have room to move up.": "ഇത് നിങ്ങളുടെ ടാർഗെറ്റിന് താഴെയാണ്, അതിനാൽ നിങ്ങൾക്ക് വില കൂട്ടാൻ അവസരമുണ്ട്.",
  "Above your target but within your maximum.": "ഇത് നിങ്ങളുടെ ടാർഗെറ്റിന് മുകളിലാണെങ്കിലും പരമാവധി പരിധിക്കുള്ളിലാണ്.",
  "Within your maximum. Your call.": "പരമാവധി പരിധിക്കുള്ളിലാണ്. ഇനി നിങ്ങളുടെ തീരുമാനം.",
- "Still above your maximum. Walking away is a good move.": "ഇപ്പോഴും പരമാവധി പരിധിക്ക് മുകളിലാണ്. പിന്മാറുന്നത് ഒരു നല്ല നീക്കമാണ്.",
- "Bluffs caught: {n} of {all}": "പിടിച്ച ബ്ലഫുകൾ: {all}-ൽ {n}"
+ "Still above your maximum. Walking away is a good move.": "ഇപ്പോഴും പരമാവധി പരിധിക്ക് മുകളിലാണ്. പിന്മാറുന്നത് ഒരു നല്ല നീക്കമാണ്."
 }

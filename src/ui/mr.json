@@ -45,6 +45,7 @@
  "Same shopkeeper, same item, same secret lowest price.": "तोच दुकानदार, तीच वस्तू, आणि तीच गुप्त सर्वात कमी किंमत.",
  "Price to beat": "हरवण्यासाठी किंमत",
  "No deal": "कोणतीही डील नाही",
+ "Bluffs caught: {n} of {all}": "पकडलेले ब्लफ: {all} पैकी {n}",
  "Opening the shop…": "दुकान उघडत आहे…",
  "Take the challenge": "चॅलेंज स्वीकारा",
  "Your voice is sent to Sarvam AI for processing. This is a practice game with an AI shopkeeper, and no real money is involved.": "तुमचा आवाज प्रोसेसिंगसाठी Sarvam AI कडे पाठवला जातो. हा AI दुकानदारासोबतचा एक प्रॅक्टिस गेम आहे, आणि यात कोणतेही खरे पैसे गुंतलेले नाहीत.",
@@ -156,6 +157,8 @@
  "Set a New Year savings goal": "नवीन वर्षाचे सेव्हिंग्ज गोल सेट करा",
  "You reported saving {amount} so far": "तुम्ही आतापर्यंत {amount} बचत केल्याचे सांगितले आहे",
  "Track what you really save, and see which tricks you fall for": "तुम्ही खरोखर काय बचत करता ते ट्रॅक करा आणि तुम्ही कोणत्या ट्रिक्सला बळी पडता ते पहा",
+ "8 shopkeeper tricks": "दुकानदाराच्या 8 ट्रिक्स",
+ "What they say, and a polite reply with your price": "ते काय म्हणतात, आणि तुमच्या किमतीला नम्र उत्तर",
  "Your voice and photos are sent to Sarvam AI for processing. This app does not store them. The shopkeepers are simulated and speak with AI-generated voices. Their limits are not market prices.": "तुमचा आवाज आणि फोटो प्रोसेसिंगसाठी Sarvam AI कडे पाठवले जातात. हा ॲप ते स्टोअर करत नाही. दुकानदार सिम्युलेटेड आहेत आणि AI-जनरेटेड आवाजात बोलतात. त्यांच्या मर्यादा मार्केट प्राईस नाहीत.",
  "Can't talk right now? Play the recorded demo": "आत्ता बोलता येत नाही? रेकॉर्ड केलेले डेमो प्ले करा",
  "Which way of bargaining works? See the Strategy Lab": "घासाघीस करण्याची कोणती पद्धत काम करते? स्ट्रॅटेजी लॅब पहा",
@@ -306,6 +309,5 @@
  "Below your target, so you have room to move up.": "तुमच्या टार्गेटच्या खाली, त्यामुळे तुम्ही किंमत वाढवू शकता.",
  "Above your target but within your maximum.": "तुमच्या टार्गेटच्या वर पण जास्तीत जास्त मर्यादेत.",
  "Within your maximum. Your call.": "तुमच्या जास्तीत जास्त मर्यादेत. आता निर्णय तुमचा.",
- "Still above your maximum. Walking away is a good move.": "अजूनही तुमच्या जास्तीत जास्त मर्यादेच्या वर. निघून जाणं ही चांगली चाल आहे.",
- "Bluffs caught: {n} of {all}": "पकडलेले ब्लफ: {all} पैकी {n}"
+ "Still above your maximum. Walking away is a good move.": "अजूनही तुमच्या जास्तीत जास्त मर्यादेच्या वर. निघून जाणं ही चांगली चाल आहे."
 }

@@ -54,7 +54,7 @@ flowchart LR
 
 **Models never set a price.** The engine in `src/lib/engine` does all the arithmetic. If a reply contains another price, it is thrown away for a template.
 
-Ten Sarvam products, each doing one job:
+Eleven Sarvam products, each doing one job:
 
 | Sarvam product | Used for | Code |
 |---|---|---|
@@ -67,6 +67,7 @@ Ten Sarvam products, each doing one job:
 | Dictate | Turns one spoken sentence into the item, their price and your price | [dictate.ts](src/lib/sarvam/dictate.ts) |
 | Dubbing API (Content Studio) | Dubs the 26-second bargaining lesson from Hindi, with captions. Tamil so far | [dub-lesson.ts](scripts/dub-lesson.ts) |
 | Voice Agents | Runs the hands-free practice call. Our engine still sets every price: [how it works](docs/voice-agent.md) | [Call.tsx](src/components/Call.tsx), [call routes](src/app/api/call) |
+| Cowork | Drafted the 40 lines in the [tricks phrasebook](https://molbhav-six.vercel.app/tricks). We edited 10 of the 40. [Its original file](docs/data/shopkeeper-tricks-cowork.csv) is here too | [tricks.json](src/components/tricks.json), [Tricks.tsx](src/components/Tricks.tsx) |
 | Mayura and Sarvam Translate | Reads typed lines, and puts hints and shop advice into the buyer's language | [translate.ts](src/lib/sarvam/translate.ts) |
 
 ### Getting the price right in ten languages

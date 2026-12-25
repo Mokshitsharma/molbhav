@@ -1,0 +1,362 @@
+[
+ {
+  "name": "“This is the final price”",
+  "rows": [
+   {
+    "where": "Shirt at a clothes shop",
+    "they": "भैया, ये मेरा final price है, इससे कम नहीं होगा।",
+    "you": "समझ गया, पर मेरा budget {offer} तक है। इतने में हो सके तो बताइए।",
+    "theyEn": "This is my final price, it cannot go any lower.",
+    "youEn": "I understand, but my budget is up to {offer}. Let me know if that works.",
+    "why": "Calling a price final makes the buyer feel the deal is closed, so many stop asking."
+   },
+   {
+    "where": "Tomatoes at the vegetable market",
+    "they": "भाई साहब, ये rate final है, मंडी का भाव है।",
+    "you": "ठीक है भाई साहब, मैं {offer} दे सकता हूँ। आपको ठीक लगे तो दीजिए।",
+    "theyEn": "The rate is final, this is the market price.",
+    "youEn": "Alright, I can pay {offer}. Please give them if that works for you.",
+    "why": "A final rate sounds firm, so the buyer assumes there is no room to negotiate."
+   },
+   {
+    "where": "Auto ride to the railway station",
+    "they": "भैया, मेरा rate final है, कम नहीं करूँगा।",
+    "you": "चलिए, मैं {offer} दे सकता हूँ। आपको मंज़ूर हो तो चलिए।",
+    "theyEn": "My fare is final, I will not go lower.",
+    "youEn": "Alright, I can pay {offer}. Let us go if that works for you.",
+    "why": "A firm final rate makes the fare feel official and hard to question."
+   },
+   {
+    "where": "Phone screen repair at a repair shop",
+    "they": "भैया, screen का final price यही है, इससे कम नहीं।",
+    "you": "समझ गया, पर मैं {offer} तक ही दे सकता हूँ। इतने में होगा?",
+    "theyEn": "This is the final price for the screen, it cannot go lower.",
+    "youEn": "I understand, but I can only pay up to {offer}. Will that work?",
+    "why": "A final price sounds like a rule, so the buyer stops testing it."
+   },
+   {
+    "where": "Wooden chair at a furniture shop",
+    "they": "भाई, ये final price है, दुकान का fixed rate है।",
+    "you": "ठीक है, मेरा budget {offer} है। हो सके तो बताइए, वरना धन्यवाद।",
+    "theyEn": "This is the final price, it is the shop's fixed rate.",
+    "youEn": "Alright, my budget is {offer}. Tell me if that is possible, otherwise thank you.",
+    "why": "When the seller sounds settled, the buyer often accepts the quoted price."
+   }
+  ]
+ },
+ {
+  "name": "“Hurry, last piece”",
+  "rows": [
+   {
+    "where": "Winter jacket at a clothes shop",
+    "they": "जल्दी कीजिए, ये last piece है, कोई और ले जाएगा।",
+    "you": "ठीक है, आप बेचिए। मुझे {offer} में चाहिए, तो बताइए।",
+    "theyEn": "Hurry, this is the last piece, someone else will take it.",
+    "youEn": "That is fine, you may sell it. Tell me if you can do {offer}.",
+    "why": "Fear of losing the item makes the buyer pay before thinking about the price."
+   },
+   {
+    "where": "Green peas at the vegetable market",
+    "they": "जल्दी लीजिए, मंडी बंद होने वाली है, rate बढ़ जाएगा।",
+    "you": "कोई जल्दी नहीं, मैं {offer} पर ले लूँगा। आपकी मर्ज़ी हो तो दीजिए।",
+    "theyEn": "Take them quickly, the market is about to close and the rate will rise.",
+    "youEn": "No hurry, I will take them at {offer}. Give them if you wish.",
+    "why": "A closing market makes the buyer hurry and skip the bargaining."
+   },
+   {
+    "where": "Auto ride in the evening rush",
+    "they": "जल्दी बताइए, वरना मैं आगे चलता हूँ।",
+    "you": "थोड़ा wait कीजिए, मैं {offer} दूँगा, चलिए?",
+    "theyEn": "Tell me quickly, otherwise I will move on.",
+    "youEn": "Please wait a little, I will pay {offer}, shall we go?",
+    "why": "A threat to leave makes the buyer rush the deal."
+   },
+   {
+    "where": "Phone battery replacement at a repair shop",
+    "they": "जल्दी बताइए, मेरे पास काम है, आपका phone बाद में देखूँगा।",
+    "you": "कोई problem नहीं, मैं wait कर सकता हूँ। {offer} में repair होगा?",
+    "theyEn": "Tell me fast, I have work, I will look at your phone later.",
+    "youEn": "No problem, I can wait. Can you repair it for {offer}?",
+    "why": "A busy seller makes the buyer feel lucky to be served at all."
+   },
+   {
+    "where": "Table fan at an appliance shop",
+    "they": "जल्दी कीजिए, sale आज ही है, कल rate बढ़ जाएगा।",
+    "you": "ठीक है, आज ही decide करूँगा। {offer} में दे सकते हैं?",
+    "theyEn": "Hurry, the sale is only today, the rate will rise tomorrow.",
+    "youEn": "Alright, I will decide today. Can you give it for {offer}?",
+    "why": "A sale ending today makes the buyer fear a higher price tomorrow."
+   }
+  ]
+ },
+ {
+  "name": "“I am losing money”",
+  "rows": [
+   {
+    "where": "Saree at a clothes shop",
+    "they": "भाई, इसमें तो मेरा loss हो जाएगा, कुछ नहीं बचेगा।",
+    "you": "समझता हूँ, पर मैं {offer} से ज़्यादा नहीं दे सकता। नुकसान हो तो मत बेचिए।",
+    "theyEn": "I will make a loss on this, nothing will be left for me.",
+    "youEn": "I understand, but I cannot pay more than {offer}. Please do not sell at a loss.",
+    "why": "Guilt about the seller's loss makes the buyer soften and pay more."
+   },
+   {
+    "where": "Potatoes at the vegetable market",
+    "they": "भाई, इस rate में तो मेरा loss है, बारिश में माल खराब भी हुआ।",
+    "you": "समझ गया, आप मेहनत करते हैं। मैं {offer} दे सकता हूँ, आपकी मर्ज़ी।",
+    "theyEn": "At this rate I am at a loss, and the rain spoiled my stock too.",
+    "youEn": "I understand, you work hard. I can pay {offer}, as you wish.",
+    "why": "A sad story about loss makes the buyer feel mean for asking for less."
+   },
+   {
+    "where": "Auto ride in the rain",
+    "they": "भैया, इतने में तो petrol का खर्च भी नहीं निकलेगा, loss हो जाएगा।",
+    "you": "समझता हूँ भैया, पर मैं {offer} ही दे सकता हूँ। आप तय करें।",
+    "theyEn": "At that fare even the petrol cost will not be covered, I will make a loss.",
+    "youEn": "I understand, but I can only pay {offer}. You decide.",
+    "why": "Sympathy for the driver makes the buyer forget to question the fare."
+   },
+   {
+    "where": "Phone charging port repair at a repair shop",
+    "they": "भाई, इस rate में तो मेरी labour भी नहीं निकलेगी, loss है।",
+    "you": "ठीक है, मुझे {offer} तक ही afford होगा। आप देख लीजिए।",
+    "theyEn": "At this rate even my labour cost will not be covered, it is a loss.",
+    "youEn": "Alright, I can only afford up to {offer}. Please see what you can do.",
+    "why": "Talking about labour cost makes the buyer feel the price is already low."
+   },
+   {
+    "where": "Sofa at a furniture shop",
+    "they": "भाई, इस sofa में मेरा पैसा भी नहीं निकलेगा, loss पर बेच रहा हूँ।",
+    "you": "समझता हूँ, पर मेरा budget {offer} है। न हो सके तो कोई बात नहीं।",
+    "theyEn": "I will not even recover my money on this sofa, I am selling at a loss.",
+    "youEn": "I understand, but my budget is {offer}. No problem if that does not work.",
+    "why": "A loss story turns a price talk into a kindness test."
+   }
+  ]
+ },
+ {
+  "name": "“It is for your family”",
+  "rows": [
+   {
+    "where": "Child's school uniform at a clothes shop",
+    "they": "भाई, family के लिए ले रहे हैं तो quality लीजिए, मोलभाव मत कीजिए।",
+    "you": "family के लिए ही सही, मेरा budget {offer} है। इतने में देंगे?",
+    "theyEn": "You are buying for family, so take good quality and do not bargain.",
+    "youEn": "It is for family, but my budget is {offer}. Will you give it for that?",
+    "why": "Family talk makes bargaining feel stingy, so the buyer pays to seem caring."
+   },
+   {
+    "where": "Fresh greens for the family at the vegetable market",
+    "they": "बच्चों के लिए ले रहे हैं, तो अच्छी सब्ज़ी लीजिए, मोलभाव क्यों करते हैं?",
+    "you": "बच्चों के लिए ही ले रहा हूँ, इसलिए {offer} में चाहिए।",
+    "theyEn": "You are buying for the children, so take good vegetables, why bargain?",
+    "youEn": "I am buying for the children, that is why I want them at {offer}.",
+    "why": "Mentioning children makes the buyer focus on quality and forget the price."
+   },
+   {
+    "where": "Auto ride with a child to school",
+    "they": "घर में बच्चे होंगे, जल्दी पहुँचना होगा, तो भाड़ा ठीक दीजिए।",
+    "you": "जी, मुझे जल्दी पहुँचना है, पर मैं {offer} ही दे सकता हूँ।",
+    "theyEn": "You have a child at home and need to reach fast, so pay a fair fare.",
+    "youEn": "Yes, I need to reach quickly, but I can only pay {offer}.",
+    "why": "A child in the talk makes the buyer feel cheap for haggling."
+   },
+   {
+    "where": "Repairing a family member's phone",
+    "they": "घर वालों का phone है ना, तो अच्छी battery लगवाइए, मोलभाव मत कीजिए।",
+    "you": "हाँ, इसीलिए अच्छी repair चाहिए। {offer} में होगा?",
+    "theyEn": "It is a family member's phone, so fit a good battery and do not bargain.",
+    "youEn": "Yes, that is why I want a good repair. Can you do it for {offer}?",
+    "why": "Buying for someone you love makes you want to look generous."
+   },
+   {
+    "where": "Mixer grinder at an appliance shop",
+    "they": "घर के लिए ले रहे हैं, तो भरोसे का सामान लीजिए, मोलभाव मत कीजिए।",
+    "you": "घर के लिए ही ले रहा हूँ, इसलिए {offer} में चाहिए।",
+    "theyEn": "You are buying for the home, so take something reliable and do not bargain.",
+    "youEn": "I am buying for the home, that is why I want it at {offer}.",
+    "why": "Family needs make the buyer think less about cost and more about care."
+   }
+  ]
+ },
+ {
+  "name": "“Look at this quality”",
+  "rows": [
+   {
+    "where": "Cotton kurta at a clothes shop",
+    "they": "भाई, ये cotton export quality है, ऐसा कहीं नहीं मिलेगा।",
+    "you": "quality अच्छी है, मैं मानता हूँ। फिर भी मेरा budget {offer} है।",
+    "theyEn": "This cotton is export quality, you will not find it anywhere else.",
+    "youEn": "The quality is good, I agree. Still my budget is {offer}.",
+    "why": "Praise for the cloth makes the buyer value it more than the price."
+   },
+   {
+    "where": "Brinjal at the vegetable market",
+    "they": "देखिए ये बैंगन, बिल्कुल fresh हैं, बाज़ार में ऐसे नहीं मिलते।",
+    "you": "हाँ, fresh हैं। मैं {offer} में ले लूँगा, चलेगा?",
+    "theyEn": "Look at these brinjals, they are very fresh, you will not get such ones in the market.",
+    "youEn": "Yes, they are fresh. I will take them at {offer}, is that fine?",
+    "why": "Freshness talk makes the buyer focus on quality and accept the rate."
+   },
+   {
+    "where": "Auto ride in a new auto",
+    "they": "भैया, मेरी गाड़ी बिल्कुल clean और नई है, आराम से पहुँचाऊँगा।",
+    "you": "गाड़ी अच्छी है, मैं {offer} दूँगा, चलिए।",
+    "theyEn": "My auto is very clean and new, I will drop you comfortably.",
+    "youEn": "The auto is nice, I will pay {offer}, let us go.",
+    "why": "Praising the vehicle makes the ride feel safer and worth the fare."
+   },
+   {
+    "where": "Phone display replacement at a repair shop",
+    "they": "भाई, हमारा काम सबसे अच्छा है, original screen लगाते हैं, भरोसा कीजिए।",
+    "you": "भरोसा है, तभी आपके पास आया हूँ। {offer} में होगा?",
+    "theyEn": "Our work is the best, we fit original screens, trust us.",
+    "youEn": "I do trust you, that is why I came to you. Can you do it for {offer}?",
+    "why": "Talk of skill makes a cheaper repair feel risky."
+   },
+   {
+    "where": "Dining table at a furniture shop",
+    "they": "भाई, ये solid wood है, सालों चलेगा, quality का कोई compare नहीं।",
+    "you": "quality अच्छी लग रही है, पर मेरा budget {offer} है।",
+    "theyEn": "This is solid wood, it will last for years, no comparison for the quality.",
+    "youEn": "The quality looks good, but my budget is {offer}.",
+    "why": "Quality praise makes the buyer doubt their own price estimate."
+   }
+  ]
+ },
+ {
+  "name": "“Others charge more”",
+  "rows": [
+   {
+    "where": "Jeans at a clothes shop",
+    "they": "भाई, बाहर दुकानों पर इससे ज़्यादा दाम है, मैं तो कम ले रहा हूँ।",
+    "you": "हो सकता है, पर मैं {offer} ही दे सकता हूँ। आप देख लीजिए।",
+    "theyEn": "Other shops charge more than this, I am taking less.",
+    "youEn": "Maybe, but I can only pay {offer}. Please see if that works.",
+    "why": "A higher price elsewhere makes the current price feel like a win."
+   },
+   {
+    "where": "Onions at the vegetable market",
+    "they": "बाहर मार्केट में इससे ज़्यादा rate है, मेरे पास आप सस्ते में ले रहे हैं।",
+    "you": "ठीक है भाई, पर मैं {offer} ही दे सकता हूँ।",
+    "theyEn": "The rate is higher in the outside market, here you are getting it cheap.",
+    "youEn": "Alright, but I can only pay {offer}.",
+    "why": "Market comparison makes the buyer feel lucky to get a lower rate."
+   },
+   {
+    "where": "Auto ride to the bus stand",
+    "they": "भैया, बाकी auto वाले इससे ज़्यादा लेते हैं, मैं कम ले रहा हूँ।",
+    "you": "समझ गया, पर मैं {offer} ही दे सकता हूँ। चलें?",
+    "theyEn": "Other auto drivers charge more than this, I am taking less.",
+    "youEn": "I understand, but I can only pay {offer}. Shall we go?",
+    "why": "Claiming other drivers charge more makes the fare seem fair."
+   },
+   {
+    "where": "Phone speaker repair at a repair shop",
+    "they": "भाई, बाहर की दुकानें इससे ज़्यादा charge करती हैं, मैं कम में कर रहा हूँ।",
+    "you": "अच्छा है, पर मेरा budget {offer} है। इतने में होगा?",
+    "theyEn": "Other shops charge more than this, I am doing it for less.",
+    "youEn": "That is good, but my budget is {offer}. Will that work?",
+    "why": "A comparison with other shops makes the buyer stop checking prices."
+   },
+   {
+    "where": "Washing machine at an appliance shop",
+    "they": "भाई, showroom में इससे ज़्यादा price है, यहाँ आपको कम में मिलेगा।",
+    "you": "ठीक है, पर मैं {offer} ही दे सकता हूँ।",
+    "theyEn": "The showroom price is higher, here you will get it for less.",
+    "youEn": "Alright, but I can only pay {offer}.",
+    "why": "A showroom comparison makes the shop price feel like a discount."
+   }
+  ]
+ },
+ {
+  "name": "“That charge is extra”",
+  "rows": [
+   {
+    "where": "Stitching charge on a kurta at a clothes shop",
+    "they": "भाई, price तो ये है, पर stitching का charge अलग लगेगा।",
+    "you": "ठीक है, तो stitching सहित total {offer} में हो जाए तो ले लूँ।",
+    "theyEn": "This is the price, but the stitching charge will be extra.",
+    "youEn": "Alright, I will take it if the total with stitching comes to {offer}.",
+    "why": "A small extra charge at the end is easier to accept than a higher price at the start."
+   },
+   {
+    "where": "Packing charge on vegetables at the market",
+    "they": "भाई, rate ठीक है, पर poly bag और packing का charge अलग है।",
+    "you": "कोई बात नहीं, packing सहित मैं {offer} दूँगा।",
+    "theyEn": "The rate is fine, but the poly bag and packing charge is separate.",
+    "youEn": "No problem, I will pay {offer} including packing.",
+    "why": "Packing charges sound like real costs, so the buyer rarely questions them."
+   },
+   {
+    "where": "Toll charge on an auto ride",
+    "they": "भैया, रास्ते में toll का extra charge लगेगा।",
+    "you": "चलिए, toll सहित कुल {offer} दूँगा। ठीक है?",
+    "theyEn": "There will be an extra toll charge on the way.",
+    "youEn": "Alright, I will pay {offer} in total, including toll. Is that fine?",
+    "why": "A toll charge sounds official and hard to argue with."
+   },
+   {
+    "where": "Delivery charge on a bed at a furniture shop",
+    "they": "भाई, bed का price तो ये है, पर delivery का charge अलग है।",
+    "you": "ठीक है, delivery सहित {offer} में हो जाए तो ले लूँ।",
+    "theyEn": "This is the price of the bed, but the delivery charge is separate.",
+    "youEn": "Alright, I will take it if {offer} includes delivery.",
+    "why": "Delivery charges feel separate from the price, so the buyer pays without checking."
+   },
+   {
+    "where": "Installation charge on a cooler at an appliance shop",
+    "they": "भाई, cooler का price ये है, पर installation और stabilizer अलग से लगेगा।",
+    "you": "समझ गया, installation सहित total {offer} में होगा?",
+    "theyEn": "This is the cooler's price, but installation and stabilizer will be extra.",
+    "youEn": "I understand, will the total with installation be {offer}?",
+    "why": "Installation charges arrive late, when the buyer already wants the item."
+   }
+  ]
+ },
+ {
+  "name": "“No bargaining here”",
+  "rows": [
+   {
+    "where": "T-shirt at a fixed-price clothes shop",
+    "they": "भाई, हमारी दुकान में fixed price है, bargaining नहीं होती।",
+    "you": "समझ गया, फिर भी मेरा budget {offer} है। इतने में दे सकते हैं?",
+    "theyEn": "Our shop has fixed prices, there is no bargaining.",
+    "youEn": "I understand, still my budget is {offer}. Can you give it for that?",
+    "why": "A no-bargaining rule makes the buyer feel the price is already fair."
+   },
+   {
+    "where": "Carrots at the vegetable market",
+    "they": "भाई, मेरे यहाँ मोलभाव नहीं होता, जो rate बोला वही।",
+    "you": "ठीक है, मैं {offer} दे सकता हूँ। आपको ठीक लगे तो दे दीजिए।",
+    "theyEn": "At my stall we do not bargain, the rate I say is the rate.",
+    "youEn": "Alright, I can pay {offer}. Please give them if that works for you.",
+    "why": "A fixed-rate claim makes haggling feel pointless."
+   },
+   {
+    "where": "Auto ride to the market",
+    "they": "भैया, मेरा rate fixed है, कोई bargaining नहीं।",
+    "you": "समझ गया, पर मैं {offer} ही दे सकता हूँ। आप चलेंगे?",
+    "theyEn": "My rate is fixed, there is no bargaining.",
+    "youEn": "I understand, but I can only pay {offer}. Will you come?",
+    "why": "A fixed fare sounds like a rule, so the buyer stops pushing."
+   },
+   {
+    "where": "Phone camera repair at a repair shop",
+    "they": "भाई, हम fixed rate पर काम करते हैं, मोलभाव नहीं होता।",
+    "you": "ठीक है, मेरा budget {offer} है। इतने में repair हो सके तो बताइए।",
+    "theyEn": "We work at fixed rates, there is no bargaining here.",
+    "youEn": "Alright, my budget is {offer}. Tell me if the repair is possible for that.",
+    "why": "A fixed-rate shop makes the buyer think the price is honest."
+   },
+   {
+    "where": "Study table at a furniture shop",
+    "they": "भाई, यहाँ price fixed है, कोई discount नहीं मिलता।",
+    "you": "समझ गया, पर मेरा budget {offer} तक है। इतने में होगा?",
+    "theyEn": "The price is fixed here, no discount is given.",
+    "youEn": "I understand, but my budget is up to {offer}. Will that work?",
+    "why": "A firm policy makes the buyer feel asking for less would be rude."
+   }
+  ]
+ }
+]

@@ -45,6 +45,7 @@
  "Same shopkeeper, same item, same secret lowest price.": "একই দোকানদার, একই জিনিস, একই গোপন সর্বনিম্ন দাম।",
  "Price to beat": "চ্যালেঞ্জ করার মতো দাম",
  "No deal": "কোনো চুক্তি হয়নি",
+ "Bluffs caught: {n} of {all}": "ধরা পড়া ব্লাফ: {all}টির মধ্যে {n}টি",
  "Opening the shop…": "দোকান খুলছি…",
  "Take the challenge": "চ্যালেঞ্জটি গ্রহণ করুন",
  "Your voice is sent to Sarvam AI for processing. This is a practice game with an AI shopkeeper, and no real money is involved.": "আপনার ভয়েস প্রসেসিংয়ের জন্য Sarvam AI-তে পাঠানো হচ্ছে। এটি একটি AI দোকানদারের সাথে প্র্যাকটিস গেম, এখানে কোনো আসল টাকা জড়িত নেই।",
@@ -156,6 +157,7 @@
  "Set a New Year savings goal": "নতুন বছরের সঞ্চয়ের লক্ষ্য নির্ধারণ করুন",
  "You reported saving {amount} so far": "আপনি এখন পর্যন্ত {amount} সেভ করেছেন বলে জানিয়েছেন",
  "Track what you really save, and see which tricks you fall for": "আপনি আসলে কত সঞ্চয় করেন তা ট্র্যাক করুন, এবং দেখুন কোন ফাঁদে আপনি পা দেন",
+ "What they say, and a polite reply with your price": "তারা কী বলে, আর আপনার দামের সাথে একটা ভদ্র উত্তর",
  "Your voice and photos are sent to Sarvam AI for processing. This app does not store them. The shopkeepers are simulated and speak with AI-generated voices. Their limits are not market prices.": "প্রসেসিংয়ের জন্য আপনার ভয়েস এবং ছবি Sarvam AI-তে পাঠানো হয়। এই অ্যাপ সেগুলোকে সংরক্ষণ করে না। দোকানদাররা সিমুলেটেড এবং এআই-জেনারেটেড ভয়েসে কথা বলে। তাদের লিমিটগুলো বাজারের দাম নয়।",
  "Can't talk right now? Play the recorded demo": "এখন কথা বলতে পারবেন না? রেকর্ড করা ডেমোটি প্লে করুন",
  "Which way of bargaining works? See the Strategy Lab": "দরদাম করার কোন উপায় কাজ করে? স্ট্র্যাটেজি ল্যাব দেখুন",
@@ -307,5 +309,5 @@
  "Above your target but within your maximum.": "আপনার লক্ষ্যের ওপরে কিন্তু সর্বোচ্চ সীমার মধ্যে।",
  "Within your maximum. Your call.": "আপনার সর্বোচ্চ সীমার মধ্যে। সিদ্ধান্ত আপনার।",
  "Still above your maximum. Walking away is a good move.": "এখনো আপনার সর্বোচ্চ সীমার ওপরে। চলে যাওয়া একটি ভালো পদক্ষেপ।",
- "Bluffs caught: {n} of {all}": "ধরা পড়া ব্লাফ: {all}টির মধ্যে {n}টি"
+ "8 shopkeeper tricks": "দোকানদারের 8টি কৌশল"
 }

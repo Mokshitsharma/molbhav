@@ -45,6 +45,7 @@
  "Same shopkeeper, same item, same secret lowest price.": "ಅದೇ ಅಂಗಡಿಯವನು, ಅದೇ ವಸ್ತು, ಅದೇ ರಹಸ್ಯ ಅತಿ ಕಡಿಮೆ ಬೆಲೆ.",
  "Price to beat": "ಸೋಲಿಸಬೇಕಾದ ಬೆಲೆ",
  "No deal": "ಯಾವುದೇ ಡೀಲ್ ಇಲ್ಲ",
+ "Bluffs caught: {n} of {all}": "ಹಿಡಿದ ಬ್ಲಫ್‌ಗಳು: {all} ರಲ್ಲಿ {n}",
  "Opening the shop…": "ಅಂಗಡಿ ತೆರೆಯುತ್ತಿದೆ...",
  "Take the challenge": "ಚಾಲೆಂಜ್ ತೆಗೆದುಕೊಳ್ಳಿ",
  "Your voice is sent to Sarvam AI for processing. This is a practice game with an AI shopkeeper, and no real money is involved.": "ನಿಮ್ಮ ಧ್ವನಿಯನ್ನು ಪ್ರೊಸೆಸಿಂಗ್‌ಗಾಗಿ Sarvam AI ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. ಇದು AI ಅಂಗಡಿಯವನೊಂದಿಗಿನ ಪ್ರಾಕ್ಟೀಸ್ ಗೇಮ್ ಆಗಿದೆ, ಮತ್ತು ಇದರಲ್ಲಿ ಯಾವುದೇ ನೈಜ ಹಣ ಇರುವುದಿಲ್ಲ.",
@@ -156,6 +157,8 @@
  "Set a New Year savings goal": "ಹೊಸ ವರ್ಷದ ಉಳಿತಾಯ ಗುರಿಯನ್ನು ಹೊಂದಿಸಿ",
  "You reported saving {amount} so far": "ನೀವು ಇಲ್ಲಿಯವರೆಗೆ {amount} ಉಳಿಸಿದ್ದೀರಿ ಎಂದು ವರದಿ ಮಾಡಿದ್ದೀರಿ",
  "Track what you really save, and see which tricks you fall for": "ನೀವು ನಿಜವಾಗಿಯೂ ಎಷ್ಟು ಉಳಿಸುತ್ತೀರಿ ಎಂಬುದನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ, ಮತ್ತು ನೀವು ಯಾವ ತಂತ್ರಗಳಿಗೆ ಬಲಿಯಾಗುತ್ತೀರಿ ಎಂಬುದನ್ನು ನೋಡಿ",
+ "8 shopkeeper tricks": "8 ಅಂಗಡಿಯವರ ಟ್ರಿಕ್ಸ್",
+ "What they say, and a polite reply with your price": "ಅವರು ಹೇಳುವುದು, ಮತ್ತು ನಿಮ್ಮ ಬೆಲೆಯೊಂದಿಗೆ ಒಂದು ಸಭ್ಯವಾದ ಉತ್ತರ",
  "Your voice and photos are sent to Sarvam AI for processing. This app does not store them. The shopkeepers are simulated and speak with AI-generated voices. Their limits are not market prices.": "ನಿಮ್ಮ ಧ್ವನಿ ಮತ್ತು ಫೋಟೋಗಳನ್ನು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಲು Sarvam AI ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. ಈ app ಅವುಗಳನ್ನು ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ. ಅಂಗಡಿಯವರು ಸಿಮ್ಯುಲೇಟ್ ಆಗಿದ್ದಾರೆ ಮತ್ತು AI-ರಚಿತ ಧ್ವನಿಗಳೊಂದಿಗೆ ಮಾತನಾಡುತ್ತಾರೆ. ಅವರ ಮಿತಿಗಳು ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗಳಲ್ಲ.",
  "Can't talk right now? Play the recorded demo": "ಈಗ ಮಾತನಾಡಲು ಸಾಧ್ಯವಿಲ್ಲವೇ? ರೆಕಾರ್ಡ್ ಮಾಡಿದ ಡೆಮೊ ಪ್ಲೇ ಮಾಡಿ",
  "Which way of bargaining works? See the Strategy Lab": "ಯಾವ ಚೌಕಾಸಿ ವಿಧಾನ ಕೆಲಸ ಮಾಡುತ್ತದೆ? Strategy Lab ನೋಡಿ",
@@ -306,6 +309,5 @@
  "Below your target, so you have room to move up.": "ನಿಮ್ಮ ಟಾರ್ಗೆಟ್‌ಗಿಂತ ಕಡಿಮೆಯಾಗಿದೆ, ಹಾಗಾಗಿ ನೀವು ಬೆಲೆಯನ್ನು ಸ್ವಲ್ಪ ಹೆಚ್ಚಿಸಬಹುದು.",
  "Above your target but within your maximum.": "ನಿಮ್ಮ ಟಾರ್ಗೆಟ್‌ಗಿಂತ ಹೆಚ್ಚಾಗಿದೆ ಆದರೆ ನಿಮ್ಮ ಗರಿಷ್ಠ ಮಿತಿಯಲ್ಲಿದೆ.",
  "Within your maximum. Your call.": "ನಿಮ್ಮ ಗರಿಷ್ಠ ಮಿತಿಯಲ್ಲಿದೆ. ಇದು ನಿಮ್ಮ ನಿರ್ಧಾರ.",
- "Still above your maximum. Walking away is a good move.": "ಇನ್ನೂ ನಿಮ್ಮ ಗರಿಷ್ಠ ಮಿತಿಗಿಂತ ಹೆಚ್ಚಾಗಿದೆ. ಅಲ್ಲಿಂದ ಹೊರಡುವುದು ಒಳ್ಳೆಯ ನಿರ್ಧಾರ.",
- "Bluffs caught: {n} of {all}": "ಹಿಡಿದ ಬ್ಲಫ್‌ಗಳು: {all} ರಲ್ಲಿ {n}"
+ "Still above your maximum. Walking away is a good move.": "ಇನ್ನೂ ನಿಮ್ಮ ಗರಿಷ್ಠ ಮಿತಿಗಿಂತ ಹೆಚ್ಚಾಗಿದೆ. ಅಲ್ಲಿಂದ ಹೊರಡುವುದು ಒಳ್ಳೆಯ ನಿರ್ಧಾರ."
 }
