@@ -13,6 +13,7 @@
     "lab": "tsx evals/strategy-lab.ts",
     "eval:bluff": "tsx --conditions=react-server --env-file=.env.local evals/prism-test.ts",
     "eval": "tsx --conditions=react-server --env-file=.env.local evals/run.ts",
+    "load": "tsx scripts/load-test.ts",
     "smoke": "tsx --conditions=react-server --env-file=.env.local scripts/smoke.ts"
   },
   "dependencies": {

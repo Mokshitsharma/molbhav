@@ -17,7 +17,7 @@ export interface EarlyStart {
 
 const MAX_MS = 25_000; // Saaras REST takes up to 30 s.
 const PAUSE_MS = 1_500; // Silence after speech that always ends the turn.
-const EARLY_MS = 450; // Silence after which the reply is started, just in case.
+const EARLY_MS = 350; // Silence after which the reply is started, just in case.
 const SETTLED_MS = 900; // Silence that ends the turn if the sentence sounded finished.
 const MAX_EARLY = 3; // Early starts per turn, to cap the cost of long hesitations.
 const NOTHING_MS = 7_000; // Give up if nobody speaks.

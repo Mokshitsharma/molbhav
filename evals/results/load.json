@@ -1,0 +1,64 @@
+{
+ "ranAt": "2026-12-25T05:53:58.527Z",
+ "cpu": "Intel(R) Core(TM) i5-7300U CPU @ 2.60GHz",
+ "cores": 4,
+ "note": "One server process on a laptop that also ran the test clients. Sarvam replaced by a local stand-in. Time is from sending a clip to the first byte of the reply audio.",
+ "gapMs": 8000,
+ "rows": [
+  {
+   "users": 50,
+   "turns": 59,
+   "p50": 432,
+   "p95": 544,
+   "p99": 691,
+   "fallbacks": 0,
+   "errors": {}
+  },
+  {
+   "users": 100,
+   "turns": 114,
+   "p50": 450,
+   "p95": 581,
+   "p99": 790,
+   "fallbacks": 0,
+   "errors": {}
+  },
+  {
+   "users": 250,
+   "turns": 276,
+   "p50": 514,
+   "p95": 748,
+   "p99": 814,
+   "fallbacks": 0,
+   "errors": {}
+  },
+  {
+   "users": 400,
+   "turns": 443,
+   "p50": 554,
+   "p95": 796,
+   "p99": 858,
+   "fallbacks": 0,
+   "errors": {}
+  },
+  {
+   "users": 400,
+   "turns": 431,
+   "p50": 617,
+   "p95": 785,
+   "p99": 844,
+   "fallbacks": 0,
+   "errors": {}
+  }
+ ],
+ "outage": {
+  "users": 200,
+  "turns": 233,
+  "p50": 22,
+  "p95": 55,
+  "p99": 110,
+  "fallbacks": 233,
+  "errors": {},
+  "callsToSarvam": 1
+ }
+}
