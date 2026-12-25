@@ -36,21 +36,56 @@ export const OUTAGE = new Set(["no_credits", "not_configured", "busy", "upstream
 export const errorText = (code: string) => ERRORS[code] ?? "Something went wrong. Try again, or type below.";
 export const codeOf = (e: unknown) => (typeof e === "string" ? e : "network");
 
-const TRY_MS = 8_000;
+/** The server answers a turn in under a second, so this long means a dead connection. */
+const RESCUE_MS = 2_500;
+const GIVE_UP_MS = 20_000;
 
 /**
- * A stuck connection is dropped after 8 s and tried once more. Safe to repeat:
- * the same token always gives the same negotiation state.
+ * When a phone changes network, requests can hang on the old connection. After
+ * 2.5 s, or at once if the first try fails, a second try races it. Leaving out
+ * credentials makes the browser use a separate connection; the app has no cookies.
+ * Safe to repeat: the same token always gives the same negotiation state.
  */
-export async function post<T>(path: string, body: () => BodyInit, signal?: AbortSignal, retry = true): Promise<T> {
-  const timeout = AbortSignal.timeout(retry ? TRY_MS : 20_000);
-  let res: Response;
-  try {
-    res = await fetch(path, { method: "POST", body: body(), signal: signal ? AbortSignal.any([signal, timeout]) : timeout });
-  } catch {
-    if (retry && !signal?.aborted) return post(path, body, signal, false);
-    throw "network";
-  }
+export function request(path: string, init: () => RequestInit, signal?: AbortSignal, rescue = true): Promise<Response> {
+  return new Promise((resolve, reject) => {
+    const limits = [AbortSignal.timeout(GIVE_UP_MS), ...(signal ? [signal] : [])];
+    let running = 0;
+    let rescued = !rescue;
+    const attempt = (credentials: RequestCredentials) => {
+      running++;
+      const mine = new AbortController();
+      losers.push(mine);
+      fetch(path, { ...init(), credentials, signal: AbortSignal.any([mine.signal, ...limits]) }).then(
+        (res) => {
+          clearTimeout(timer);
+          rescued = true;
+          losers.forEach((c) => c !== mine && c.abort());
+          resolve(res);
+        },
+        () => {
+          running--;
+          if (!rescued && !signal?.aborted) second();
+          else if (running === 0) {
+            clearTimeout(timer);
+            reject(new Error("network"));
+          }
+        },
+      );
+    };
+    const second = () => {
+      clearTimeout(timer);
+      if (rescued) return;
+      rescued = true;
+      attempt("omit");
+    };
+    const losers: AbortController[] = [];
+    const timer = setTimeout(second, RESCUE_MS);
+    attempt("same-origin");
+  });
+}
+
+export async function post<T>(path: string, body: () => BodyInit, signal?: AbortSignal, rescue = true): Promise<T> {
+  const res = await request(path, () => ({ method: "POST", body: body() }), signal, rescue).catch(() => { throw "network"; });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw data.error ?? "upstream";
   return data as T;

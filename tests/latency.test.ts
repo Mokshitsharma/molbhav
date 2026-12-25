@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { post } from "@/lib/client/api";
 import { soundsFinished } from "@/lib/client/endpoint";
 import { guard, hedge, Overloaded } from "@/lib/server/guard";
 
@@ -84,5 +85,46 @@ describe("hedged request", () => {
     await vi.advanceTimersByTimeAsync(1100);
     expect(await p).toBe("fast");
     expect(signals[0].aborted).toBe(true);
+  });
+});
+
+describe("a dead connection", () => {
+  beforeEach(() => void vi.useFakeTimers());
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
+  const hang = (init: RequestInit) => new Promise<Response>((_, no) => init.signal!.addEventListener("abort", () => no(new Error("aborted"))));
+  const stub = (...answers: ((init: RequestInit) => Promise<Response>)[]) => {
+    const f = vi.fn((_: string, init: RequestInit) => answers[f.mock.calls.length - 1](init));
+    vi.stubGlobal("fetch", f);
+    return f;
+  };
+  const ok = async () => Response.json({ a: 1 });
+
+  it("is raced by a second try on a separate connection after 2.5 s", async () => {
+    const f = stub(hang, ok);
+    const p = post("/x", () => "b");
+    await vi.advanceTimersByTimeAsync(2_400);
+    expect(f).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(200);
+    expect(await p).toEqual({ a: 1 });
+    expect(f.mock.calls.map(([, i]) => i.credentials)).toEqual(["same-origin", "omit"]);
+    expect(f.mock.calls[0][1].signal!.aborted).toBe(true);
+    expect(f.mock.calls[1][1].signal!.aborted).toBe(false);
+  });
+  it("is retried at once when the first try fails, and only once", async () => {
+    const no = async () => { throw new Error("changed"); };
+    const f = stub(no, no);
+    await expect(post("/x", () => "b")).rejects.toBe("network");
+    expect(f).toHaveBeenCalledTimes(2);
+  });
+  it("makes no second try when quick, when cancelled, or when told not to", async () => {
+    const f = stub(ok, hang, async () => { throw new Error("x"); });
+    await post("/x", () => "b");
+    const stop = new AbortController();
+    const p = post("/x", () => "b", stop.signal);
+    stop.abort();
+    await expect(p).rejects.toBe("network");
+    await expect(post("/x", () => "b", undefined, false)).rejects.toBe("network");
+    await vi.advanceTimersByTimeAsync(30_000);
+    expect(f).toHaveBeenCalledTimes(3);
   });
 });

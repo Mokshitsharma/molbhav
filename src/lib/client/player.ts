@@ -1,5 +1,9 @@
+import { request } from "./api";
+
 const SILENCE = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
 const FILLERS = 3;
+/** Audio normally starts within a second, so this long means a dead connection. */
+const STUCK_MS = 3_000;
 
 /** One element for lines and one for "हम्म…", reused so a single tap unlocks both. */
 export class Player {
@@ -50,7 +54,7 @@ export class Player {
     const safari = /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent) || /iphone|ipad/i.test(navigator.userAgent);
     const load = async () => {
       if (safari) {
-        const res = await fetch(src);
+        const res = await request(src, () => ({}));
         if (!res.ok) throw new Error();
         const blob = await res.blob();
         if (mine !== this.turn) return;
@@ -75,14 +79,25 @@ export class Player {
       await this.humming;
       if (!live()) return;
       if (this.el.error) throw new Error();
-      this.el.onplaying = () => live() && on.start();
+      const stuck = this.url ? undefined : setTimeout(() => void this.refetch(ticket, mine), STUCK_MS);
+      this.el.onplaying = () => { clearTimeout(stuck); if (live()) on.start(); };
       this.el.onended = () => live() && on.end(true);
       this.el.onerror = () => live() && on.end(false);
       this.ready = null;
-      await this.el.play();
+      // Changing the source in `refetch` rejects this promise; the new source plays on.
+      await this.el.play().catch((e) => { if (!this.url) throw e; });
     } catch {
       if (live()) on.end(false);
     }
+  }
+
+  /** Get the whole line again over a fresh connection and play that. */
+  private async refetch(ticket: string, mine: number) {
+    const blob = await fetch(`/api/speak?t=${encodeURIComponent(ticket)}`, { credentials: "omit" }).then((r) => (r.ok ? r.blob() : null)).catch(() => null);
+    if (!blob || mine !== this.turn || !this.el.paused && this.el.currentTime > 0) return;
+    this.url = URL.createObjectURL(blob);
+    this.el.src = this.url;
+    void this.el.play().catch(() => {});
   }
 
   /** Drop a line, prepared or playing, and leave the thinking sound alone. */
