@@ -129,6 +129,7 @@ export async function phrase(d: Decision, session: Session, keeperId: Shopkeeper
       : k.gender === "f"
       ? "In Hindi, use feminine verbs for yourself: दूँगी, सकती हूँ, रही हूँ."
       : "In Hindi, use masculine verbs for yourself: दूँगा, सकता हूँ, रहा हूँ.",
+    usesHindi(session.lang) ? "You sell, the buyer pays. With a price say में before दूँगा or दूँगी: write \"₹500 में दूँगा\", never \"₹500 दूँगा\"." : "",
     LANGUAGE_RULE[session.lang],
     "Say 1 or 2 short sentences, at most 25 words in all. Speech only: no emoji, no stage directions.",
     d.price === null

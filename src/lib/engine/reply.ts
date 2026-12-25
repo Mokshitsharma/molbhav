@@ -14,6 +14,8 @@ const SOUNDS_CLOSED = /(deal done|done deal|deal pakki|it's a deal|डील प
 export const SAYS_FINAL = /(final|last price|last word|फाइनल|फ़ाइनल|आखिरी|आख़िरी|लास्ट प्राइस|इससे कम (नहीं|में नहीं|मुश्किल|नही)|फायनल|शेवट|अंतिम|અંતિમ|ফাইনাল|শেষ|ફાઇનલ|છેલ્લ|ಫೈನಲ್|ಕೊನೆ|ഫൈനൽ|അവസാന|ଫାଇନାଲ|ଶେଷ|ਫਾਈਨਲ|ਆਖ਼ਰੀ|ਆਖ਼ਰੀ|ਆਖਰੀ|ஃபைனல்|பைனல்|கடைசி|ఫైనల్|చివరి)/i;
 /** Hundred, thousand or lakh in words. The parser cannot read these, so the price must be in digits. */
 const NATIVE_SCALE = /(হাজার|লাখ|লক্ষ|শো(?=[\s।,.!?]|$)|હજાર|લાખ|સો(?=[\s,.!?]|$)|ಸಾವಿರ|ನೂರ|ಲಕ್ಷ|യിരം|യിരത്ത|നൂറ|ന്നൂറ|ഞ്ഞൂറ|ലക്ഷ|ହଜାର|ଶହ|ଲକ୍ଷ|ਹਜ਼ਾਰ|ਹਜ਼ਾਰ|ਹਜਾਰ|ਸੌ(?=[\s।,.!?]|$)|ਲੱਖ|யிரம்|யிரத்|நூறு|நூற்|லட்ச|వేల|వెయ్యి|వంద|ొందల|లక్ష)/;
+/** "₹4,300 दूँगा" says the shopkeeper pays. He sells: "₹4,300 में दूँगा". */
+const PAYS_BUYER = /₹\s?[\d,]+\s*(रुपये|रुपए|rupees)?\s*(ही|तो)?\s*(दूँग|दूंग|दूँग|देंग|दे (दूँग|दूंग|देंग|देत|सकत)|देत[ाीे])/;
 const MALE = /([ूऊ][ंँ]गा|(सकता|रहा|देता|करता|जाता) (हूँ|हूं))/;
 const FEMALE = /([ूऊ][ंँ]गी|(सकती|रही|देती|करती|जाती) (हूँ|हूं))/;
 
@@ -35,6 +37,7 @@ export function checkReply(reply: string, d: Decision, keeper?: ShopkeeperId): {
   if (d.price !== null && d.action !== "clarify" && d.action !== "accept" && SAYS_FINAL.test(text) !== d.isFinal) {
     return { ok: false, why: d.isFinal ? "missing_final" : "unplanned_final" };
   }
+  if (PAYS_BUYER.test(text)) return { ok: false, why: "pays_the_buyer" };
   if (keeper && (SHOPKEEPERS[keeper].gender === "f" ? MALE : FEMALE).test(text)) return { ok: false, why: "wrong_gender" };
   return { ok: true };
 }

@@ -152,7 +152,8 @@ export function Call({ first, onClosed, onQuit }: { first: SessionReply; onClose
 
       <footer className="border-t border-ink/10 bg-cloth px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-center">
         {closed && <p className="font-display text-2xl font-extrabold">{view.finalPrice !== null ? t("Deal at {price}", { price: formatRupees(view.finalPrice) }) : view.status === "buyer_left" ? t("You walked away") : t("{name} ended the talk", { name: view.shopkeeperName })}</p>}
-        {closed && !live ? <button onClick={() => onClosed(state.token)} className="btn mt-2 w-full py-3 text-lg">{t("See my scorecard")}</button>
+        {/* No need to wait for the goodbye: leaving this screen hangs up. */}
+        {closed ? <button onClick={() => onClosed(state.token)} className="btn mt-2 w-full py-3 text-lg">{t("See my scorecard")}</button>
           : phase === "before" ? <button onClick={call} className="btn w-full py-4 text-xl">{t("Start the call")}</button>
           : live ? <button onClick={() => void hangUp()} className="btn w-full py-4 text-xl">{t("Hang up")}</button> : null}
         {!live && !closed && <button onClick={onQuit} className="mt-2 py-2 font-semibold underline">{t("Leave shop")}</button>}
