@@ -50,6 +50,7 @@ export function Copilot({ from, player, onBack, onSavings }: { from: FromBill | 
   const token = useRef("");
   const recording = useRef<Recording | null>(null);
   const alive = useRef(true);
+  const opening = useRef(false);
   useEffect(() => {
     alive.current = true;
     return () => { alive.current = false; recording.current?.cancel(); player.stop(); };
@@ -98,18 +99,28 @@ export function Copilot({ from, player, onBack, onSavings }: { from: FromBill | 
   }
   async function listen() {
     if (phase === "listening") return finish();
-    if (phase === "thinking") return;
+    if (phase === "thinking" || opening.current) return;
+    opening.current = true;
     player.stop();
     setError(null);
     warmUp();
     try {
       const rec = await startRecording(() => void finish());
-      if (!alive.current) return rec.cancel();
+      if (!alive.current || !opening.current) return rec.cancel();
       recording.current = rec;
       setPhase("listening");
     } catch (e) {
-      setError(typeof e === "string" ? e : "unsupported");
-    }
+      if (opening.current) setError(typeof e === "string" ? e : "unsupported");
+    } finally { opening.current = false; }
+  }
+  function submitTyped(e: React.FormEvent) {
+    e.preventDefault();
+    if (!typed.trim() || phase === "thinking") return;
+    // Typing takes over from the mic, even while the browser is still asking for permission.
+    opening.current = false;
+    recording.current?.cancel();
+    recording.current = null;
+    void send((f) => { next(f); f.set("text", typed.trim()); });
   }
 
   if (saved !== null) {
@@ -207,8 +218,8 @@ export function Copilot({ from, player, onBack, onSavings }: { from: FromBill | 
       {!closing && confirm === null && (
         <footer className="border-t border-ink/10 px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <button onClick={listen} disabled={phase === "thinking"} className={`btn w-full py-4 text-xl ${phase === "listening" ? "!bg-navy" : ""}`}>{phase === "listening" ? tr("Stop listening") : phase === "thinking" ? tr("Thinking…") : tr("Hear the shopkeeper")}</button>
-          <form className="mt-2.5 flex gap-2" onSubmit={(e) => { e.preventDefault(); if (typed.trim() && phase === "idle") void send((f) => { next(f); f.set("text", typed.trim()); }); }}>
-            <input className="field mt-0 min-w-0 flex-1" value={typed} maxLength={300} aria-label={tr("Or type what they said")} placeholder={tr("Or type what they said")} onChange={(e) => setTyped(e.target.value)} /><button disabled={!typed.trim() || phase !== "idle"} aria-label={tr("Send")} className="btn px-4"><SendIcon /></button>
+          <form className="mt-2.5 flex gap-2" onSubmit={submitTyped}>
+            <input className="field mt-0 min-w-0 flex-1" value={typed} maxLength={300} aria-label={tr("Or type what they said")} placeholder={tr("Or type what they said")} onChange={(e) => setTyped(e.target.value)} /><button disabled={!typed.trim() || phase === "thinking"} aria-label={tr("Send")} className="btn px-4"><SendIcon /></button>
           </form>
           <div className="mt-2 flex justify-between text-sm font-semibold"><button onClick={() => { player.stop(); setPaid(String(Math.min(advice.current, q))); setClosing(true); }} className="py-2 underline">{tr("I bought it")}</button><button onClick={onBack} className="py-2 underline">{tr("I walked away")}</button></div>
         </footer>

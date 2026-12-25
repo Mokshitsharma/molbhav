@@ -110,10 +110,9 @@ describe("a dead connection", () => {
     expect(f.mock.calls[0][1].signal!.aborted).toBe(true);
     expect(f.mock.calls[1][1].signal!.aborted).toBe(false);
   });
-  it("is retried at once when the first try fails, and only once", async () => {
-    const no = async () => { throw new Error("changed"); };
-    const f = stub(no, no);
-    await expect(post("/x", () => "b")).rejects.toBe("network");
+  it("is retried at once when the first try fails", async () => {
+    const f = stub(async () => { throw new Error("changed"); }, ok);
+    expect(await post("/x", () => "b")).toEqual({ a: 1 });
     expect(f).toHaveBeenCalledTimes(2);
   });
   it("makes no second try when quick, when cancelled, or when told not to", async () => {

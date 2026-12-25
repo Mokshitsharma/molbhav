@@ -46,11 +46,14 @@ export const codeOf = (e: unknown) => (typeof e === "string" ? e : "network");
 /** The server answers a turn in under a second, so this long means a dead connection. */
 const RESCUE_MS = 2_500;
 const GIVE_UP_MS = 20_000;
+/** A phone can lose its network for a second or two. If both first tries fail, wait this long before each extra one. */
+const WAIT_MS = [800, 2_000, 3_000];
 
 /**
  * When a phone changes network, requests can hang on the old connection. After
  * 2.5 s, or at once if the first try fails, a second try races it. Leaving out
  * credentials makes the browser use a separate connection; the app has no cookies.
+ * If the network is gone for a moment, more tries follow after short waits.
  * Safe to repeat: the same token always gives the same negotiation state.
  */
 export function request(path: string, init: () => RequestInit, signal?: AbortSignal, rescue = true): Promise<Response> {
@@ -58,6 +61,7 @@ export function request(path: string, init: () => RequestInit, signal?: AbortSig
     const limits = [AbortSignal.timeout(GIVE_UP_MS), ...(signal ? [signal] : [])];
     let running = 0;
     let rescued = !rescue;
+    const waits = rescue ? [...WAIT_MS] : [];
     const attempt = (credentials: RequestCredentials) => {
       running++;
       const mine = new AbortController();
@@ -74,7 +78,9 @@ export function request(path: string, init: () => RequestInit, signal?: AbortSig
           if (!rescued && !signal?.aborted) second();
           else if (running === 0) {
             clearTimeout(timer);
-            reject(new Error("network"));
+            const wait = waits.shift();
+            if (wait === undefined || limits.some((l) => l.aborted)) reject(new Error("network"));
+            else setTimeout(() => attempt("omit"), wait);
           }
         },
       );

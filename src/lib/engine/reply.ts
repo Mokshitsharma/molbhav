@@ -24,6 +24,17 @@ const FEMALE = /([ूऊ][ंँ]गी|(सकती|रही|देती|क
 /** "तुम अपने परिवार जैसे हो" says you are like your own family. She means "तुम तो घर जैसे हो". */
 const ODD_HINDI = /(तुम|आप|तू)( तो| भी)? अपने (परिवार|घर)( के| वालों)? (जैस|की तरह)/;
 
+/**
+ * Says the price is not moving. Wrong in a line that lowers it. "I cannot go lower than this" is fine:
+ * it is about the new price, so "और कम नहीं", "further" and a price in the same phrase do not count.
+ */
+const SAYS_SAME = new RegExp([
+  "(price|rate|offer)s?\\b[^.!?₹]{0,25}(does not|doesn[’']t|do not|don[’']t|will not|won[’']t|cannot|can[’']t|never|not) (going to )?(change|chang|move|mov|budge|budg|come down|go down)",
+  "(do not|don[’']t|will not|won[’']t|cannot|can[’']t|never|am not|not) (going to )?((change|changing) (my |the |this |any )?(price|rate)|(reduce|reducing|lower|lowering|drop|dropping|cut|cutting)\\b)(?![^.!?]{0,20}(further|more|below|lower than|less than))",
+  "same (price|rate)|(price|rate) (is|stays|remains) (the same|fixed)|hold(ing)? my (price|rate)",
+  "(price|rate|दाम|कीमत|क़ीमत|भाव|रेट|प्राइस)( तो| में)? ?(नहीं बदल|कम नहीं|वही (है|रहेग)|fixed|फिक्स)",
+].join("|"), "i");
+
 /** The first word, which is what the ear notices. Any price counts as the same word. */
 export function openingWord(text: string): string {
   return text.toLowerCase().replace(/₹\s?[\d,]+/g, "₹").replace(/[^\p{L}\p{M}\p{N}₹\s]/gu, " ").trim().split(/\s+/)[0] ?? "";
@@ -44,6 +55,7 @@ export function checkReply(reply: string, d: Decision, keeper?: ShopkeeperId, la
   if (NATIVE_SCALE.test(text)) return { ok: false, why: "price_in_words" };
   if (d.price !== null && amounts.length === 0) return { ok: false, why: "missing_price" };
   if (d.action !== "accept" && SOUNDS_CLOSED.test(text)) return { ok: false, why: "contradicts_decision" };
+  if ((d.reason === "conceded" || d.reason === "called_back") && SAYS_SAME.test(text)) return { ok: false, why: "denies_the_drop" };
   // The engine decides when to say "final"; the bluff record depends on it.
   if (d.price !== null && d.action !== "clarify" && d.action !== "accept" && SAYS_FINAL.test(text) !== d.isFinal) {
     return { ok: false, why: d.isFinal ? "missing_final" : "unplanned_final" };

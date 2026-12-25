@@ -181,10 +181,11 @@ export function Deal({ first, back, focus, player, onClosed, onQuit, onDemo }: {
         resume: dropEarly,
         settled: () => Boolean(early.current?.data && soundsFinished(early.current.data)),
       });
-      if (!alive.current) return rec.cancel();
+      if (!alive.current || !opening.current) return rec.cancel();
       recording.current = rec;
       setPhase("listening");
     } catch (e) {
+      if (!opening.current) return;
       setPhase("ready");
       setError(typeof e === "string" ? e : "unsupported");
     } finally {
@@ -195,7 +196,14 @@ export function Deal({ first, back, focus, player, onClosed, onQuit, onDemo }: {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const text = draft.trim();
-    if (!text || phase === "thinking" || phase === "listening") return;
+    if (!text || phase === "thinking") return;
+    // Typing takes over from the mic, even while the browser is still asking for permission.
+    opening.current = false;
+    if (recording.current) {
+      recording.current.cancel();
+      recording.current = null;
+      dropEarly();
+    }
     setDraft("");
     if (!(await send({ text }))) setDraft(text);
   }
@@ -282,7 +290,7 @@ export function Deal({ first, back, focus, player, onClosed, onQuit, onDemo }: {
             <p className="mt-1.5 text-center text-sm font-semibold" role="status">{t(PHASE_TEXT[phase])}</p>
             <form onSubmit={submit} className="mt-1.5 flex gap-2">
               <input value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={300} aria-label={t("Or type your line")} placeholder={t("Or type your line")} className="field mt-0 min-w-0 flex-1" />
-              <button disabled={!draft.trim() || phase === "thinking" || phase === "listening"} aria-label={t("Say")} className="btn px-4"><SendIcon /></button>
+              <button disabled={!draft.trim() || phase === "thinking"} aria-label={t("Say")} className="btn px-4"><SendIcon /></button>
             </form>
           </>
         )}

@@ -155,6 +155,7 @@ export async function phrase(d: Decision, session: Session, keeperId: Shopkeeper
     LANGUAGE_RULE[session.lang],
     d.action === "clarify" ? "" : "First react, in a few words, to what the buyer said in buyer_just_said. Never go back to a point from said_before. If they name another shop, cash or UPI, a fault, a bigger order, being a regular, a fee, or ask for an extra, answer that exact point. If they ask a question, answer it only if you can without inventing a fact, otherwise ask them to look for themselves. If they only name an amount, react to it without saying the amount. Promise nothing: no repair, no free item, no guarantee, no deal on many pieces.",
     bargaining ? `Then give your price. ${PRICE_PLACE[session.deal.round % PRICE_PLACE.length]}` : "",
+    d.reason === "conceded" || d.reason === "called_back" ? "You are lowering your price in this line. Never say that your price stays the same, does not change, or that you will not reduce it." : "",
     `Do not start with any of these: ${started.map((w) => (w === "₹" ? "a price" : `"${w}"`)).join(", ")}. Start in a new way.`,
     "Say 1 or 2 short sentences, at most 25 words in all. Speech only: no emoji, no stage directions.",
     d.price === null

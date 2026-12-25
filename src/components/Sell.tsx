@@ -108,10 +108,11 @@ function Game() {
     warmUp();
     try {
       const rec = await startRecording(() => void finish());
-      if (!alive.current) return rec.cancel();
+      if (!alive.current || !opening.current) return rec.cancel();
       recording.current = rec;
       setPhase("listening");
     } catch (e) {
+      if (!opening.current) return;
       setPhase("ready");
       setError(typeof e === "string" ? e : "unsupported");
     } finally { opening.current = false; }
@@ -119,7 +120,11 @@ function Game() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const text = draft.trim();
-    if (!text || phase === "thinking" || phase === "listening") return;
+    if (!text || phase === "thinking") return;
+    // Typing takes over from the mic, even while the browser is still asking for permission.
+    opening.current = false;
+    recording.current?.cancel();
+    recording.current = null;
     setDraft("");
     if (!(await send({ text }))) setDraft(text);
   }
@@ -214,7 +219,7 @@ function Game() {
             <p className="mt-1.5 text-center text-sm font-semibold" role="status">{t(PHASE_TEXT[phase])}</p>
             <form onSubmit={submit} className="mt-1.5 flex gap-2">
               <input value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={300} aria-label={t("Or type your line")} placeholder={t("Or type your line")} className="field mt-0 min-w-0 flex-1" />
-              <button disabled={!draft.trim() || phase === "thinking" || phase === "listening"} aria-label={t("Say")} className="btn px-4"><SendIcon /></button>
+              <button disabled={!draft.trim() || phase === "thinking"} aria-label={t("Say")} className="btn px-4"><SendIcon /></button>
             </form>
           </>
         )}
