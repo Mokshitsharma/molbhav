@@ -23,7 +23,8 @@ export async function GET(req: Request) {
     const res = await fetch(AGENT, { headers: { "X-API-Key": key }, signal: AbortSignal.timeout(8_000), cache: "no-store" });
     if (!res.ok) {
       console.error("[sarvam:call]", res.status);
-      return fail(res.status === 401 || res.status === 403 ? "not_configured" : res.status === 402 ? "no_credits" : res.status === 429 ? "busy" : "upstream");
+      // A refused key shows as "upstream", a missing one as "not_configured".
+      return fail(res.status === 402 ? "no_credits" : res.status === 429 ? "busy" : "upstream");
     }
     const { url, reference_id } = (await res.json()) as { url: string; reference_id: string };
     return Response.json({ url, reference_id }, { headers: { "cache-control": "no-store" } });

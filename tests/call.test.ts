@@ -96,7 +96,7 @@ describe("the call link", () => {
   it("does not pass on Sarvam's error text", async () => {
     sarvam(401, { error: "secret-key is bad" });
     const res = await link(sealed());
-    expect(res.status).toBe(503);
-    expect(await res.text()).toBe('{"error":"not_configured"}');
+    expect(res.status).toBe(502);
+    expect(await res.text()).toBe('{"error":"upstream"}');
   });
 });
