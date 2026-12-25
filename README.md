@@ -67,7 +67,25 @@ It catches 97% of bluffs but recognises only 33% of honest finals, so it leans t
 
 One line it misread: "sava do hazaar" (2,250) was heard as 2,500. When the model and our own number parser disagree, the shopkeeper asks "did you say...?" instead of guessing.
 
-**Voice delay**, end of your turn to first sound: p50 1.43 s, slowest 1.73 s over 4 turns on the hosted site, in Chrome on a laptop with a recorded voice clip (25 Dec). In an earlier hosted test, 2 of 6 turns stalled for about 12 s before the request left the browser. The app now warms up the connection and retries, and none of these 4 turns stalled. That is a small sample, and phones on mobile data are not measured yet.
+**Voice delay**, from your last word to the shopkeeper's reply, on the hosted site in Chrome on a laptop with recorded clips (25 Dec): median 1.5 s, slowest 2.3 s over 10 measured turns. The first version took about 2.9 s, because it waited 1.5 s in silence before it started. Four of the 10 turns had a 0.7 s hesitation inside the price ("तीन हज़ार… पाँच सौ"), and the price was still read as 3,500. The Wi-Fi dropped during two more turns, which are not in these figures: a second connection got both answers after about 3 s. Phones on mobile data are not measured yet.
+
+**Load** (`npm run load`, one server process on a laptop, with Sarvam replaced by a local stand-in that answers after similar delays): 400 people bargaining at once, no errors, p95 0.80 s from sending a clip to the first byte of the reply audio. Above that, results on this laptop were uneven: 500 passed once and failed once. Real capacity also depends on Sarvam's rate limits, which this test does not touch.
+
+**Sarvam down** (same test, every call failing, 200 people typing): all 233 lines still got a correct template reply, p95 0.06 s. The app tried Sarvam once in those 10 seconds instead of making everyone wait. Voice needs Sarvam, so the page then offers typing and a recorded demo.
+
+## Built to be fast and to scale
+
+| Idea | What it does here |
+|---|---|
+| Speculative execution | 0.35 s into a pause the reply is already being worked out. If you keep talking, it is thrown away. Safe, because the deal lives in a token and only moves when the page keeps the new one |
+| End of turn by meaning | "3500 में दे दो" is answered after a short pause. After "तीन हज़ार…" it waits longer, because "पाँच सौ" may follow |
+| Overlapping model calls | Keyword rules guess the meaning at once, so the reply is worded while the model checks. A wrong guess is worded again |
+| Streaming and prefetch | Bulbul audio streams, and starts loading before your turn has officially ended |
+| Thinking sound | If the reply is late, the shopkeeper says "हम्म…" |
+| Rescue connection | Phones change networks. If a turn hangs for 2.5 s, a second try races it over a separate connection. Audio has the same rescue |
+| Hedged request | If Saaras has not answered in 1.2 s, a second request races the first |
+| Circuit breaker | After 5 failures in a row a Sarvam service is skipped for 10 s, then tried once. At most 100 calls to each service at a time |
+| No shared state | No database and no sticky sessions, so any server can take any turn. The host adds servers as needed |
 
 ## Privacy and safety
 
@@ -81,8 +99,8 @@ One line it misread: "sava do hazaar" (2,250) was heard as 2,500. When the model
 
 - Practice savings are not real savings. Real purchases are what users report themselves.
 - The app does not know market prices. The target always comes from you.
-- Rate limits are kept in memory per server instance, so they are approximate.
-- Speech is sent after you finish talking. It is not streamed while you speak.
+- Rate limits, cached audio and circuit breakers are kept in memory per server instance, so they are approximate.
+- Speech is sent in clips at pauses, up to 3 early ones per turn. It is not streamed while you speak. iPhones that record MP4 skip the early start.
 - No user study has been done yet.
 
 ## Run it
@@ -95,6 +113,7 @@ One line it misread: "sava do hazaar" (2,250) was heard as 2,500. When the model
 |---|---|
 | `npm test` | Engine, number, language, bill, copilot and API tests. No key needed |
 | `npm run lab` | Strategy Lab. No key needed |
+| `npm run load` | Load and outage test. No key needed, run `npm run build` first |
 | `npm run smoke` | One live call to each model used in a turn |
 | `npm run eval` | 20 scripted negotiations against the live models |
 | `npm run eval:bluff` | The held-out bluff meter test |
