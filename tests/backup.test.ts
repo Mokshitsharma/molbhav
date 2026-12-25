@@ -35,6 +35,8 @@ describe("translation and dictation", () => {
   it("throws away a translation that changed the price", async () => {
     mocks.translate.mockResolvedValueOnce({ translated_text: "₹3,600க்கு கொடுங்கள்" });
     await expect(fromEnglish("Please give it for ₹3,500.", "ta")).rejects.toThrow("price");
+    mocks.translate.mockResolvedValueOnce({ translated_text: "₹3,500 में दे दीजिए" });
+    await expect(fromEnglish("Can you give it for ₹3,500?", "ta")).rejects.toThrow("language");
     mocks.translate.mockResolvedValueOnce({ translated_text: "₹3,500க்கு கொடுங்கள்" });
     expect(await fromEnglish("Give it for ₹3,500 please.", "ta")).toContain("3,500");
   });

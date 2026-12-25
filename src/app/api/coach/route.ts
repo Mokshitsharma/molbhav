@@ -1,6 +1,6 @@
 import { parseAmounts } from "@/lib/engine/numbers";
 import { scoreDeal } from "@/lib/engine/score";
-import { isRegional } from "@/lib/engine/languages";
+import { inScript, isRegional } from "@/lib/engine/languages";
 import { fromEnglish } from "@/lib/sarvam/translate";
 import { betterLine } from "@/lib/sarvam/chat";
 import { fail, limited, sarvamFailure } from "@/lib/server/http";
@@ -21,7 +21,7 @@ export async function POST(req: Request) {
     const said = await betterLine(card, session);
     const amounts = parseAmounts(said, { strict: true });
     const priceOk = card.betterOffer === null ? amounts.length === 0 : amounts.length > 0 && amounts.every((a) => a.value === card.betterOffer);
-    if (said && said.length <= 160 && priceOk) {
+    if (said && inScript(said, session.lang) && said.length <= 160 && priceOk) {
       card.betterLine = said;
       lineBy = "model";
     }

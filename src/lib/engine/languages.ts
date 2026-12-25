@@ -24,5 +24,17 @@ export const isRegional = (l: Language): l is Regional => (REGIONAL as Language[
 /** Hand-written lines exist in Hinglish and English. Everyone but Hindi speakers starts from English. */
 export const usesHindi = (l: Language) => l === "hinglish" || l === "hi";
 
+const DEVANAGARI = /[\u0900-\u0963\u0966-\u097f]/;
+const SCRIPT: Record<Regional, RegExp> = {
+  bn: /[\u0980-\u09ff]/, gu: /[\u0a80-\u0aff]/, kn: /[\u0c80-\u0cff]/, ml: /[\u0d00-\u0d7f]/, mr: DEVANAGARI,
+  od: /[\u0b00-\u0b7f]/, pa: /[\u0a00-\u0a7f]/, ta: /[\u0b80-\u0bff]/, te: /[\u0c00-\u0c7f]/,
+};
+/** Models sometimes slip into Hindi. Hindi and Marathi share a script, so that slip is not caught here. */
+export function inScript(text: string, lang: Language): boolean {
+  if (lang === "en") return !DEVANAGARI.test(text);
+  if (!isRegional(lang)) return true;
+  return SCRIPT[lang].test(text) && (lang === "mr" || !DEVANAGARI.test(text));
+}
+
 export type LanguageCode = `${Exclude<Language, "hinglish">}-IN`;
 export const languageCode = (l: Language): LanguageCode => (l === "hinglish" ? "hi-IN" : `${l}-IN`);

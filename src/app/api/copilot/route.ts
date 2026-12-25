@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { copilotMove, heardPrice, honestLine, type CopilotState } from "@/lib/engine/copilot";
-import { isRegional, LANGUAGES, type Language } from "@/lib/engine/languages";
+import { inScript, isRegional, LANGUAGES, type Language } from "@/lib/engine/languages";
 import { MAX_PRICE, MIN_PRICE } from "@/lib/engine/engine";
 import { hearingsDiffer } from "@/lib/engine/interpret";
 import { parseAmounts } from "@/lib/engine/numbers";
@@ -32,7 +32,7 @@ async function advise(s: CopilotState, reading: Reading | null) {
     try {
       const said = await copilotLine(move, s, draft);
       const amounts = parseAmounts(said, { strict: true });
-      const ok = said.length > 0 && said.length <= 140 && honestLine(said, move, s.max) && amounts.length > 0 && amounts.every((a) => a.value === move.price);
+      const ok = inScript(said, draft) && said.length <= 140 && honestLine(said, move, s.max) && amounts.length > 0 && amounts.every((a) => a.value === move.price);
       if (ok) line = said;
     } catch (e) {
       sarvamFailure("copilot-line", e);

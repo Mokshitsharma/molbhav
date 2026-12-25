@@ -22,7 +22,7 @@ export interface CopilotState {
 export type CopilotAction = "offer" | "accept" | "hold" | "walk";
 export interface CopilotMove { action: CopilotAction; price: number | null; why: string; line: string }
 
-const OPENERS_EN = ["Please give it for {p}, I will pay right now.", "Please come down a little. {p} and we have a deal.", "Can we do it for {p}?"];
+const OPENERS_EN = ["Please give it for {p}, I will pay right now.", "Please reduce the price a little. Can you give it for {p}?", "Can we do it for {p}?"];
 const OPENERS = ["{p} में दे दीजिए, अभी payment कर देंगे।", "थोड़ा और कम कीजिए, {p} में final करते हैं।", "{p} में बात बन सकती है?"];
 
 export function copilotMove(s: CopilotState): CopilotMove {
@@ -39,7 +39,7 @@ export function copilotMove(s: CopilotState): CopilotMove {
     const r = s.max >= 5000 ? 100 : s.max >= 1000 ? 50 : s.max >= 200 ? 10 : 1;
     const half = Math.ceil((s.lastOffer + (Math.min(s.max, s.current) - s.lastOffer) / 2) / r) * r;
     const p = Math.min(s.max, s.current, Math.max(s.lastOffer, half));
-    if (p > s.lastOffer) return { action: "offer", price: p, why: "Above your target but within your maximum.", line: say("आप भी थोड़ा कम कीजिए, {p} में कर लेते हैं।", p, "Please come down a little too. Let us do {p}.") };
+    if (p > s.lastOffer) return { action: "offer", price: p, why: "Above your target but within your maximum.", line: say("आप भी थोड़ा कम कीजिए, {p} में कर लेते हैं।", p, "Please reduce the price a little too. Let us agree on {p}.") };
   }
   if (s.current <= s.max) return { action: "accept", price: s.current, why: "Within your maximum. Your call.", line: say("चलिए, {p} में कर दीजिए।", s.current, "All right, {p} it is.") };
   return { action: "walk", price: null, why: "Still above your maximum. Walking away is a good move.", line: hindi ? "रहने दीजिए, फिर कभी आएँगे। धन्यवाद।" : "Let it be, I will come another time. Thank you." };
@@ -50,7 +50,7 @@ export function copilotMove(s: CopilotState): CopilotMove {
  * and "this is my limit" while they still have room below their maximum.
  */
 const LIES = /(दूसर[ीे] (दुकान|shop)|बगल वाल|other shop|another shop|online|amazon|flipkart|खराब|scratch|police|पुलिस|complaint|broken|defective|damaged)/i;
-const LIMIT = /(बस इतना|इतना ही|इससे ज़्यादा|इससे ज्यादा|इससे ऊपर|से ज़्यादा नहीं|से ज्यादा नहीं|budget|बजट|last price|आख़िरी|आखिरी|मेरे पास|हमारे पास|can't go|only have|maximum|limit)/i;
+const LIMIT = /(बस इतना|इतना ही|इससे ज़्यादा|इससे ज्यादा|इससे ऊपर|से ज़्यादा नहीं|से ज्यादा नहीं|budget|बजट|last price|आख़िरी|आखिरी|मेरे पास|हमारे पास|can't go|cannot go|\bonly\b|at most|maximum|limit)/i;
 
 export function honestLine(line: string, move: CopilotMove, max: number): boolean {
   if (LIES.test(line)) return false;

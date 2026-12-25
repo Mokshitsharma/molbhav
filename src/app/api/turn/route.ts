@@ -1,7 +1,7 @@
 import { decide, publicView } from "@/lib/engine/engine";
 import { heuristicIntent, understand, type RawIntent } from "@/lib/engine/interpret";
 import { recordTurn } from "@/lib/engine/score";
-import { isRegional } from "@/lib/engine/languages";
+import { inScript, isRegional } from "@/lib/engine/languages";
 import { checkReply, templateReply } from "@/lib/engine/reply";
 import { phrase, readIntent } from "@/lib/sarvam/chat";
 import { hasKey } from "@/lib/sarvam/client";
@@ -90,7 +90,8 @@ export async function POST(req: Request) {
   try {
     const said = await timed("phrase", () => (guessed ? early : word(decision)));
     const check = checkReply(said, decision, state.shopkeeperId);
-    if (check.ok) {
+    if (check.ok && !inScript(said, session.lang)) rejected = "wrong_language";
+    else if (check.ok) {
       reply = said;
       replyBy = "model";
     } else rejected = check.why;

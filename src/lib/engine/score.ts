@@ -99,7 +99,7 @@ export function scoreDeal(s: DealState, turns: TurnRecord[], lang: Language = "h
   } : {
     fell_for_bluff: `I understand, but please give it for ${p}. I will pay right now.`,
     went_backwards: `My price is ${p}. Now tell me, how much can you reduce?`,
-    too_low: `Let us start from ${p}. Please come down a little too.`,
+    too_low: `Let us start from ${p}. Please reduce your price a little too.`,
     opened_high: `Please give it for ${p} and I will take it now.`,
     no_reason: `I will pay right now. Please give it for ${p}.`,
     no_offer: `Please give it for ${p}. Is that possible?`,

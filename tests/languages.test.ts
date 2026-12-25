@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { hint } from "@/lib/engine/coach";
 import { copilotMove, honestLine } from "@/lib/engine/copilot";
 import { hearingsDiffer, heuristicIntent, understand } from "@/lib/engine/interpret";
-import { languageCode, LANGUAGES, REGIONAL } from "@/lib/engine/languages";
+import { inScript, languageCode, LANGUAGES, REGIONAL } from "@/lib/engine/languages";
 import native from "@/lib/engine/native-lines.json";
 import { parseAmounts } from "@/lib/engine/numbers";
 import { checkReply, openingLine } from "@/lib/engine/reply";
@@ -19,6 +19,15 @@ describe("nine more languages", () => {
       for (const k of ["friendly", "stubborn", "fast"] as const) expect(parseAmounts(openingLine(k, 4500, l), { strict: true }).map((a) => a.value)).toEqual([4500]);
     }
     expect(new Set(LANGUAGES.map(languageCode)).size).toBe(11);
+  });
+  it("notices a reply in the wrong language", () => {
+    for (const l of REGIONAL) {
+      expect(inScript(openingLine("fast", 4500, l), l)).toBe(true);
+      expect(inScript("Okay, final ₹4,100.", l)).toBe(false);
+      if (l !== "mr") expect(inScript("थोड़ा कम कर दीजिए, ₹1,350 में दे दीजिए।", l)).toBe(false);
+    }
+    expect(inScript("थोड़ा कम कर दीजिए", "en")).toBe(false);
+    expect(inScript("যা ইচ্ছে। ₹4,100", "bn")).toBe(true); // "।" is shared by many languages
   });
   it("reads digits in every Indian script", () => {
     for (const n of ["३५००", "৩৫০০", "૩૫૦૦", "੩੫੦੦", "୩୫୦୦", "௩௫௦௦", "౩౫౦౦", "೩೫೦೦", "൩൫൦൦"]) expect(parseAmounts(`₹${n}`)[0]?.value).toBe(3500);
@@ -49,6 +58,11 @@ describe("two hearings of one clip", () => {
 });
 
 describe("advice outside Hindi", () => {
+  it("never claims a limit while the shopper has room", () => {
+    const move = { action: "offer", price: 1350, why: "", line: "" } as const;
+    expect(honestLine("Please, I can give ₹1,350 only.", move, 1700)).toBe(false);
+    expect(honestLine("Please reduce the price, can you give it for ₹1,350?", move, 1700)).toBe(true);
+  });
   it("is written in English, ready to translate, with one price", () => {
     const h = hint({ currentPrice: 4500, targetPrice: 3600, lastOffer: null, usedTactics: [] }, null, "ta");
     expect(h.line).not.toMatch(/[\u0900-\u097f]/);

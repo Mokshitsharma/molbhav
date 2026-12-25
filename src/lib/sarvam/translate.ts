@@ -1,5 +1,5 @@
 import "server-only";
-import { languageCode, type Language, type Regional } from "@/lib/engine/languages";
+import { inScript, languageCode, type Language, type Regional } from "@/lib/engine/languages";
 import { parseAmounts } from "@/lib/engine/numbers";
 import { guard } from "@/lib/server/guard";
 import { sarvam } from "./client";
@@ -31,6 +31,7 @@ export const toEnglish = (text: string, from: Regional) => translate(text, from,
 export async function fromEnglish(text: string, to: Regional): Promise<string> {
   const out = await translate(text, "en", to, "sarvam-translate:v1");
   const prices = (s: string) => parseAmounts(s, { strict: true }).map((a) => a.value).join();
-  if (!out || prices(out) !== prices(text)) throw new Error("Translation changed a price");
+  if (prices(out) !== prices(text)) throw new Error("Translation changed a price");
+  if (!inScript(out, to)) throw new Error("Translation is not in the right language");
   return out;
 }
