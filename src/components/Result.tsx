@@ -162,6 +162,7 @@ export function Card({ card, item, keeper, earlier, rival = null, replay = false
       {children}
       {!replay && <button onClick={() => void shareScore(card, item, name)} className="btn-2 py-3 text-lg">{t("Share my scorecard")}</button>}
       <p className="text-sm text-ink/80"><b>What works on {name}?</b> In {lab.perCell} simulated bargains, &ldquo;{top.name.toLowerCase()}&rdquo; got {top.discount}% off on average. Believing the first &ldquo;final&rdquo; got {believe.discount}%. <Link href="/lab" className="font-semibold underline">See the Strategy Lab</Link></p>
+      <p className="text-sm text-ink/80">{t("The secret lowest price is picked at random for every new deal, then locked. The AI that speaks is never told it.")}</p>
       <details className="text-sm">
         <summary className="cursor-pointer text-ink/75">{t("How this score works")}</summary>
         <p className="mt-1">{t("Price {a}/60, reasons {b}/15, bluffs {c}/15, politeness {d}/10. The score is calculated in code. This was a practice deal, so no real money was saved.", { a: card.parts.price, b: card.parts.reasons, c: card.parts.bluffs, d: card.parts.conduct })}</p>
