@@ -1,7 +1,10 @@
-import { isRegional, type Language } from "./languages";
+import { hindiProblem } from "./hindi";
+import { pointsIn } from "./interpret";
+import { isRegional, usesHindi, type Language } from "./languages";
 import native from "./native-lines.json";
 import { formatRupees, parseAmounts } from "./numbers";
 import { SHOPKEEPERS } from "./shopkeepers";
+import { DIDI } from "./didi-lines";
 import { ASK_AGAIN, FINAL_LINES, LINES, POINT_LINES, type Lines } from "./reply-lines";
 import type { Decision, ShopkeeperId, Tactic } from "./types";
 
@@ -40,12 +43,23 @@ export function openingWord(text: string): string {
   return text.toLowerCase().replace(/₹\s?[\d,]+/g, "₹").replace(/[^\p{L}\p{M}\p{N}₹\s]/gu, " ").trim().split(/\s+/)[0] ?? "";
 }
 
+/** The language of the reply, and what the buyer said now and before. */
+export interface Said { lang: Language; now?: string; before?: readonly string[] }
+
+/** Goes back to a reason from an earlier line that the buyer did not repeat just now. */
+function oldPoint(text: string, said: Said): boolean {
+  if (said.now === undefined || !said.before?.length) return false;
+  const now = pointsIn(said.now), before = said.before.flatMap(pointsIn);
+  // "दूसरे customer" are the people waiting, not another shop.
+  return pointsIn(text.replace(/(दूसर|doosr|dusr|other)\S*\s+(customer|ग्राहक)/gi, "")).some((p) => before.includes(p) && !now.includes(p));
+}
+
 /**
  * The model may only phrase the engine's decision. Any other price, a missing
  * price, or wording that contradicts the decision is rejected. So is starting like
  * one of her last lines.
  */
-export function checkReply(reply: string, d: Decision, keeper?: ShopkeeperId, lastLines: readonly string[] = []): { ok: true } | { ok: false; why: string } {
+export function checkReply(reply: string, d: Decision, keeper?: ShopkeeperId, lastLines: readonly string[] = [], said?: Said): { ok: true } | { ok: false; why: string } {
   const text = reply.trim();
   if (!text) return { ok: false, why: "empty" };
   if (text.length > MAX_REPLY) return { ok: false, why: "too_long" };
@@ -64,6 +78,11 @@ export function checkReply(reply: string, d: Decision, keeper?: ShopkeeperId, la
   if (keeper && (SHOPKEEPERS[keeper].gender === "f" ? MALE : FEMALE).test(text)) return { ok: false, why: "wrong_gender" };
   if (/some amount/i.test(text)) return { ok: false, why: "placeholder" };
   if (ODD_HINDI.test(text)) return { ok: false, why: "odd_hindi" };
+  if (said && keeper && usesHindi(said.lang)) {
+    const why = hindiProblem(text, keeper);
+    if (why) return { ok: false, why };
+  }
+  if (said && oldPoint(text, said)) return { ok: false, why: "old_point" };
   if (lastLines.some((l) => openingWord(l) === openingWord(text))) return { ok: false, why: "repeated_opening" };
   return { ok: true };
 }
@@ -82,13 +101,15 @@ export function templateReply(d: Decision, lang: Language, keeper: ShopkeeperId 
     return fill(say, d.price) + (d.isFinal && d.price !== null ? ` ${lines[d.tell ?? "calm"]}` : "");
   }
   const turn = now?.turn ?? 0;
+  // Sunita didi speaks with तुम and बेटा, so she has her own Hindi lines.
+  const own = keeper === "friendly" && usesHindi(lang) ? DIDI : null;
   const from = (l: Lines) => { const all = l[lang]; return all.map((_, i) => all[(i + turn) % all.length]!); };
-  const says = from(d.reason === "confirm_amount" && d.price === null ? ASK_AGAIN : LINES[d.reason]);
-  const point = now && now.tactic !== "none" && REACTS.has(d.reason) ? from(POINT_LINES[now.tactic]) : null;
+  const says = from(d.reason === "confirm_amount" && d.price === null ? own?.askAgain ?? ASK_AGAIN : (own?.lines ?? LINES)[d.reason]);
+  const point = now && now.tactic !== "none" && REACTS.has(d.reason) ? from((own?.points ?? POINT_LINES)[now.tactic]) : null;
   const used = new Set((now?.lastLines ?? []).map(openingWord));
   const fresh = (l: string) => !used.has(openingWord(l));
   const text = point ? `${point.find(fresh) ?? point[0]!} ${says[0]!}` : says.find(fresh) ?? says[0]!;
-  return fill(text, d.price) + (d.isFinal && d.price !== null ? ` ${from(FINAL_LINES[d.tell ?? "calm"])[0]!}` : "");
+  return fill(text, d.price) + (d.isFinal && d.price !== null ? ` ${from((own?.finals ?? FINAL_LINES)[d.tell ?? "calm"])[0]!}` : "");
 }
 
 export function openingLine(keeper: ShopkeeperId, asking: number, lang: Language): string {
@@ -98,7 +119,7 @@ export function openingLine(keeper: ShopkeeperId, asking: number, lang: Language
     return { friendly: `Come, come! This one is ${p}. Tell me, what do you think?`, stubborn: `${p}. Good quality costs money.`, fast: `Best piece in the market, ${p}! Shall I pack it?` }[keeper];
   }
   return {
-    friendly: `आइए बेटा, आइए! यह ${p} का है। बताइए, कैसा लगा?`,
+    friendly: `आओ बेटा, आओ! यह ${p} का है। बताओ, कैसा लगा?`,
     stubborn: `${p} का है। अच्छी quality का दाम होता है।`,
     fast: `Market का best piece है, ${p}! बोलिए, pack कर दूँ?`,
   }[keeper];

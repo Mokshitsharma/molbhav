@@ -47,7 +47,7 @@ export async function takeTurn(session: Session, transcript: string, english: st
     const said = await timed("phrase", () => (guessed ? early : word(decision)));
     // The nine regional languages have one template a situation. If that would repeat her too, the model's line is better.
     const canVary = !lastLines.some((l) => openingWord(l) === openingWord(reply));
-    const check = checkReply(said, decision, state.shopkeeperId, canVary ? lastLines : []);
+    const check = checkReply(said, decision, state.shopkeeperId, canVary ? lastLines : [], { lang: session.lang, now: transcript, before: session.turns.map((t) => t.text) });
     if (check.ok && !inScript(said, session.lang)) rejected = "wrong_language";
     else if (check.ok) {
       reply = said;

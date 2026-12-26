@@ -210,6 +210,8 @@ export function Deal({ first, back, focus, player, onClosed, onQuit, onDemo }: {
 
   const over = view.status !== "open";
   const firstTurn = lines.length === 1 && !back && (phase === "ready" || phase === "speaking");
+  /** A replay starts at a bluff the scorecard already named, so there is nothing to guess yet. */
+  const knownBluff = Boolean(back) && lines.length === back?.at(-1)?.lines.length;
   const { percent, old, tactic } = meter(Boolean(lines.at(-1)?.final), read, lastFinal);
   return (
     <Frame>
@@ -235,13 +237,18 @@ export function Deal({ first, back, focus, player, onClosed, onQuit, onDemo }: {
           </div>
           <p className="mt-1 text-xs opacity-85">{view.patience} / {view.maxPatience}</p>
         </div>
-        <div>
+        {knownBluff ? (
+          <div>
+            <p className="font-semibold">{t("Bluff meter")}</p>
+            <p className="mt-1 leading-tight font-semibold text-saffron">{t("This one was a bluff. What will you say now?")}</p>
+          </div>
+        ) : <div>
           <p className="flex flex-wrap justify-between gap-x-2 font-semibold"><span>{t("Bluff meter")}</span><span className={`tabular-nums ${old ? "font-normal opacity-85" : ""}`}>{percent === null ? "" : old ? t("Last final: {n}%", { n: percent }) : `${percent}%`}</span></p>
           <div className={`relative mt-1 h-2.5 rounded-sm bg-gradient-to-r from-clay-light via-saffron to-[#7fd08a] transition-opacity ${percent === null ? "opacity-30" : old ? "opacity-45" : ""}`} role="meter" aria-label="Estimated chance that this final price is a bluff" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent ?? undefined}>
             {percent !== null && <span className="absolute -top-1 h-4.5 w-1.5 -translate-x-1/2 rounded-full bg-white ring-2 ring-ink transition-[left] duration-500" style={{ left: `${percent}%` }} />}
           </div>
           <p className="mt-1 text-xs min-h-4 leading-tight opacity-85">{percent !== null && !old ? t(percent >= 50 ? "Likely a bluff (estimate)" : "Maybe real (estimate)") : tactic && TACTIC_TEXT[tactic] ? t(TACTIC_TEXT[tactic]) : old ? "" : t("Wakes up at “final price”")}</p>
-        </div>
+        </div>}
       </section>
 
       <section className="min-h-0 flex-1 space-y-2.5 overflow-y-auto px-5 py-3" aria-label="Conversation" aria-live="polite">

@@ -92,19 +92,21 @@ Everything below was measured, and the files are in `evals/results`.
 <!-- TODO (Mokshit): replace "5 to 10" and "9 out of 10" with the exact number of testers and their ratings from the Google Form. -->
 **First users** (December 2026): 5 to 10 people tried the app and rated it 9 out of 10 on average in a Google Form. This is a small early test, not a formal study.
 
-**Bluff meter** on 198 held-out "final price" claims made by the app's own shopkeepers. The question wording was picked on 214 other claims.
+**Bluff meter** on 187 held-out "final price" claims made by the app's own shopkeepers, 87 of them bluffs. The question wording was picked earlier, on other claims.
 
 | Method | Brier score (lower is better) | AUC |
 |---|---|---|
-| Always say the average rate | 0.213 | 0.50 |
-| Keyword rule | 0.195 | 0.65 |
-| **Prism, as used in the app** | **0.135** | **0.88** |
+| Always say the average rate | 0.259 | 0.50 |
+| **Keyword rule** | **0.192** | 0.77 |
+| Prism, as used in the app | 0.246 | 0.77 |
 
-It catches 94% of bluffs but recognises only 37% of honest finals, so it leans towards "bluff". An earlier version adjusted Prism's score with a small fitted curve. It did slightly worse on this same test (0.140), so it was removed. Our first question wording was worse than guessing. The shopkeepers' habits are part of the game and are described to Prism, so **this does not measure real shopkeepers**. For that reason the live shop screen shows no bluff percentage.
+This is worse than before. On 26 December we made honest finals more common, ran the test again on new claims, and Prism now loses to a simple keyword rule. It catches 93% of bluffs but recognises only 24% of honest finals, so it says "bluff" too often. Its old score was 0.135, on 198 claims of which 71% were bluffs. Treat the meter as a hint, not an answer. The shopkeepers' habits are part of the game and are described to Prism, so **this does not measure real shopkeepers**. For that reason the live shop screen shows no bluff percentage.
 
 **You be the shopkeeper** is a game, and Prism's guesses in it are not measured on real people. We picked the question on a few lines we wrote ourselves. Prism is told a rule of the game, that the lowest price is 18% to 42% below the first, but never your number. In those lines a calm "final" was believed once the price was about 18% down, and hurry or "I am losing money" was doubted at every price we tried. The guess only decides if the buyer believes you. Every price still comes from the code.
 
-**Strategy Lab** (simulated, `npm run lab`): buyers who kept bargaining politely after "final" got 3.7 points more discount than buyers who believed it (95% interval 3.4 to 3.9).
+**How often "final" is a bluff** (`npm run eval:finals`), 5,000 simulated deals with low, fair and high first offers: 62% (Sunita didi 65%, Gupta ji 65%, Raju bhai 56%). Before 26 December it was 85%, so "it is always a bluff" was nearly a winning guess. An honest final now appears in 47% of deals that last 4 to 6 turns, up from 21%. When the buyer opens high, 96% are still bluffs, because the price is still far above her lowest.
+
+**Strategy Lab** (simulated, `npm run lab`): buyers who kept bargaining politely after "final" got 5.8 points more discount than buyers who believed it (95% interval 5.6 to 6.1).
 
 **Scripted negotiations**, 20 deals and 80 Hinglish lines, typed, labelled before the first run, live models:
 
@@ -126,7 +128,6 @@ One line it misread: "sava do hazaar" (2,250) was heard as 2,500. When the model
 | Answers the point the buyer made, by a blind Gemma 4 judge | 17/41 | 40/41 |
 | Replies replaced by a template | 25% | 17% |
 | Median delay, typed line to written reply | 191 ms | 233 ms |
-| Bluff meter Brier score in these deals (lower is better) | 0.045 on 60 | 0.068 on 56 |
 
 **Nine more languages** (`npm run eval:languages`), 54 spoken lines, 6 in each language, through the full chain of live models:
 
@@ -200,6 +201,7 @@ The two newer features were tested the same way (`npm run load -- --newer`), tim
 | `npm run native-lines` | Rewrites the backup lines for those languages |
 | `npm run eval` | 20 scripted negotiations against the live models |
 | `npm run eval:bluff` | The held-out bluff meter test |
+| `npm run eval:finals` | How often "final" is a bluff. No key needed |
 | `npm run eval:replies` | 20 typed deals that check how the shopkeeper talks |
 | `npm run cowork` | Builds the tricks phrasebook from the file Cowork wrote |
 

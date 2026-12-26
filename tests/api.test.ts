@@ -52,7 +52,7 @@ describe("a voice turn", () => {
 
     mocks.transcribe.mockResolvedValue({ text: "साढ़े तीन हज़ार दूंगा", english: null });
     mocks.readIntent.mockResolvedValue({ intent: "offer", tactic: "none", offer: 3500 });
-    mocks.phrase.mockImplementation(async (d: { price: number; isFinal: boolean }) => `चलिए ₹${d.price} कर देते हैं।${d.isFinal ? " यह final है।" : ""}`);
+    mocks.phrase.mockImplementation(async (d: { price: number; isFinal: boolean }) => `चलो बेटा, ₹${d.price} कर देते हैं।${d.isFinal ? " यह final है।" : ""}`);
     const r = await (await say(s.token, { audio: new Blob(["x"], { type: "audio/webm" }) })).json();
     expect(r).toMatchObject({ heard: true, action: "counter", debug: { intentBy: "model", replyBy: "model" } });
     expect(r.view.currentPrice).toBeLessThan(4500);
@@ -78,7 +78,7 @@ describe("a voice turn", () => {
   });
 
   it("words the reply once when the quick guess was right, and again when it was wrong", async () => {
-    const line = async (d: { price: number; isFinal: boolean }) => `चलिए ₹${d.price} कर देते हैं।${d.isFinal ? " यह final है।" : ""}`;
+    const line = async (d: { price: number; isFinal: boolean }) => `चलो बेटा, ₹${d.price} कर देते हैं।${d.isFinal ? " यह final है।" : ""}`;
     const s = await (await start()).json();
     mocks.phrase.mockImplementation(line);
     mocks.readIntent.mockResolvedValue({ intent: "offer", tactic: "none", offer: 3500 });

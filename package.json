@@ -13,6 +13,7 @@
     "record-demo": "tsx --conditions=react-server --env-file=.env.local scripts/record-demo.ts",
     "lab": "tsx evals/strategy-lab.ts",
     "eval:languages": "tsx --conditions=react-server --env-file=.env.local evals/languages.ts",
+    "eval:finals": "tsx evals/final-share.ts",
     "eval:replies": "tsx --conditions=react-server --env-file=.env.local evals/replies.ts",
     "eval:bluff": "tsx --conditions=react-server --env-file=.env.local evals/prism-test.ts",
     "eval": "tsx --conditions=react-server --env-file=.env.local evals/run.ts",

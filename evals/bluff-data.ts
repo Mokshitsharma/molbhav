@@ -36,7 +36,7 @@ async function main() {
       s.recent = [...s.recent, { who: "buyer" as const, text }].slice(-5);
       deal = s.deal = state;
       const claim = decision.isFinal ? state.claims.at(-1)! : null;
-      const fallback = templateReply(decision, "hinglish");
+      const fallback = templateReply(decision, "hinglish", state.shopkeeperId);
       if (claim) {
         const frozen: Session = structuredClone(s);
         jobs.push({
@@ -45,7 +45,7 @@ async function main() {
             let text = fallback;
             let by = "template";
             const said = await phrase(decision, frozen, state.shopkeeperId).catch(() => "");
-            if (checkReply(said, decision, state.shopkeeperId).ok) { text = said; by = "model"; }
+            if (checkReply(said, decision, state.shopkeeperId, [], { lang: "hinglish" }).ok) { text = said; by = "model"; }
             frozen.recent.push({ who: "shopkeeper", text });
             return { deal: i, keeper: state.shopkeeperId, tell: claim.tell, bluff: claim.bluff, by, state: visibleState(frozen) };
           },
