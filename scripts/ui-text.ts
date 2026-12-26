@@ -70,6 +70,11 @@ const NOTES: Record<string, string> = {
   "Reading your bill…": "loading message. No gendered verb",
   "Quick, bluffs a lot": "describes a shopkeeper",
   "Proud, rarely lowers the price": "describes a shopkeeper who rarely lowers the price",
+  "What works on {name}?": "heading. {name} is a shopkeeper: which way of bargaining gets a discount from this shopkeeper",
+  "Buyers who agreed at the first “final” got only {discount}% off.": "these buyers paid the first price the shopkeeper called final, so their discount was small. Use the word final",
+  "In {runs} simulated bargains, buyers who gave true reasons and then started to leave got {discount}% off on average.": "simulated bargains: bargaining talks run by a computer, not barter. The buyers really began to walk out of the shop. They did not pretend",
+  "In {runs} simulated bargains, buyers who kept going and gave true reasons got {discount}% off on average.": "simulated bargains: bargaining talks run by a computer, not barter. Kept going: went on bargaining",
+  "In {runs} simulated bargains, buyers who kept going after “final” got {discount}% off on average.": "simulated bargains: bargaining talks run by a computer, not barter. Kept going: went on bargaining",
   "Bluff meter": "a gauge of how likely the shopkeeper is bluffing. Use the word bluff",
 };
 const client = new SarvamAIClient({ apiSubscriptionKey: process.env.SARVAM_API_KEY! });

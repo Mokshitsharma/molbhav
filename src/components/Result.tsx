@@ -92,6 +92,13 @@ export function Result({ token, moments, onReplay, item, keeper, onRetry, onChan
   return <Frame scroll><Card card={card} item={item} keeper={keeper} earlier={earlier} rival={replay ? null : rival} replay={replay} onReplay={(price) => (at(price) < 0 ? null : () => void goBack(price))} problem={error}>{actions}</Card></Frame>;
 }
 
+/** The Strategy Lab's winning ways, as full sentences so they can be translated. */
+const WAYS: Record<string, string> = {
+  hold: "In {runs} simulated bargains, buyers who kept going after “final” got {discount}% off on average.",
+  reasons: "In {runs} simulated bargains, buyers who kept going and gave true reasons got {discount}% off on average.",
+  walk: "In {runs} simulated bargains, buyers who gave true reasons and then started to leave got {discount}% off on average.",
+};
+
 export function Card({ card, item, keeper, earlier, rival = null, replay = false, onReplay, problem = null, children }: {
   card: Scorecard; item: string; keeper: ShopkeeperId; earlier: Attempt[]; rival?: Played | null; replay?: boolean; /** What the button beside a missed bluff does, or null for no button. */ onReplay?: (price: number) => (() => void) | null; problem?: string | null; children?: React.ReactNode;
 }) {
@@ -104,7 +111,7 @@ export function Card({ card, item, keeper, earlier, rival = null, replay = false
   const tried = lab.rows.filter((r) => r.keeper === keeper);
   const believe = tried.find((r) => r.strategy === "believe")!;
   const winner = tried.reduce((a, b) => (b.discount > a.discount ? b : a));
-  const top = { name: lab.strategies.find((s) => s.id === winner.strategy)!.name, discount: winner.discount };
+  const way = WAYS[winner.strategy];
   return (
     <div className="flex flex-1 flex-col gap-4 px-5 pt-4 pb-8">
       <div className="flex items-end justify-between gap-4 stage -mx-5 px-5 pt-3">
@@ -162,7 +169,7 @@ export function Card({ card, item, keeper, earlier, rival = null, replay = false
       {card.hitTarget && keeper !== "stubborn" && <p className="text-center">{t("Ready for a harder one? Try {name}, or set a lower target.", { name: KEEPER_NAMES.stubborn })}</p>}
       {children}
       {!replay && <button onClick={() => void shareScore(card, item, name)} className="btn-2 py-3 text-lg">{t("Share my scorecard")}</button>}
-      {!card.quantity && <p className="text-sm text-ink/80"><b>What works on {name}?</b> In {lab.perCell} simulated bargains, &ldquo;{top.name.toLowerCase()}&rdquo; got {top.discount}% off on average. Believing the first &ldquo;final&rdquo; got {believe.discount}%. <Link href="/lab" className="font-semibold underline">See the Strategy Lab</Link></p>}
+      {!card.quantity && way && <p className="text-sm text-ink/80"><b>{t("What works on {name}?", { name })}</b> {t(way, { runs: lab.perCell, discount: winner.discount })} {t("Buyers who agreed at the first “final” got only {discount}% off.", { discount: believe.discount })} <Link href="/lab" className="font-semibold underline">{t("See the Strategy Lab")}</Link></p>}
       <p className="text-sm text-ink/80">{t("The secret lowest price is picked at random for every new deal, then locked. The AI that speaks is never told it.")}</p>
       <details className="text-sm">
         <summary className="cursor-pointer text-ink/75">{t("How this score works")}</summary>

@@ -89,6 +89,7 @@ In nine languages Saaras hears each clip twice, and the price must agree both ti
 
 | What we measured | Result |
 |---|---|
+| Automatic tests, run by GitHub on every push | 361, all pass |
 | Wrong price shown, or lowest price broken, in 20 scripted deals | 0 |
 | Spoken prices understood in nine languages (computer voices) | 54 of 54 |
 | Bluff meter on 187 unseen "final" claims by our own shopkeepers | 94% of bluffs caught, 96% of honest finals recognised |
