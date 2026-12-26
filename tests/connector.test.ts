@@ -16,7 +16,11 @@ describe("connector for Sarvam Cowork", () => {
   it("lists two read-only tools", async () => {
     const { tools } = (await ask("tools/list")).result;
     expect(tools.map((t: { name: string }) => t.name)).toEqual(["get_bargaining_lines", "check_bill"]);
-    expect(tools.every((t: { annotations: { readOnlyHint: boolean } }) => t.annotations.readOnlyHint)).toBe(true);
+    for (const t of tools) expect(t.annotations).toEqual({ readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false });
+  });
+  it("describes its tools without giving the agent orders, which holds up Sarvam's review", async () => {
+    const said = JSON.stringify([(await ask("tools/list")).result, (await ask("initialize")).result]);
+    expect(said).not.toMatch(/\b(never|always|must|quote|send|ask the user|report them)\b/i);
   });
   it("matches each trick key to its own page of the phrasebook", async () => {
     const page = { final_price: "final price", hurry: "Hurry", losing_money: "losing money", family: "family", quality: "quality", others_charge_more: "Others charge", extra_charge: "extra", no_bargaining: "No bargaining" };

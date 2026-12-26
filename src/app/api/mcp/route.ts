@@ -36,7 +36,6 @@ export async function POST(req: Request) {
       protocolVersion: typeof asked === "string" && VERSIONS.includes(asked) ? asked : VERSIONS[0],
       capabilities: { tools: {} },
       serverInfo: { name: "molbhav", title: "MolBhav", version: "1.0.0" },
-      instructions: "Helps people in India bargain politely. Never suggest a price: use only what the user says they can pay, and only numbers printed on their bill.",
     });
   }
   if (method === "ping") return answer(id, {});

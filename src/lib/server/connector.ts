@@ -16,26 +16,33 @@ const rows = (what: string, label: string) => ({
   items: { type: "object", properties: { [label]: { type: "string" }, amount: { type: "number", description: "Rupees printed on that line" } }, required: [label, "amount"] },
 });
 
+/** Both tools only read: they change nothing, call no other service, and give the same answer every time. */
+const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+
+/**
+ * Descriptions say what a tool does and returns. How an agent should use it is in cowork/SKILL.md:
+ * Sarvam's review holds a connector whose descriptions give the agent orders.
+ */
 export const TOOLS = [
   {
     name: "get_bargaining_lines",
     title: "Polite replies to a shopkeeper's trick",
-    description: "What to say in Hinglish and English when an Indian shopkeeper uses a pressure line, such as \"this is my final price\". Returns 5 examples from the MolBhav phrasebook. Quote them as they are. Never choose or change the offer: ask the user what they can pay.",
+    description: "Returns 5 polite replies, in Hinglish and English, to one pressure line used by Indian shopkeepers, such as \"this is my final price\". The replies come from a fixed phrasebook. The offer appears in them only if it is given; no price is suggested.",
     inputSchema: {
       type: "object",
       properties: {
         trick: { type: "string", enum: TRICKS, description: "The pressure line the shopkeeper is using" },
-        offer: { type: "integer", minimum: 1, maximum: 10_000_000, description: "What the user says they can pay, in rupees. Leave it out if they have not said." },
+        offer: { type: "integer", minimum: 1, maximum: 10_000_000, description: "The price the shopper can pay, in rupees. Optional: without it, the replies have a blank." },
       },
       required: ["trick"],
       additionalProperties: false,
     },
-    annotations: { readOnlyHint: true, openWorldHint: false },
+    annotations: READ_ONLY,
   },
   {
     name: "check_bill",
     title: "Check a bill before paying",
-    description: "Adds up the lines of a shop bill, compares them with the printed total, and lists the add-on charges to bargain on. Send only numbers printed on the bill. The sums are done by code, so report them as they are.",
+    description: "Adds up the lines of a shop bill, compares them with the printed total, and lists the add-on charges. The sums are done by code. Nothing is stored.",
     inputSchema: {
       type: "object",
       properties: {
@@ -48,7 +55,7 @@ export const TOOLS = [
       required: ["items", "total"],
       additionalProperties: false,
     },
-    annotations: { readOnlyHint: true, openWorldHint: false },
+    annotations: READ_ONLY,
   },
 ];
 
