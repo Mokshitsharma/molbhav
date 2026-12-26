@@ -20,6 +20,7 @@
     "native-lines": "tsx --env-file=.env.local scripts/native-lines.ts",
     "ui-text": "tsx --env-file=.env.local scripts/ui-text.ts",
     "cowork": "tsx scripts/cowork-tricks.ts",
+    "price-agent": "tsx --env-file=.env.local scripts/price-agent.ts",
     "load": "tsx scripts/load-test.ts",
     "smoke": "tsx --conditions=react-server --env-file=.env.local scripts/smoke.ts"
   },

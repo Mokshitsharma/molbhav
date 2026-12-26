@@ -15,6 +15,7 @@ import { LanguagePicker } from "./LanguagePicker";
 import { QuickFill } from "./QuickFill";
 import { useLang } from "./lang";
 import { Lesson } from "./Lesson";
+import { MarketCheck } from "./MarketCheck";
 import { Wordmark } from "./ui";
 
 export const SAMPLE: Quote = { item: "Mixer grinder", askingPrice: 4500, targetPrice: 3600, shopkeeperId: "friendly", lang: "hinglish" };
@@ -76,17 +77,18 @@ export function Landing({ initial, starting, error, onStart, onCall, onDemo, onB
               ))}
             </div>
           </fieldset>
-          <div className="grid sm:grid-cols-[1fr_1.1fr]">
+          <div className="grid grid-cols-[minmax(0,1fr)] sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
             <div className="stage relative flex items-end justify-center pt-6 sm:pt-10">
               <span className="h-40 sm:h-64"><Keeper id={keeper} mood="idle" /></span>
               <p className="absolute top-4 right-4 rounded-2xl rounded-bl-sm bg-white px-4 py-1.5 font-display text-2xl shadow-soft sm:top-7 sm:right-6 sm:text-3xl">{Number.isFinite(a) && a > 0 ? formatRupees(a) : "…"}</p>
             </div>
-            <div className="flex flex-col justify-center gap-4 p-5 sm:p-8">
+            <div className="flex min-w-0 flex-col justify-center gap-4 p-5 sm:p-8">
               <div>
                 <p className="text-ink/75">{item === SAMPLE.item && a === SAMPLE.askingPrice ? tr("Sample quote") : tr("Your quote")}</p>
                 <p className="font-display text-3xl leading-tight sm:text-4xl">{item || "…"}</p>
                 <p className="mt-1 text-lg text-ink/75"><b className="text-ink">{Number.isFinite(a) ? formatRupees(a) : "–"}</b>, {tr("target")} <b className="text-ink">{target ? formatRupees(t) : "–"}</b></p>
               </div>
+              <MarketCheck item={item} quoted={a} target={t} onPick={(p) => setTarget(String(p))} />
               <button disabled={starting || Boolean(problem)} className="btn py-3.5 text-lg">{starting ? tr("Opening the shop…") : tr("Bargain now")}</button>
               {/* The voice agent speaks Hindi and English for now. */}
               {!isRegional(lang) && <button type="button" disabled={starting || Boolean(problem)} onClick={() => onCall(chosen)} className="btn-2 -mt-1.5 py-3">{tr("Practise on a call (beta)")}</button>}

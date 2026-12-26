@@ -13,6 +13,7 @@ import { formatRupees } from "@/lib/engine/numbers";
 import type { FromBill } from "./BillFlow";
 import { GoalBar } from "./GoalBar";
 import { LanguagePicker } from "./LanguagePicker";
+import { MarketCheck } from "./MarketCheck";
 import { QuickFill } from "./QuickFill";
 import { useLang } from "./lang";
 import { Frame, SendIcon } from "./ui";
@@ -172,6 +173,7 @@ export function Copilot({ from, player, onBack, onSavings }: { from: FromBill | 
             <label>{tr("Target (₹)")}<input className="field" inputMode="numeric" value={target} onChange={(e) => setTarget(e.target.value.replace(/\D/g, ""))} /></label>
             <label>{tr("Maximum (₹)")}<input className="field" inputMode="numeric" value={max} onChange={(e) => setMax(e.target.value.replace(/\D/g, ""))} /></label>
           </div>
+          <MarketCheck item={item} quoted={q} target={t} onPick={(p) => setTarget(String(p))} />
           <div className="rounded-2xl border border-ink/15 bg-white px-4 py-3">
             <p className="font-display text-xl font-medium">{tr("Ask the shopkeeper before listening")}</p>
             <p className="mt-1 text-sm">{tr("Say")}: &ldquo;<span lang={languageCode(theirs ?? lang)}>{consentLine(theirs ?? lang)}</span>&rdquo;{theirs && lang !== theirs && <> ({consentLine(lang)})</>} {tr("The phone listens only when you tap. The clip goes to Sarvam AI to be written down. This app does not store it.")}</p>
