@@ -12,6 +12,7 @@ import { FEEDBACK_ON } from "./Feedback";
 import { GoalBar } from "./GoalBar";
 import { Keeper, KEEPER_NAMES } from "./Keeper";
 import { LanguagePicker } from "./LanguagePicker";
+import { PriceTags } from "./PriceTags";
 import { QuickFill } from "./QuickFill";
 import { useLang } from "./lang";
 import { Lesson } from "./Lesson";
@@ -57,13 +58,16 @@ export function Landing({ initial, starting, error, onStart, onCall, onDemo, onB
         </div>
       </header>
 
-      <div className="mx-auto max-w-3xl px-5 pt-10 text-center sm:pt-14">
-        <h1 className="hero font-display text-[2.6rem] leading-[1.06] font-normal text-balance sm:text-6xl">{tr("“Final price” is not always final")}</h1>
-        <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-ink/80 text-balance">{tr("Practise here, where a mistake costs nothing. Then use it in a real shop.")}</p>
+      <div className="mx-auto grid max-w-6xl items-center gap-x-10 gap-y-4 px-5 pt-5 text-center sm:px-8 sm:pt-9 lg:grid-cols-2 lg:text-left">
+        <div>
+        <h1 className="hero font-display text-[2.4rem] leading-[1.06] font-normal text-balance sm:text-6xl">{tr("“Final price” is not always final")}</h1>
+        <p className="mx-auto mt-3 max-w-xl text-lg leading-relaxed text-ink/80 text-balance lg:mx-0">{tr("Practise here, where a mistake costs nothing. Then use it in a real shop.")}</p>
+        </div>
+        <PriceTags onPlay={onDemo} />
       </div>
 
       {/* The shop counter: pick who stands behind it, see the price, start. */}
-      <form className="mx-auto mt-9 max-w-4xl px-3 sm:px-8" onSubmit={(e) => { e.preventDefault(); if (!problem) onStart(chosen); }}>
+      <form className="mx-auto mt-5 max-w-4xl sm:mt-8 px-3 sm:px-8" onSubmit={(e) => { e.preventDefault(); if (!problem) onStart(chosen); }}>
         <div className="overflow-hidden rounded-3xl border-4 border-white/70 bg-white shadow-[0_30px_80px_-40px_#1e203380]">
           <fieldset>
             <legend className="sr-only">{tr("Choose a shopkeeper")}</legend>
@@ -78,8 +82,8 @@ export function Landing({ initial, starting, error, onStart, onCall, onDemo, onB
             </div>
           </fieldset>
           <div className="grid grid-cols-[minmax(0,1fr)] sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-            <div className="stage relative flex items-end justify-center pt-6 sm:pt-10">
-              <span className="h-40 sm:h-64"><Keeper id={keeper} mood="idle" /></span>
+            <div className="stage relative flex items-end justify-center pt-4 sm:pt-10">
+              <span className="h-28 sm:h-64"><Keeper id={keeper} mood="idle" /></span>
               <p className="absolute top-4 right-4 rounded-2xl rounded-bl-sm bg-white px-4 py-1.5 font-display text-2xl shadow-soft sm:top-7 sm:right-6 sm:text-3xl">{Number.isFinite(a) && a > 0 ? formatRupees(a) : "…"}</p>
             </div>
             <div className="flex min-w-0 flex-col justify-center gap-4 p-5 sm:p-8">

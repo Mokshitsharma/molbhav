@@ -54,6 +54,17 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   b.font-display { font-weight: 500; }
 }
 
+/* Paper price tags on a string. */
+.line::before { content: ""; position: absolute; inset: 7px 0 auto; height: 2px; border-radius: 2px; background: #1e2033; }
+.hang { background: #fff; border-radius: 10px 10px 16px 16px; box-shadow: 0 14px 30px -14px #1e203380; transform-origin: 50% 7px; animation: sway 0.9s ease-out both; }
+.hang::before { content: ""; position: absolute; top: 3px; width: 10px; height: 10px; border-radius: 50%; background: #ff9a4a; box-shadow: 0 0 0 3px #1e2033; }
+.hang-0 { rotate: -2deg; }
+.hang-1 { rotate: 1.5deg; animation-delay: 0.15s; }
+.hang-2 { rotate: -1deg; animation-delay: 0.3s; }
+.hang-true { background: #ffe3c9; }
+.struck { background: linear-gradient(#bf3f0c, #bf3f0c) center / 100% 2px no-repeat; }
+
+@keyframes sway { 0% { transform: rotate(9deg); } 45% { transform: rotate(-5deg); } 75% { transform: rotate(2deg); } 100% { transform: none; } }
 @keyframes pulse { from { outline: 0 solid #ff7a0e80; } to { outline: 18px solid #ff7a0e00; } }
 @keyframes talk { 50% { transform: scaleY(0.35); } }
 @keyframes blink { 0%, 95%, 100% { transform: none; } 97% { transform: scaleY(0.1); } }
