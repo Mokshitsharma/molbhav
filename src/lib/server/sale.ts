@@ -25,6 +25,10 @@ export const buyerSees = (s: Sale, latest: string, price: number) => ({
   seller_latest_line: latest,
 });
 
+/** Prism judges in well under a second. Past this the buyer goes on without its guess. */
+const JUDGE_MS = 2_000;
+const within = <T>(p: Promise<T | null>, ms: number) => Promise.race([p, new Promise<null>((r) => setTimeout(() => r(null), ms))]);
+
 /** One seller line in, one buyer line out. */
 export async function takeSale(sale: Sale, heard: string, english: string | null) {
   const { state } = sale;
@@ -33,26 +37,42 @@ export async function takeSale(sale: Sale, heard: string, english: string | null
   // Prism starts at once when the keywords say "final", beside the model that reads the line.
   const rules = sellerRules(text);
   const early = saidFinal(text) ? judge(rules.price) : null;
+  const recent = [...sale.recent, { who: "seller" as const, text: heard }].slice(-5);
+  const hear = (r: RawSeller) => {
+    const m = sellerMove(text, r, state);
+    if (english && m.price !== null && hearingsDiffer(withoutOneRupee(heard), text)) m.unclear = true;
+    return m;
+  };
+  // The keyword reading is usually right, so its reply is worded while the models work. After a "final"
+  // there are two possible replies, one if she believes it and one if not. Both are worded.
+  const worded = new Map<string, Promise<string>>();
+  const word = (d: SaleDecision) => {
+    const id = JSON.stringify(d);
+    const said = worded.get(id) ?? phraseBuyer(d, { ...sale, recent }, BUYER_NAME);
+    worded.set(id, said);
+    said.catch(() => {});
+    return said;
+  };
+  const likely = hear(rules);
+  for (const g of likely.final && !likely.unclear ? [0, 1] : [null]) void word(sell(state, likely, g).decision);
   let raw: RawSeller;
   try { raw = await readSale(heard, sale); } catch (e) { sarvamFailure("sale-intent", e); raw = rules; }
-  const move = sellerMove(text, raw, state);
-  if (english && move.price !== null && hearingsDiffer(withoutOneRupee(heard), text)) move.unclear = true;
-  const guess = move.final && !move.unclear ? await (early && move.price === rules.price ? early : judge(move.price)) : null;
+  const move = hear(raw);
+  const guess = move.final && !move.unclear ? await within(early && move.price === rules.price ? early : judge(move.price), JUDGE_MS) : null;
 
   const { state: next, decision } = sell(state, move, guess);
-  const recent = [...sale.recent, { who: "seller" as const, text: heard }].slice(-5);
-  const reply = await say(decision, { ...sale, recent });
+  const reply = await say(decision, sale.lang, word(decision));
   const prices = next.price === sale.prices.at(-1) ? sale.prices : [...sale.prices, next.price];
   const claimed = next.claims.length > state.claims.length ? next.claims.at(-1)! : null;
-  return { next: { ...sale, state: next, prices, recent: [...recent, { who: "buyer" as const, text: reply.text }].slice(-6) }, reply, claimed };
+  return { next: { ...sale, state: next, prices, recent: [...recent, { who: "buyer" as const, text: reply.text }].slice(-6) }, reply, claimed, asks: decision.reason === "confirm" || decision.reason === "ask_again" };
 }
 
-async function say(d: SaleDecision, sale: Sale): Promise<{ text: string; lang: Language }> {
+async function say(d: SaleDecision, lang: Language, line: Promise<string>): Promise<{ text: string; lang: Language }> {
   try {
-    const said = await phraseBuyer(d, sale, BUYER_NAME);
-    if (checkBuyer(said, d) && !NATIVE_SCALE.test(said) && inScript(said, sale.lang)) return { text: said, lang: sale.lang };
+    const said = await line;
+    if (checkBuyer(said, d) && !NATIVE_SCALE.test(said) && inScript(said, lang)) return { text: said, lang };
   } catch (e) { sarvamFailure("sale-phrase", e); }
-  return plain(buyerTemplate(d, sale.lang), sale.lang);
+  return plain(buyerTemplate(d, lang), lang);
 }
 /** Our own line, translated when the language is not one we write by hand. English if that fails. */
 export async function plain(line: string, lang: Language): Promise<{ text: string; lang: Language }> {

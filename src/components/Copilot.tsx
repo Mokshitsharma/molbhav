@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { codeOf, errorText, post, warmUp } from "@/lib/client/api";
+import { EarlyReply } from "@/lib/client/early";
+import { soundsFinished } from "@/lib/client/endpoint";
 import { logReal } from "@/lib/client/history";
 import type { Player } from "@/lib/client/player";
 import { startRecording, type Recording } from "@/lib/client/recorder";
@@ -49,11 +51,12 @@ export function Copilot({ from, player, onBack, onSavings }: { from: FromBill | 
   const [saved, setSaved] = useState<number | null>(null);
   const token = useRef("");
   const recording = useRef<Recording | null>(null);
+  const early = useRef<EarlyReply<Reply> | null>(null);
   const alive = useRef(true);
   const opening = useRef(false);
   useEffect(() => {
     alive.current = true;
-    return () => { alive.current = false; recording.current?.cancel(); player.stop(); };
+    return () => { alive.current = false; recording.current?.cancel(); early.current?.resume(); player.stop(); };
   }, [player]);
 
   const theirs = other && needTranslator(lang, other) ? other : null;
@@ -70,15 +73,20 @@ export function Copilot({ from, player, onBack, onSavings }: { from: FromBill | 
   const q = num(quoted), t = num(target), m = num(max);
   const problem = !item.trim() || !q || !t || !m ? "Fill in all four boxes." : q < 10 ? "The quoted price must be at least ₹10." : t >= q ? "Your target must be below the quoted price." : m < t || m > q ? "Your maximum must be between your target and the quoted price." : null;
 
+  const ask = (fill: (f: FormData) => void, signal?: AbortSignal) => post<Reply>("/api/copilot", () => { const f = new FormData(); fill(f); return f; }, signal);
+  /** The line for the shopkeeper's ears is almost always played, so load its voice at once. */
+  const load = (r: Reply) => { if (r.state === "ok" && r.say && r.speech) player.prepare(r.speech); };
+
   async function send(fill: (f: FormData) => void, fromClip = false) {
     setPhase("thinking");
     setError(null);
     try {
-      const r = await post<Reply>("/api/copilot", () => { const f = new FormData(); fill(f); return f; });
+      const started = fromClip ? await early.current?.take() : null;
+      const r = started && started.state !== "silence" ? started : await ask(fill);
       if (!alive.current) return;
       if (r.state === "silence") setError("silence");
       else if (r.state === "confirm") { token.current = r.token; setConfirm({ text: r.heard, meaning: r.meaning, theirs: fromClip }); setPrice(""); }
-      else { token.current = r.token; setAdvice(r); setConfirm(null); setSaid(true); setTyped(""); }
+      else { token.current = r.token; if (r !== started) load(r); setAdvice(r); setConfirm(null); setSaid(true); setTyped(""); }
     } catch (e) {
       if (alive.current) setError(codeOf(e));
     } finally {
@@ -94,6 +102,7 @@ export function Copilot({ from, player, onBack, onSavings }: { from: FromBill | 
     const { audio, spoke } = await rec.stop();
     if (!alive.current) return;
     if (spoke) return void send((f) => { next(f); f.set("audio", audio, "seller"); }, true);
+    early.current?.resume();
     setPhase("idle");
     setError("silence");
   }
@@ -105,7 +114,12 @@ export function Copilot({ from, player, onBack, onSavings }: { from: FromBill | 
     setError(null);
     warmUp();
     try {
-      const rec = await startRecording(() => void finish());
+      early.current = new EarlyReply<Reply>(
+        (audio, signal) => ask((f) => { next(f); f.set("audio", audio, "seller"); }, signal),
+        load,
+        (r) => r.state === "ok" && soundsFinished({ heard: true, transcript: r.heard ?? "", action: "", debug: { intent: "offer" } }),
+      );
+      const rec = await startRecording(() => void finish(), early.current);
       if (!alive.current || !opening.current) return rec.cancel();
       recording.current = rec;
       setPhase("listening");
@@ -120,6 +134,7 @@ export function Copilot({ from, player, onBack, onSavings }: { from: FromBill | 
     opening.current = false;
     recording.current?.cancel();
     recording.current = null;
+    early.current?.resume();
     void send((f) => { next(f); f.set("text", typed.trim()); });
   }
 
@@ -209,7 +224,7 @@ export function Copilot({ from, player, onBack, onSavings }: { from: FromBill | 
             {advice.tactic && ANSWER[advice.tactic] && <p className="rounded-lg bg-saffron/30 px-3 py-2 text-sm">{tr(ANSWER[advice.tactic])}</p>}
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               {!advice.say && advice.speech && <button onClick={() => play(advice.speech!)} className="font-semibold underline">{tr("Play in earphones (AI voice)")}</button>}
-              {mv.action === "offer" && <label className="flex items-center gap-2 font-semibold"><input type="checkbox" checked={said} onChange={(e) => setSaid(e.target.checked)} className="size-5 accent-navy" />{tr("I said this offer")}</label>}
+              {mv.action === "offer" && <label className="flex items-center gap-2 font-semibold"><input type="checkbox" checked={said} onChange={(e) => { early.current?.resume(); setSaid(e.target.checked); }} className="size-5 accent-navy" />{tr("I said this offer")}</label>}
             </div>
           </>
         )}

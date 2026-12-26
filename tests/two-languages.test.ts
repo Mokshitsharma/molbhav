@@ -80,6 +80,13 @@ describe("the shopper and the shopkeeper speak different languages", () => {
     const { body } = await send({ consent: "ta" });
     expect(open<SpeechTicket>("speech", body.speech)).toMatchObject({ lang: "ta", keeper: "whisper" });
   });
+  it("does not wait for Prism: a slow tip is left out", async () => {
+    const a = await begin("en", "ta");
+    m.readSeller.mockReturnValue(new Promise(() => {}));
+    m.transcribe.mockResolvedValue({ text: "4,200 ரூபாய்", english: "4,200 rupees" });
+    const { body } = await send({ token: a.body.token, audio: clip });
+    expect(body).toMatchObject({ state: "ok", current: 4200, tactic: null });
+  });
   it("changes nothing when both speak the same language", async () => {
     const { body } = await begin("hinglish", "hi");
     expect(body.say).toBeNull();

@@ -152,9 +152,9 @@ The two newer features were tested the same way (`npm run load -- --newer`), tim
 
 | Idea | What it does here |
 |---|---|
-| Speculative execution | 0.35 s into a pause the reply is already being worked out. If you keep talking, it is thrown away. Safe, because the deal lives in a token and only moves when the page keeps the new one |
+| Speculative execution | 0.35 s into a pause the reply is already being worked out, in the bargain, in **You be the shopkeeper** and in the shop helper. If you keep talking, it is thrown away. Safe, because the deal lives in a token and only moves when the page keeps the new one |
 | End of turn by meaning | "3500 में दे दो" is answered after a short pause. After "तीन हज़ार…" it waits longer, because "पाँच सौ" may follow |
-| Overlapping model calls | Keyword rules guess the meaning at once, so the reply is worded while the model checks. A wrong guess is worded again |
+| Overlapping model calls | Keyword rules guess the meaning at once, so the reply is worded while the model checks. A wrong guess is worded again. When you say "final" as the shopkeeper, both possible answers are worded while Prism decides which one fits. That cut the server's time for a typed line from about 0.45 s to 0.25 s (median of 16 lines each) |
 | Streaming and prefetch | Bulbul audio streams, and starts loading before your turn has officially ended |
 | Thinking sound | If the reply is late, the shopkeeper says "हम्म…" |
 | Rescue connection | Phones change networks. If a turn hangs for 2.5 s, a second try races it over a separate connection. If the network is gone, three more tries follow over about 6 s, so a short drop does not end the deal. Audio has its own rescue after 3 s |

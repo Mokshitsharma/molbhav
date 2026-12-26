@@ -21,7 +21,7 @@ const answer = (sale: Sale, reply: { text: string; lang: Sale["lang"] }, extra: 
 
 /** "You be the shopkeeper": `setup` starts a sale, `token` with `audio` or `text` takes a turn. */
 export async function POST(req: Request) {
-  if (limited(req, "sell", 30, 300)) return fail("rate_limited");
+  if (limited(req, "sell", 40, 500)) return fail("rate_limited");
   if (Number(req.headers.get("content-length") ?? 0) > MAX_AUDIO + 64 * 1024) return fail("too_large");
   const form = await req.formData().catch(() => null);
   if (!form) return fail("bad_request");
@@ -55,6 +55,6 @@ export async function POST(req: Request) {
   } else return fail("bad_request");
 
   text = text.slice(0, 300);
-  const { next, reply, claimed } = await takeSale(sale, text, english?.slice(0, 300) || null);
-  return answer(next, reply, { transcript: text, claimed });
+  const { next, reply, claimed, asks } = await takeSale(sale, text, english?.slice(0, 300) || null);
+  return answer(next, reply, { transcript: text, claimed, asks });
 }

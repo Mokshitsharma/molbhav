@@ -15,13 +15,15 @@ import { open, seal } from "@/lib/server/token";
 
 export const maxDuration = 30;
 const MAX_AUDIO = 2 * 1024 * 1024;
+/** The tip about pressure is extra. Once the line is ready, it waits this long for Prism and no more. */
+const TIP_MS = 300;
 
 const setup = z
   .object({ item: z.string().trim().min(1).max(80), quoted: z.number().int().min(MIN_PRICE).max(MAX_PRICE), target: z.number().int().min(1), max: z.number().int().min(1), lang: z.enum(LANGUAGES).default("hinglish"), theirs: z.enum(LANGUAGES).optional() })
   .refine((s) => s.target <= s.max && s.max <= s.quoted && s.target < s.quoted);
 
 /** The move for the state we are in, worded and ready to say. */
-async function advise(s: CopilotState, reading: Reading | null) {
+async function advise(s: CopilotState) {
   const lang = s.lang ?? "hinglish";
   const theirs = needTranslator(lang, s.theirs) ? s.theirs : null;
   const move = copilotMove(theirs ? { ...s, lang: "en" } : s);
@@ -59,12 +61,11 @@ async function advise(s: CopilotState, reading: Reading | null) {
     token: seal("copilot", next, SESSION_TTL), speech: theirs && !say ? null : seal("speech", ticket, SPEECH_TTL),
     say,
     move: { ...move, line }, current: s.current, lastOffer: s.lastOffer,
-    tactic: reading?.tactic ?? null,
   };
 }
 
 export async function POST(req: Request) {
-  if (limited(req, "copilot", 20, 200)) return fail("rate_limited");
+  if (limited(req, "copilot", 40, 400)) return fail("rate_limited");
   if (Number(req.headers.get("content-length") ?? 0) > MAX_AUDIO + 64 * 1024) return fail("too_large");
   const form = await req.formData().catch(() => null);
   if (!form) return fail("bad_request");
@@ -81,7 +82,7 @@ export async function POST(req: Request) {
     try { raw = JSON.parse(start); } catch { /* handled below */ }
     const p = setup.safeParse(raw);
     if (!p.success) return fail("bad_request");
-    return Response.json({ state: "ok", ...(await advise({ ...p.data, current: p.data.quoted, lastOffer: null, suggested: null, heard: [], openers: 0 }, null)) });
+    return Response.json({ state: "ok", ...(await advise({ ...p.data, current: p.data.quoted, lastOffer: null, suggested: null, heard: [], openers: 0 })), tactic: null });
   }
 
   const token = form.get("token");
@@ -126,15 +127,11 @@ export async function POST(req: Request) {
   if (price !== null) s.current = price;
   if (text) s.heard = [...s.heard, text].slice(-4);
 
-  let reading: Reading | null = null;
   // No bluff percentage here: the meter was only tested on this game's shopkeepers.
-  if (text) {
-    try {
-      reading = await readSeller({ setting: "A real shop in India. Prices in rupees.", item: s.item, first_price: s.quoted, price_now: s.current, buyer_last_offer: s.lastOffer, seller_lines: s.heard }, false);
-    } catch (e) {
-      sarvamFailure("prism", e);
-    }
-  }
-  const [advice, means] = await Promise.all([advise(s, reading), meaning]);
-  return Response.json({ state: "ok", heard: text, meaning: means, ...advice });
+  const reading: Promise<Reading | null> = text
+    ? readSeller({ setting: "A real shop in India. Prices in rupees.", item: s.item, first_price: s.quoted, price_now: s.current, buyer_last_offer: s.lastOffer, seller_lines: s.heard }, false).catch((e) => { sarvamFailure("prism", e); return null; })
+    : Promise.resolve(null);
+  const [advice, means] = await Promise.all([advise(s), meaning]);
+  const tip = await Promise.race([reading, new Promise<null>((r) => setTimeout(() => r(null), TIP_MS))]);
+  return Response.json({ state: "ok", heard: text, meaning: means, ...advice, tactic: tip?.tactic ?? null });
 }

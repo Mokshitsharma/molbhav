@@ -122,6 +122,25 @@ describe("the API", () => {
     expect(JSON.stringify(r.body.view)).not.toContain(String(sale.state.budget));
     expect(m.judgeFinal).toHaveBeenCalledTimes(1);
   });
+  it("words both answers to a final while Prism decides, and says the one that fits", async () => {
+    const s = await begin();
+    m.readSale.mockResolvedValue({ price: 4300, final: true, accepts: false });
+    m.phraseBuyer.mockImplementation(async (d: { reason: string; price: number }) => (d.reason === "doubts_final" ? `Hmm, ₹${d.price}?` : `मान लिया, ₹${d.price}।`));
+    let decide!: (p: number) => void;
+    m.judgeFinal.mockReturnValue(new Promise((r) => { decide = r; }));
+    const turn = call({ token: s.body.token, text: "4300 final hai" });
+    await vi.waitFor(() => expect(m.phraseBuyer).toHaveBeenCalledTimes(2));
+    decide(0.9);
+    expect((await turn).body.reply).toMatch(/^Hmm/);
+    expect(m.phraseBuyer).toHaveBeenCalledTimes(2);
+  });
+  it("goes on without Prism's guess after 2 seconds", async () => {
+    const s = await begin();
+    m.readSale.mockResolvedValue({ price: 4300, final: true, accepts: false });
+    m.judgeFinal.mockReturnValue(new Promise(() => {}));
+    const r = await call({ token: s.body.token, text: "4300 final hai" });
+    expect(r.body.claimed).toMatchObject({ price: 4300, guess: null });
+  });
   it("still plays when every model is down", async () => {
     const s = await begin();
     m.readSale.mockRejectedValue(new Error("down"));

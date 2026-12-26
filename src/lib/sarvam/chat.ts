@@ -234,7 +234,7 @@ export async function copilotLine(move: CopilotMove, state: CopilotState, lang: 
         { role: "user", content: JSON.stringify({ item: state.item, seller_said: state.heard.slice(-2), example: move.line }) },
       ],
     },
-    5,
+    3,
   );
   return unquote(said);
 }

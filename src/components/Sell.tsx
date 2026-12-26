@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { codeOf, errorText, post, warmUp } from "@/lib/client/api";
+import { EarlyReply } from "@/lib/client/early";
+import { soundsFinished } from "@/lib/client/endpoint";
 import { Player } from "@/lib/client/player";
 import { startRecording, type Recording } from "@/lib/client/recorder";
 import { formatRupees } from "@/lib/engine/numbers";
@@ -12,7 +14,7 @@ import { LangProvider, useLang } from "./lang";
 import { LanguagePicker } from "./LanguagePicker";
 import { Bubble, Frame, SendIcon } from "./ui";
 
-interface Reply { heard: boolean; token: string; speech: string; reply: string; view: SaleView; transcript?: string; claimed?: SellerClaim | null }
+interface Reply { heard: boolean; token: string; speech: string; reply: string; view: SaleView; transcript?: string; claimed?: SellerClaim | null; /** She did not catch the price and asks again. */ asks?: boolean }
 type Phase = "ready" | "listening" | "thinking" | "speaking";
 interface Line { who: "seller" | "buyer"; text: string; claim?: SellerClaim | null }
 const GOOD_NAMES: Record<GoodId, string> = { saree: "Silk saree", mixer: "Mixer grinder", headphones: "Wireless headphones" };
@@ -32,12 +34,13 @@ function Game() {
   const token = useRef("");
   const player = useRef<Player | null>(null);
   const recording = useRef<Recording | null>(null);
+  const early = useRef<EarlyReply<Reply> | null>(null);
   const opening = useRef(false);
   const alive = useRef(true);
   const end = useRef<HTMLDivElement>(null);
   useEffect(() => {
     alive.current = true;
-    return () => { alive.current = false; recording.current?.cancel(); player.current?.stop(); };
+    return () => { alive.current = false; recording.current?.cancel(); early.current?.resume(); player.current?.stop(); };
   }, []);
   useEffect(() => { end.current?.scrollIntoView({ block: "nearest" }); }, [lines, error]);
 
@@ -64,17 +67,21 @@ function Game() {
     } catch (e) { if (alive.current) { setError(codeOf(e)); setPhase("ready"); } }
   }
 
-  async function send(part: { audio: Blob } | { text: string }): Promise<boolean> {
-    player.current?.stop();
+  type Part = { audio: Blob } | { text: string };
+  const ask = (part: Part, signal?: AbortSignal) => post<Reply>("/api/sell", () => {
+    const f = new FormData();
+    f.set("token", token.current);
+    if ("audio" in part) f.set("audio", part.audio, "turn"); else f.set("text", part.text);
+    return f;
+  }, signal);
+
+  async function send(part: Part): Promise<boolean> {
+    if ("text" in part) { early.current?.resume(); player.current?.stop(); }
     setPhase("thinking");
     setError(null);
     try {
-      const r = await post<Reply>("/api/sell", () => {
-        const f = new FormData();
-        f.set("token", token.current);
-        if ("audio" in part) f.set("audio", part.audio, "turn"); else f.set("text", part.text);
-        return f;
-      });
+      let r = await early.current?.take();
+      if (!r?.heard) r = await ask(part);
       if (!alive.current) return true;
       if (!r.heard) throw "silence";
       token.current = r.token;
@@ -96,6 +103,7 @@ function Game() {
     const { audio, spoke } = await rec.stop();
     if (!alive.current) return;
     if (spoke) return void send({ audio });
+    early.current?.resume();
     setPhase("ready");
     setError("silence");
   }
@@ -107,7 +115,12 @@ function Game() {
     setError(null);
     warmUp();
     try {
-      const rec = await startRecording(() => void finish());
+      early.current = new EarlyReply<Reply>(
+        (audio, signal) => ask({ audio }, signal),
+        (r) => { if (r.heard) player.current?.prepare(r.speech); },
+        (r) => soundsFinished({ heard: r.heard, transcript: r.transcript ?? "", action: r.asks ? "clarify" : "", debug: { intent: "offer" } }),
+      );
+      const rec = await startRecording(() => void finish(), early.current);
       if (!alive.current || !opening.current) return rec.cancel();
       recording.current = rec;
       setPhase("listening");
@@ -214,7 +227,7 @@ function Game() {
                   {phase === "listening" ? <rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor" /> : (<><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></>)}
                 </svg>
               </button>
-              <button onClick={() => { player.current?.stop(); recording.current?.cancel(); recording.current = null; setPhase("ready"); setView(null); }} disabled={phase === "thinking"} className="justify-self-end px-1 py-2 text-right text-sm leading-tight font-semibold underline">{t("Close my shop")}</button>
+              <button onClick={() => { early.current?.resume(); player.current?.stop(); recording.current?.cancel(); recording.current = null; setPhase("ready"); setView(null); }} disabled={phase === "thinking"} className="justify-self-end px-1 py-2 text-right text-sm leading-tight font-semibold underline">{t("Close my shop")}</button>
             </div>
             <p className="mt-1.5 text-center text-sm font-semibold" role="status">{t(PHASE_TEXT[phase])}</p>
             <form onSubmit={submit} className="mt-1.5 flex gap-2">
