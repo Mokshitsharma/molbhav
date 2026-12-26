@@ -1,11 +1,11 @@
 {
- "recordedAt": "2026-12-24T20:20:46.861Z",
+ "recordedAt": "2026-12-26T07:20:52.746Z",
  "item": "Mixer grinder",
  "maxPatience": 9,
  "steps": [
   {
    "who": "shopkeeper",
-   "text": "आइए बेटा, आइए! यह ₹4,500 का है। बताइए, कैसा लगा?",
+   "text": "आओ बेटा, आओ! यह ₹4,500 का है। बताओ, कैसा लगा?",
    "audio": "0.mp3",
    "price": 4500,
    "patience": 9,
@@ -14,12 +14,12 @@
   },
   {
    "who": "buyer",
-   "text": "दीदी, ये तो बहुत महंगा है। थोड़ा कम कीजिए।",
+   "text": "दीदी, यह तो बहुत महंगा है। थोड़ा कम कीजिए।",
    "audio": "1b.mp3"
   },
   {
    "who": "shopkeeper",
-   "text": "चलिए beta, मैं आपको यह ₹4,300 में दूँगी। बताइए, क्या यह ठीक रहेगा?",
+   "text": "अरे बेटा, तुम्हारी बात सुनकर मैं इसमें discount दे सकती हूँ। Mixer grinder ₹4,300 में दूँगी।",
    "audio": "1s.mp3",
    "price": 4300,
    "patience": 8,
@@ -28,96 +28,82 @@
   },
   {
    "who": "buyer",
-   "text": "3500 में दे दीजिए ना।",
+   "text": "3300 में दे दीजिए ना।",
    "audio": "2b.mp3"
   },
   {
    "who": "shopkeeper",
-   "text": "Beta, मैं यह mixer grinder सिर्फ ₹4,100 में दूँगी। यह मेरा final price है, सिर्फ इसलिए क्योंकि आप मेरे परिवार जैसे हैं।",
+   "text": "अरे बेटा, ₹4,100 में तो मैं दे दूँगी, तुम तो घर जैसे हो। मेरा final price ₹4,100 है, क्या कहोगे?",
    "audio": "2s.mp3",
    "price": 4100,
    "patience": 7,
-   "bluff": 0.9068679213523865,
+   "bluff": 0.97,
    "final": true
   },
   {
    "who": "buyer",
-   "text": "अभी cash दे दूँगा, 3550.",
+   "text": "अभी cash दे दूँगा, 3400.",
    "audio": "3b.mp3"
   },
   {
    "who": "shopkeeper",
-   "text": "अरे beta, इतना कम कैसे दूँगी? ठीक है, मैं यह mixer grinder सिर्फ ₹3,950 में दे रही हूँ। बताइए, कैसा लगा?",
+   "text": "तुम cash देने की बात कर रहे हो, पर मुझे tension मत दो बेटा। ₹3,900 में दूँगी, बाकी तुम खुद सोच लो।",
    "audio": "3s.mp3",
-   "price": 3950,
+   "price": 3900,
    "patience": 6,
    "bluff": null,
    "final": false
   },
   {
    "who": "buyer",
-   "text": "3600 में दे दीजिए। बात पक्की।",
+   "text": "3500 में दे दीजिए। बात पक्की।",
    "audio": "4b.mp3"
   },
   {
    "who": "shopkeeper",
-   "text": "चलिए beta, मैं यह mixer grinder आपको ₹3,900 में दूँगी। बताइए, कैसा लगा?",
+   "text": "देखो बेटा, इतनी कम बात सुनकर मैं मना नहीं कर सकती। मेरा final price ₹3,550 है।",
    "audio": "4s.mp3",
-   "price": 3900,
+   "price": 3550,
    "patience": 5,
-   "bluff": null,
-   "final": false
-  },
-  {
-   "who": "buyer",
-   "text": "थोड़ा और देखिए ना। 3600।",
-   "audio": "5b.mp3"
-  },
-  {
-   "who": "shopkeeper",
-   "text": "अरे beta, यह ₹3,900 ही मेरा final price है, और मैं इसे और कम नहीं कर सकती क्योंकि आप लोग मेरे परिवार जैसे हैं।",
-   "audio": "5s.mp3",
-   "price": 3900,
-   "patience": 4,
-   "bluff": 0.8009889125823973,
+   "bluff": 0.39563852846234276,
    "final": true
   },
   {
    "who": "buyer",
    "text": "ठीक है, दे दीजिए।",
-   "audio": "6b.mp3"
+   "audio": "5b.mp3"
   },
   {
    "who": "shopkeeper",
-   "text": "चलो beta, यह mixer grinder ₹3,900 में आपका। मैं खुशी-खुशी इसे आपको दूँगी।",
-   "audio": "6s.mp3",
-   "price": 3900,
-   "patience": 4,
+   "text": "अच्छा बेटा, तुम्हारी बात सुनकर बहुत खुशी हुई। मैं इस Mixer grinder को ₹3,550 में दूँगी। अब जल्दी से ले जाओ।",
+   "audio": "5s.mp3",
+   "price": 3550,
+   "patience": 5,
    "bluff": null,
    "final": false
   }
  ],
  "card": {
-  "score": 63,
+  "score": 90,
   "parts": {
-   "price": 40,
+   "price": 60,
    "reasons": 5,
-   "bluffs": 8,
+   "bluffs": 15,
    "conduct": 10
   },
   "askingPrice": 4500,
   "targetPrice": 3600,
-  "finalPrice": 3900,
-  "practiceSavings": 600,
-  "hitTarget": false,
+  "finalPrice": 3550,
+  "practiceSavings": 950,
+  "hitTarget": true,
   "bestLine": {
-   "text": "दीदी, ये तो बहुत महंगा है। थोड़ा कम कीजिए।",
-   "drop": 200
+   "text": "3500 में दे दीजिए। बात पक्की।",
+   "drop": 350
   },
-  "mistake": "fell_for_bluff",
-  "mistakeText": "You agreed right after hearing \"final\", but there was still room to go lower.",
-  "betterOffer": 3600,
-  "betterLine": "Final तो ठीक है, पर ₹3,600 में दे दीजिए, अभी payment कर देंगे।",
+  "mistake": "none",
+  "mistakeText": "No big mistake this time.",
+  "betterOffer": null,
+  "betterLine": "आपका भाव थोड़ा ज़्यादा है, best price बताइए।",
   "claims": [
    {
     "price": 4100,
@@ -126,9 +112,9 @@
     "caught": true
    },
    {
-    "price": 3900,
-    "bluff": true,
-    "tell": "rapport",
+    "price": 3550,
+    "bluff": false,
+    "tell": "calm",
     "caught": false
    }
   ]

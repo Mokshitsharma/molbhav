@@ -1,6 +1,7 @@
 /**
  * Records one real run for the "recorded demo". Buyer lines are scripted and
  * spoken by Bulbul; everything the shopkeeper does comes from the live app.
+ * The deal (0.98) was picked because it has a bluff and an honest "final" in it.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { finalFacts } from "@/lib/engine/bluff";
@@ -15,7 +16,7 @@ import { transcribe } from "@/lib/sarvam/stt";
 import { speak } from "@/lib/sarvam/tts";
 import type { Session } from "@/lib/server/session";
 
-const LINES = ["दीदी, ये तो बहुत महँगा है, थोड़ा कम कीजिए।", "साढ़े तीन हज़ार में दे दीजिए ना।", "अभी cash दे दूँगा, पैंतीस सौ पचास।", "छत्तीस सौ में दे दीजिए, बात पक्की।", "थोड़ा और देखिए ना, छत्तीस सौ।", "ठीक है, दे दीजिए।"];
+const LINES = ["दीदी, ये तो बहुत महँगा है, थोड़ा कम कीजिए।", "तैंतीस सौ में दे दीजिए ना।", "अभी cash दे दूँगा, चौंतीस सौ।", "पैंतीस सौ में दे दीजिए, बात पक्की।", "ठीक है, दे दीजिए।"];
 
 async function say(text: string, keeper: ShopkeeperId, file: string) {
   const parts: Uint8Array[] = [];
@@ -27,7 +28,7 @@ async function say(text: string, keeper: ShopkeeperId, file: string) {
 
 async function main() {
   mkdirSync("public/demo", { recursive: true });
-  let deal = createDeal({ shopkeeperId: "friendly", item: "Mixer grinder", askingPrice: 4500, targetPrice: 3600, random: Number(process.argv[2] ?? 0.62) });
+  let deal = createDeal({ shopkeeperId: "friendly", item: "Mixer grinder", askingPrice: 4500, targetPrice: 3600, random: Number(process.argv[2] ?? 0.98) });
   const open = openingLine("friendly", 4500, "hinglish");
   await say(open, "friendly", "0.mp3");
   const session: Session = { deal, lang: "hinglish", recent: [{ who: "shopkeeper", text: open }], turns: [] };
