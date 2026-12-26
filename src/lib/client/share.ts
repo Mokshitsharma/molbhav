@@ -44,12 +44,12 @@ export async function scoreImage(card: Scorecard, item: string, name: string): P
   const navy = g.createLinearGradient(0, 550, 0, 735);
   navy.addColorStop(0, "#3a3f5c"); navy.addColorStop(1, "#1e2033");
   g.fillStyle = navy; g.beginPath(); g.roundRect(70, 550, 940, 185, 32); g.fill();
-  g.fillStyle = "#fff"; g.font = `600 38px ${body}`; wrap(g, item, 115, 617, 850, 44, 1);
+  g.fillStyle = "#fff"; g.font = `600 38px ${body}`; wrap(g, card.quantity ? `${item}, ${card.quantity.toLocaleString("en-IN")} pieces` : item, 115, 617, 850, 44, 1);
   g.font = `400 66px ${display}`;
   g.fillText(card.finalPrice === null ? "No deal this time" : `${formatRupees(card.askingPrice)} to ${formatRupees(card.finalPrice)}`, 115, 696);
   g.fillStyle = ink; g.font = `600 46px ${body}`;
   const bluffs = card.claims.filter((x) => x.bluff);
-  if (card.finalPrice !== null) g.fillText(`Practice savings ${formatRupees(card.practiceSavings)}`, 74, 810);
+  if (card.finalPrice !== null) g.fillText(`Practice savings ${formatRupees(card.practiceSavings * (card.quantity ?? 1))}`, 74, 810);
   if (bluffs.length) { g.fillStyle = "#bf3f0c"; g.fillText(`Bluffs caught: ${bluffs.filter((x) => x.caught).length} of ${bluffs.length}`, 74, 870); }
   g.fillStyle = ink; g.font = `400 40px ${body}`;
   if (card.bestLine) wrap(g, `Best line: “${card.bestLine.text}”`, 74, 935, 930, 48, 2);

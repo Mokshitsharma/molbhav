@@ -3,7 +3,7 @@ import type { PublicView } from "@/lib/engine/engine";
 import type { Language } from "@/lib/engine/reply";
 import type { ShopkeeperId } from "@/lib/engine/types";
 
-export interface Quote { item: string; askingPrice: number; targetPrice: number; shopkeeperId: ShopkeeperId; lang: Language }
+export interface Quote { item: string; /** Pieces, when a shop owner buys stock. */ quantity?: number; askingPrice: number; targetPrice: number; shopkeeperId: ShopkeeperId; lang: Language }
 export interface SessionReply { token: string; speech: string; reply: string; view: PublicView }
 export interface Line { who: "buyer" | "shopkeeper"; text: string; final?: boolean }
 /** A "final" the buyer may want to go back to. The token is that turn's, still encrypted. */

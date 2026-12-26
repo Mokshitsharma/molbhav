@@ -34,8 +34,8 @@ export function remember(card: Scorecard, item: string, shopkeeperId: Shopkeeper
   const all = list<Attempt>(read(KEYS.attempts));
   const { askingPrice, targetPrice, finalPrice, score, practiceSavings, mistake } = card;
   const claims = card.claims.map(({ bluff, caught, tell }) => ({ bluff, caught, tell }));
-  write(KEYS.attempts, [...all, { at: Date.now(), item, askingPrice, targetPrice, shopkeeperId, score, finalPrice, savings: practiceSavings, mistake, claims }].slice(-50));
-  return all.filter((a) => a.item === item && a.askingPrice === askingPrice && a.targetPrice === targetPrice && a.shopkeeperId === shopkeeperId);
+  write(KEYS.attempts, [...all, { at: Date.now(), item, ...(card.quantity && { quantity: card.quantity }), askingPrice, targetPrice, shopkeeperId, score, finalPrice, savings: practiceSavings, mistake, claims }].slice(-50));
+  return all.filter((a) => a.item === item && a.askingPrice === askingPrice && a.targetPrice === targetPrice && a.shopkeeperId === shopkeeperId && a.quantity === card.quantity);
 }
 
 /** A real purchase, as reported by the user on this device. */

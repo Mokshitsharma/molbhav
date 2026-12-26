@@ -33,6 +33,7 @@ No microphone and no time? Tap the price tags at the top to hear a recorded barg
 | **At the shop now** | With permission, tap to hear a real shopkeeper and get one line to say back. It never goes above your maximum and never suggests a lie. The phone can say it in the shopkeeper's language |
 | **Check the price online** | A search agent finds what the item costs today, with links. It found prices for 10 of 10 everyday items, and none for two nonsense ones |
 | **Check a bill** | Photograph it. Finds add-on charges and adding mistakes, and gives you three things to say |
+| **[For shop owners](https://molbhav-six.vercel.app/supply)** | Practise with a company salesman over the rate of your stock. Say "one rupee less" or "50 paise less", and see what it saves on the whole order: ₹1 on 500 pieces is ₹500 |
 | **You be the shopkeeper** | Swap sides, say "final price" in your own voice, and see if you can fool the AI buyer |
 | **Practise on a call (beta)** | A hands-free call with Gupta ji, in Hindi, Hinglish or English |
 | **Keep a savings goal** | Report what you really paid. Practice deals never count. The app remembers which tricks you fall for |
@@ -113,6 +114,7 @@ The full tables, the failures and what we have not tested are in [docs/results.m
 ## Limits
 
 - Practice savings are not real savings, and the shopkeepers' limits are not market prices.
+- In a stock deal the company's lowest rate is 6% to 13% below its first rate. That is a game setting, not real trade data.
 - Native speakers have reviewed none of the nine languages besides Hindi. The recorded demo and Strategy Lab are in English.
 - Real shopkeepers, mobile data and noisy markets have not been measured yet. [More limits](docs/engineering.md#limits).
 

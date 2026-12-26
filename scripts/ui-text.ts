@@ -10,6 +10,15 @@ import { uiProblem, uiStrings } from "./ui-strings";
 
 /** Short labels that could mean several things. */
 const NOTES: Record<string, string> = {
+  "Buying stock for your shop?": "heading for a small shop owner who buys goods in bulk from a company to sell. Not the stock market",
+  "Practise with a company salesman before the real one comes.": "for a shop owner. The salesman sells the company's goods to shops",
+  "Practise getting a better rate for your stock": "for a shop owner. Rate: price for one piece. Stock: goods for the shop",
+  "Own a shop? Bargain with the company": "heading for shop owners: bargain with the company that supplies their goods",
+  "Bargain for the rate": "button: start bargaining over the price of one piece", "Rate you want (₹)": "the price for one piece the shop owner wants to pay",
+  "Company's rate for one (₹)": "the price for one piece the company asks", "How many pieces": "how many pieces are ordered",
+  "{amount} saved so far": "money saved by bargaining up to now", "Your rate would have saved {amount} more.": "if the deal had closed at the rate you wanted, you would have saved this much more",
+  "Saving with ₹1 less per piece": "followed by an amount of money", "Saving with 50 paise less per piece": "followed by an amount of money",
+  "Who comes to sell?": "choose which salesman comes to your shop to sell",
   "You be the shopkeeper": "title of a game: the user plays the shopkeeper and an AI plays the buyer",
   "Open my shop": "button: the user, as shopkeeper, starts the game", "Close my shop": "button: the user, as shopkeeper, stops the game",
   "Your secret lowest price": "the lowest price at which the user, as shopkeeper, may sell",

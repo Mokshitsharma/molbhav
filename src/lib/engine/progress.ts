@@ -6,7 +6,7 @@ import type { ShopkeeperId, Tell } from "./types";
 export interface Goal { amount: number; year: number; /** Purchases before this do not count. */ from: number }
 export interface Purchase { at: number; item: string; quoted: number; paid: number }
 export interface Practice {
-  at: number; item: string; askingPrice: number; targetPrice: number; shopkeeperId: ShopkeeperId; score: number; finalPrice: number | null;
+  at: number; item: string; /** Pieces, in a stock deal. */ quantity?: number; askingPrice: number; targetPrice: number; shopkeeperId: ShopkeeperId; score: number; finalPrice: number | null;
   /** Missing on attempts saved by older versions. */
   mistake?: Mistake;
   claims?: { bluff: boolean; caught: boolean; tell: Tell }[];

@@ -30,19 +30,21 @@ const clean = (t: string) => t.normalize("NFD").replace(/\u093c/g, "").normalize
  * Two hearings of one clip, in the buyer's language and in English. If both contain
  * a price and none match, someone misheard, so the shopkeeper should ask.
  */
-export function hearingsDiffer(native: string, english: string): boolean {
-  const prices = (s: string) => parseAmounts(s, { strict: true }).map((a) => a.value).filter((v) => v >= 100);
+export function hearingsDiffer(native: string, english: string, from = 100): boolean {
+  const prices = (s: string) => parseAmounts(s, { strict: true }).map((a) => a.value).filter((v) => v >= from);
   const a = prices(native), b = prices(english);
   return a.length > 0 && b.length > 0 && !a.some((v) => b.includes(v));
 }
+
+interface Context { currentPrice: number; pendingOffer: number | null; /** Set when a shop owner buys stock. */ quantity?: number }
 
 /**
  * toMove for any language. Our number parser reads Hindi and English, so other languages
  * are read from their English hearing. A disagreement makes the shopkeeper ask.
  */
-export function understand(text: string, english: string | null, raw: RawIntent, ctx: { currentPrice: number; pendingOffer: number | null }): BuyerMove {
+export function understand(text: string, english: string | null, raw: RawIntent, ctx: Context): BuyerMove {
   const move = toMove(english || text, raw, ctx);
-  return english && move.offer !== null && hearingsDiffer(text, english) ? { ...move, offerUnclear: true } : move;
+  return english && move.offer !== null && hearingsDiffer(text, english, ctx.quantity ? 1 : 100) ? { ...move, offerUnclear: true } : move;
 }
 
 /** Keyword reader used when the language model is unavailable. */
@@ -62,17 +64,32 @@ export function heuristicIntent(transcript: string): RawIntent {
   return { intent, tactic, offer: amounts.length === 1 && !amounts[0].ambiguous ? amounts[0].value : null };
 }
 
+/** "कम", "less", "off": the number is how much to take off, not the price. */
+const TAKE_OFF = /(kam|kum|less|off|reduce|lower|cut|down|ghata|कम|घटा)/;
+
+/**
+ * "एक रुपया कम कीजिए" on a rate for one piece asks for one rupee less. Returns how much, or null.
+ * In a normal shop nobody argues over so little, so it is only read this way for stock.
+ */
+function takenOff(t: string, value: number, ctx: Context): number | null {
+  return ctx.quantity && value > 0 && value <= ctx.currentPrice * 0.2 && TAKE_OFF.test(t) ? value : null;
+}
+
 /**
  * Turn the model's reading into an engine move. The model picks which spoken
  * number is the offer, but a number that was not spoken is never used.
  */
-export function toMove(transcript: string, raw: RawIntent, ctx: { currentPrice: number; pendingOffer: number | null }): BuyerMove {
+export function toMove(transcript: string, raw: RawIntent, ctx: Context): BuyerMove {
   const t = clean(transcript);
   const amounts = parseAmounts(transcript);
   let confirms: BuyerMove["confirms"] = null;
   if (ctx.pendingOffer !== null) confirms = NO.test(t) ? "no" : YES.test(t) ? "yes" : null;
 
   const move: BuyerMove = { intent: raw.intent, tactic: raw.tactic, offer: null, confirms };
+  if (amounts.length === 1 && raw.intent !== "leave") {
+    const takeOff = takenOff(t, amounts[0].value, ctx);
+    if (takeOff !== null) return { ...move, intent: "ask_discount", takeOff };
+  }
   if (raw.intent !== "offer" && raw.intent !== "accept") return move;
 
   if (amounts.length === 0) {
@@ -80,6 +97,9 @@ export function toMove(transcript: string, raw: RawIntent, ctx: { currentPrice: 
     if (raw.offer) move.offerUnclear = true;
     return move;
   }
+
+  // "साढ़े अठारह में दीजिए" is 18.50 for one piece, not a price with its hundreds left out.
+  if (ctx.quantity && amounts.length === 1 && amounts[0].ambiguous && amounts[0].value >= ctx.currentPrice * 0.5) amounts[0].ambiguous = false;
 
   const spoken = amounts.find((a) => a.value === raw.offer) ?? (amounts.length === 1 ? amounts[0] : null);
   if (!spoken) return { ...move, offerUnclear: true };

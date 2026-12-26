@@ -5,7 +5,7 @@ import type { DealState, ShopkeeperId } from "./types";
 /** What one player did. No names, no words they said. */
 export interface Played { finalPrice: number | null; score: number; bluffs: number; caught: number }
 /** Sealed into the link. The floor and seed never leave the server unsealed. */
-export interface Challenge { item: string; askingPrice: number; targetPrice: number; shopkeeperId: ShopkeeperId; floor: number; seed: number; played: Played }
+export interface Challenge { item: string; /** Pieces, in a stock deal. */ quantity?: number; askingPrice: number; targetPrice: number; shopkeeperId: ShopkeeperId; floor: number; seed: number; played: Played }
 /** What the friend may see before playing. */
 export type PublicChallenge = Omit<Challenge, "floor" | "seed">;
 
@@ -14,9 +14,9 @@ export function played(card: Pick<Scorecard, "finalPrice" | "score" | "claims">)
   return { finalPrice: card.finalPrice, score: card.score, bluffs: bluffs.length, caught: bluffs.filter((c) => c.caught).length };
 }
 export function makeChallenge(d: DealState, p: Played): Challenge {
-  return { item: d.item, askingPrice: d.askingPrice, targetPrice: d.targetPrice, shopkeeperId: d.shopkeeperId, floor: d.floor, seed: d.seed, played: p };
+  return { item: d.item, ...(d.quantity && { quantity: d.quantity }), askingPrice: d.askingPrice, targetPrice: d.targetPrice, shopkeeperId: d.shopkeeperId, floor: d.floor, seed: d.seed, played: p };
 }
-export const publicChallenge = ({ item, askingPrice, targetPrice, shopkeeperId, played: p }: Challenge): PublicChallenge => ({ item, askingPrice, targetPrice, shopkeeperId, played: p });
+export const publicChallenge = ({ item, quantity, askingPrice, targetPrice, shopkeeperId, played: p }: Challenge): PublicChallenge => ({ item, ...(quantity && { quantity }), askingPrice, targetPrice, shopkeeperId, played: p });
 
 /** The same shopkeeper in the same mood, with the same secret lowest price. */
 export function dealFrom(c: Challenge): DealState {

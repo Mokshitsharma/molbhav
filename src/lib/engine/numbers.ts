@@ -116,8 +116,16 @@ function tokenize(text: string): Token[] {
 
 const isGive = (t: Token | undefined) => t?.t === "num" && (t.word === "do" || t.word === "दो");
 
+/** "18 rupees 50 paise" and "50 paise" become ₹18.50 and ₹0.50. */
+const HALF = "(\\d{1,2}|pachaa?s|fifty|पचास)";
+const PAISE = "(?:paise|paisa|paisey|पैसे|पैसा)";
+const RUPEES_PAISE = new RegExp(`(\\d+)\\s*(?:rs|rupees?|rupaye|रुपये|रुपए|रुपया)\\s*(?:and |aur |और )?${HALF}\\s*${PAISE}`, "gi");
+const ONLY_PAISE = new RegExp(`${HALF}\\s*${PAISE}`, "gi");
+const asPaise = (w: string) => (/^\d/.test(w) ? w.padStart(2, "0") : "50");
+const joinPaise = (text: string) => text.replace(RUPEES_PAISE, (_, r: string, p: string) => ` ₹${r}.${asPaise(p)} `).replace(ONLY_PAISE, (_, p: string) => ` ₹0.${asPaise(p)} `);
+
 export function parseAmounts(text: string, opts: ParseOptions = {}): Amount[] {
-  const tokens = tokenize(text);
+  const tokens = tokenize(joinPaise(text));
   const found: Amount[] = [];
   let i = 0;
 
@@ -214,5 +222,7 @@ export function suggestScaled(value: number, currentPrice: number): number | nul
 }
 
 export function formatRupees(n: number): string {
-  return "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: 0 });
+  // Only a rate for one piece has 50 paise in it. Anything finer is an average, shown in whole rupees.
+  const paise = Number.isInteger(n) || !Number.isInteger(n * 2) ? 0 : 2;
+  return "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: paise, maximumFractionDigits: paise });
 }

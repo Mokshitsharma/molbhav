@@ -47,6 +47,7 @@ export function Challenge({ token, starting, error, onStart, onHome }: {
           <div className="tag mb-3 px-6 py-2.5 text-right">
             <p className="max-w-44 truncate text-sm font-semibold">{c.item}</p>
             <p className="font-display text-3xl leading-tight font-medium">{formatRupees(c.askingPrice)}</p>
+            {c.quantity && <p className="text-xs font-semibold">{t("{n} pieces", { n: c.quantity.toLocaleString("en-IN") })}</p>}
             <p className="text-xs">{KEEPER_NAMES[c.shopkeeperId]}</p>
           </div>
         </div>

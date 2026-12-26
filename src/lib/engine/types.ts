@@ -43,6 +43,8 @@ export type Status = "open" | "deal" | "shopkeeper_left" | "buyer_left";
 export interface DealState {
   shopkeeperId: ShopkeeperId;
   item: string;
+  /** Pieces ordered, when a shop owner buys stock. Every price is then for one piece. */
+  quantity?: number;
   askingPrice: number;
   /** Set by the user. Never used to choose the floor. */
   targetPrice: number;
@@ -70,6 +72,8 @@ export interface BuyerMove {
   offer: number | null;
   /** The amount was not clear enough to act on. */
   offerUnclear?: boolean;
+  /** Stock deals only: "one rupee less". How much to take off the rate now, which is not an offer. */
+  takeOff?: number;
   /** Reply to "did you say X?" */
   confirms?: "yes" | "no" | null;
 }

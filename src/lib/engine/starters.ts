@@ -9,5 +9,5 @@ export const STARTERS = ["Please reduce the price a little.", "Please give it fo
 export const HINGLISH_STARTERS = ["थोड़ा कम कीजिए ना।", "{price} में दे दीजिए।", "यह मेरे budget से ज़्यादा है।"];
 
 /** From the buyer's own numbers only. The floor is not known here. */
-export const firstOffer = (askingPrice: number, targetPrice: number) =>
-  nextOffer({ currentPrice: askingPrice, targetPrice, lastOffer: null, usedTactics: [] });
+export const firstOffer = (askingPrice: number, targetPrice: number, quantity?: number) =>
+  nextOffer({ currentPrice: askingPrice, targetPrice, lastOffer: null, usedTactics: [], quantity });

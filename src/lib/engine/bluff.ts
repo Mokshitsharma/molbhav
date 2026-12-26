@@ -1,3 +1,4 @@
+import { squeeze } from "./supply";
 import type { DealState, ShopkeeperId } from "./types";
 
 /** Everything here can be seen or heard by the buyer. The secret lowest price is never used. */
@@ -28,5 +29,7 @@ export function bluffChance(f: FinalFacts, pressure: number): number {
 /** The facts for the shopkeeper's latest line, or null if they did not call the price final. */
 export function finalFacts(d: DealState): FinalFacts | null {
   const claim = d.claims.at(-1);
-  return claim?.round === d.round ? { shopkeeperId: d.shopkeeperId, askingPrice: d.askingPrice, price: claim.price } : null;
+  // Stock prices move less, so a drop there counts for more.
+  const price = claim && d.askingPrice - (d.askingPrice - claim.price) / squeeze(d.quantity);
+  return claim?.round === d.round && price !== undefined ? { shopkeeperId: d.shopkeeperId, askingPrice: d.askingPrice, price } : null;
 }

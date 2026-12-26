@@ -63,7 +63,7 @@ export function Result({ token, moments, onReplay, item, keeper, onRetry, onChan
       {card && dare && <div className="col-span-2"><ChallengeButton token={dare} item={item} askingPrice={card.askingPrice} finalPrice={card.finalPrice} /></div>}
       <button onClick={onRetry} className={`${dare ? "btn-2" : "btn"} py-3 text-lg`}>{t("Try again")}</button>
       <button onClick={onChange} className="btn-2 py-3 text-lg">{t("Change deal")}</button>
-      {card && (
+      {card && !card.quantity && (
         <section className="col-span-2 mt-1 rounded-2xl border border-ink/15 bg-white px-5 py-4">
           <h2 className="font-display text-xl font-medium text-navy">{t("Buying it for real?")}</h2>
           <p className="mt-0.5">{t("Take your target of {price} into the shop. The app gives you one line to say at a time.", { price: formatRupees(card.targetPrice) })}</p>
@@ -120,13 +120,14 @@ export function Card({ card, item, keeper, earlier, rival = null, replay = false
       {rival && <Versus me={played(card)} friend={rival} />}
 
       <div className="tag px-7 py-3">
-        <p className="text-sm font-semibold">{item}</p>
+        <p className="text-sm font-semibold">{item}{card.quantity ? `, ${t("{n} pieces", { n: card.quantity.toLocaleString("en-IN") })}` : ""}</p>
         <p className="font-display text-2xl font-medium">
           {card.finalPrice === null ? t("No deal") : <><s className="opacity-60">{formatRupees(card.askingPrice)}</s> {formatRupees(card.finalPrice)}</>}
         </p>
         <p>
-          {card.finalPrice !== null && <><b>{t("Practice savings {amount}", { amount: formatRupees(card.practiceSavings) })}</b>. </>}{card.hitTarget ? t("Target reached.") : t("Your target was {price}.", { price: formatRupees(card.targetPrice) })}
+          {card.finalPrice !== null && <><b>{t("Practice savings {amount}", { amount: formatRupees(card.practiceSavings * (card.quantity ?? 1)) })}</b>. </>}{card.hitTarget ? t("Target reached.") : t("Your target was {price}.", { price: formatRupees(card.targetPrice) })}
         </p>
+        {card.quantity && card.finalPrice !== null && !card.hitTarget && <p className="mt-1 font-semibold text-clay">{t("Your rate would have saved {amount} more.", { amount: formatRupees((card.finalPrice - card.targetPrice) * card.quantity) })}</p>}
       </div>
 
       <section className="rounded-2xl counter px-5 py-4 text-white">
@@ -161,7 +162,7 @@ export function Card({ card, item, keeper, earlier, rival = null, replay = false
       {card.hitTarget && keeper !== "stubborn" && <p className="text-center">{t("Ready for a harder one? Try {name}, or set a lower target.", { name: KEEPER_NAMES.stubborn })}</p>}
       {children}
       {!replay && <button onClick={() => void shareScore(card, item, name)} className="btn-2 py-3 text-lg">{t("Share my scorecard")}</button>}
-      <p className="text-sm text-ink/80"><b>What works on {name}?</b> In {lab.perCell} simulated bargains, &ldquo;{top.name.toLowerCase()}&rdquo; got {top.discount}% off on average. Believing the first &ldquo;final&rdquo; got {believe.discount}%. <Link href="/lab" className="font-semibold underline">See the Strategy Lab</Link></p>
+      {!card.quantity && <p className="text-sm text-ink/80"><b>What works on {name}?</b> In {lab.perCell} simulated bargains, &ldquo;{top.name.toLowerCase()}&rdquo; got {top.discount}% off on average. Believing the first &ldquo;final&rdquo; got {believe.discount}%. <Link href="/lab" className="font-semibold underline">See the Strategy Lab</Link></p>}
       <p className="text-sm text-ink/80">{t("The secret lowest price is picked at random for every new deal, then locked. The AI that speaks is never told it.")}</p>
       <details className="text-sm">
         <summary className="cursor-pointer text-ink/75">{t("How this score works")}</summary>

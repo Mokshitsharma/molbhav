@@ -20,7 +20,7 @@ export const SAYS_FINAL = /(final|last price|last word|फाइनल|फ़ा
 /** Hundred, thousand or lakh in words. The parser cannot read these, so the price must be in digits. */
 export const NATIVE_SCALE = /(হাজার|লাখ|লক্ষ|শো(?=[\s।,.!?]|$)|હજાર|લાખ|સો(?=[\s,.!?]|$)|ಸಾವಿರ|ನೂರ|ಲಕ್ಷ|യിരം|യിരത്ത|നൂറ|ന്നൂറ|ഞ്ഞൂറ|ലക്ഷ|ହଜାର|ଶହ|ଲକ୍ଷ|ਹਜ਼ਾਰ|ਹਜ਼ਾਰ|ਹਜਾਰ|ਸੌ(?=[\s।,.!?]|$)|ਲੱਖ|யிரம்|யிரத்|நூறு|நூற்|லட்ச|వేల|వెయ్యి|వంద|ొందల|లక్ష)/;
 /** "₹4,300 दूँगा" says the shopkeeper pays. He sells: "₹4,300 में दूँगा". */
-const PAYS_BUYER = /₹\s?[\d,]+\s*(रुपये|रुपए|rupees)?\s*(ही|तो)?\s*(दूँग|दूंग|दूँग|देंग|दे (दूँग|दूंग|देंग|देत|सकत)|देत[ाीे])/;
+const PAYS_BUYER = /₹\s?[\d,]+(?:\.\d+)?\s*(रुपये|रुपए|rupees)?\s*(ही|तो)?\s*(दूँग|दूंग|दूँग|देंग|दे (दूँग|दूंग|देंग|देत|सकत)|देत[ाीे])/;
 const MALE = /([ूऊ][ंँ]गा|(सकता|रहा|देता|करता|जाता) (हूँ|हूं))/;
 const FEMALE = /([ूऊ][ंँ]गी|(सकती|रही|देती|करती|जाती) (हूँ|हूं))/;
 
@@ -40,7 +40,7 @@ const SAYS_SAME = new RegExp([
 
 /** The first word, which is what the ear notices. Any price counts as the same word. */
 export function openingWord(text: string): string {
-  return text.toLowerCase().replace(/₹\s?[\d,]+/g, "₹").replace(/[^\p{L}\p{M}\p{N}₹\s]/gu, " ").trim().split(/\s+/)[0] ?? "";
+  return text.toLowerCase().replace(/₹\s?[\d,]+(?:\.\d+)?/g, "₹").replace(/[^\p{L}\p{M}\p{N}₹\s]/gu, " ").trim().split(/\s+/)[0] ?? "";
 }
 
 /** The language of the reply, and what the buyer said now and before. */
@@ -112,7 +112,16 @@ export function templateReply(d: Decision, lang: Language, keeper: ShopkeeperId 
   return fill(text, d.price) + (d.isFinal && d.price !== null ? ` ${from((own?.finals ?? FINAL_LINES)[d.tell ?? "calm"])[0]!}` : "");
 }
 
-export function openingLine(keeper: ShopkeeperId, asking: number, lang: Language): string {
+export function openingLine(keeper: ShopkeeperId, asking: number, lang: Language, quantity?: number): string {
+  if (quantity && !isRegional(lang)) {
+    const rate = formatRupees(asking), n = quantity.toLocaleString("en-IN");
+    if (lang === "en") return { friendly: `Good to see you again! For ${n} pieces, the rate is ${rate} each. How does that sound?`, stubborn: `Company rate is ${rate} a piece, for ${n} pieces. The brand sells itself.`, fast: `${n} pieces at ${rate} each, ready to ship today! Shall I write the order?` }[keeper];
+    return {
+      friendly: `आओ बेटा, आओ! ${n} piece का rate ${rate} per piece है। बताओ, कैसा लगा?`,
+      stubborn: `${n} piece के लिए company rate ${rate} per piece है। Brand का नाम ही काफ़ी है।`,
+      fast: `${n} piece, ${rate} per piece, माल आज ही निकल जाएगा! बोलिए, order लिख लूँ?`,
+    }[keeper];
+  }
   if (isRegional(lang)) return fill(native[lang][SHOPKEEPERS[keeper].gender][`open_${keeper}`], asking);
   const p = formatRupees(asking);
   if (lang === "en") {

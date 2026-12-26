@@ -24,8 +24,8 @@ const MANNER: Record<ShopkeeperId, string> = { friendly: "Warm, patient", stubbo
 const VIDEO = "https://youtu.be/sLsf9yYDIbo";
 const ROW = "block rounded-2xl border border-ink/12 bg-white px-5 py-4 text-left leading-snug hover:border-ink/30";
 
-export function Landing({ initial, starting, error, onStart, onCall, onDemo, onBill, onShop, onSavings }: {
-  initial: Quote; starting: boolean; error: string | null; onStart: (q: Quote) => void; onCall: (q: Quote) => void; onDemo: () => void; onBill: () => void; onShop: () => void; onSavings: () => void;
+export function Landing({ initial, starting, error, onStart, onCall, onDemo, onBill, onShop, onSupply, onSavings }: {
+  initial: Quote; starting: boolean; error: string | null; onStart: (q: Quote) => void; onCall: (q: Quote) => void; onDemo: () => void; onBill: () => void; onShop: () => void; onSupply: () => void; onSavings: () => void;
 }) {
   const [keeper, setKeeper] = useState<ShopkeeperId>(initial.shopkeeperId);
   const { lang, t: tr } = useLang();
@@ -130,6 +130,10 @@ export function Landing({ initial, starting, error, onStart, onCall, onDemo, onB
         <button type="button" onClick={onBill} className="rounded-3xl bg-white p-7 text-left shadow-soft">
           <b className="font-display text-2xl font-normal sm:text-3xl">{tr("Check a bill")}</b>
           <span className="mt-1 block text-ink/80">{tr("Find add-on fees and adding mistakes")}</span>
+        </button>
+        <button type="button" onClick={onSupply} className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 rounded-3xl bg-[#ffe3c9] p-7 text-left shadow-soft md:col-span-2 md:px-10">
+          <span className="min-w-0 flex-1 basis-64"><b className="font-display text-2xl font-normal sm:text-4xl">{tr("Own a shop? Bargain with the company")}</b><span className="mt-1 block text-ink/80 sm:text-lg">{tr("Practise getting a better rate for your stock")}</span></span>
+          <span className="rounded-2xl bg-white px-5 py-3 text-center"><span className="block text-sm font-semibold">{tr("₹1 less on 500 pieces")}</span><span className="block font-display text-4xl">₹500</span></span>
         </button>
       </section>
 

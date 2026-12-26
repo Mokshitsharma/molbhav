@@ -224,6 +224,7 @@ export function Deal({ first, back, focus, player, onClosed, onQuit, onDemo }: {
           <p className="max-w-40 truncate text-xs font-semibold">{view.item}</p>
           <p className="font-display text-4xl leading-none font-medium">{formatRupees(view.currentPrice)}</p>
           <p className="mt-1 text-xs">{view.currentPrice < view.askingPrice && <s className="mr-2 opacity-70">{formatRupees(view.askingPrice)}</s>}{t("target")} {formatRupees(view.targetPrice)}</p>
+          {view.quantity && <p className="mt-1 border-t border-ink/10 pt-1 text-xs font-semibold">{t("{n} pieces: {total}", { n: view.quantity.toLocaleString("en-IN"), total: formatRupees(view.currentPrice * view.quantity) })}{view.currentPrice < view.askingPrice && <span className="block text-clay">{t("{amount} saved so far", { amount: formatRupees((view.askingPrice - view.currentPrice) * view.quantity) })}</span>}</p>}
         </div>
       </section>
 
@@ -260,7 +261,7 @@ export function Deal({ first, back, focus, player, onClosed, onQuit, onDemo }: {
             {l.final && <span className="mt-1 block text-xs font-semibold text-clay">{t("Said “final”. Real or bluff?")}</span>}
           </Bubble>
         ))}
-        {firstTurn && <Starters asking={view.askingPrice} target={view.targetPrice} onPick={(text) => void send({ text })} />}
+        {firstTurn && <Starters asking={view.askingPrice} target={view.targetPrice} quantity={view.quantity ?? undefined} onPick={(text) => void send({ text })} />}
         {error && (
           <p role="alert" className="rounded-lg bg-clay/10 px-4 py-2 text-sm text-clay">
             {t(errorText(error))} {OUTAGE.has(error) && <button onClick={onDemo} className="font-semibold underline">{t("Play the recorded demo")}</button>}
@@ -308,9 +309,9 @@ export function Deal({ first, back, focus, player, onClosed, onQuit, onDemo }: {
 }
 
 /** Three true lines for a buyer who does not know how to start. */
-function Starters({ asking, target, onPick }: { asking: number; target: number; onPick: (text: string) => void }) {
+function Starters({ asking, target, quantity, onPick }: { asking: number; target: number; quantity?: number; onPick: (text: string) => void }) {
   const { t, lang } = useLang();
-  const offer = { price: formatRupees(firstOffer(asking, target)) };
+  const offer = { price: formatRupees(firstOffer(asking, target, quantity)) };
   const lines = lang === "hinglish" ? HINGLISH_STARTERS.map((s) => fill(s, offer)) : STARTERS.map((s) => t(s, offer));
   return (
     <div className="flex flex-col items-end gap-2 pt-1">

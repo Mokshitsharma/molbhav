@@ -1,4 +1,5 @@
 import { SHOPKEEPERS } from "./shopkeepers";
+import { isRate, MAX_PIECES, MIN_PIECES, rateStep, squeeze } from "./supply";
 import type { BuyerMove, DealState, Decision, ShopkeeperId } from "./types";
 
 export const MAX_ROUNDS = 14;
@@ -26,6 +27,7 @@ const FIRST_REPLY = 0.1;
 export interface NewDeal {
   shopkeeperId: ShopkeeperId;
   item: string;
+  quantity?: number;
   askingPrice: number;
   targetPrice: number;
   /** 0..1. Injected so tests and simulations are reproducible. */
@@ -33,24 +35,29 @@ export interface NewDeal {
 }
 
 export function createDeal(d: NewDeal): DealState {
-  const { askingPrice, targetPrice } = d;
-  if (!Number.isInteger(askingPrice) || askingPrice < MIN_PRICE || askingPrice > MAX_PRICE) {
+  const { askingPrice, targetPrice, quantity } = d;
+  if (quantity !== undefined) {
+    if (!Number.isInteger(quantity) || quantity < MIN_PIECES || quantity > MAX_PIECES) throw new RangeError("Quantity is out of range");
+    if (!isRate(askingPrice) || !isRate(targetPrice)) throw new RangeError("Rate is out of range");
+  } else   if (!Number.isInteger(askingPrice) || askingPrice < MIN_PRICE || askingPrice > MAX_PRICE) {
     throw new RangeError("Asking price is out of range");
   }
-  if (!Number.isInteger(targetPrice) || targetPrice < 1 || targetPrice >= askingPrice) {
+  if ((quantity === undefined && !Number.isInteger(targetPrice)) || targetPrice < 1 || targetPrice >= askingPrice) {
     throw new RangeError("Target must be below the asking price");
   }
   const keeper = SHOPKEEPERS[d.shopkeeperId];
   const [lo, hi] = keeper.floorRange;
-  const share = lo + (hi - lo) * Math.min(1, Math.max(0, d.random));
+  const share = 1 - (1 - (lo + (hi - lo) * Math.min(1, Math.max(0, d.random)))) * squeeze(quantity);
+  const step = quantity ? rateStep(askingPrice) : 1;
   return {
     shopkeeperId: d.shopkeeperId,
     item: d.item,
+    ...(quantity !== undefined && { quantity }),
     askingPrice,
     targetPrice,
     seed: Math.floor(d.random * 0x7fffffff),
     claims: [],
-    floor: Math.min(askingPrice, Math.ceil(askingPrice * share)),
+    floor: Math.min(askingPrice, Math.ceil((askingPrice * share) / step) * step),
     currentPrice: askingPrice,
     patience: keeper.patience,
     round: 0,
@@ -73,8 +80,8 @@ function chance(seed: number, round: number): number {
 }
 
 /** Shopkeepers speak in round figures. Rounds up, so it can never cross the floor. */
-function roundUp(price: number, asking: number): number {
-  const step = asking >= 50_000 ? 500 : asking >= 5_000 ? 100 : asking >= 1_000 ? 50 : asking >= 200 ? 10 : 1;
+function roundUp(price: number, { askingPrice: asking, quantity }: DealState): number {
+  const step = quantity ? rateStep(asking) : asking >= 50_000 ? 500 : asking >= 5_000 ? 100 : asking >= 1_000 ? 50 : asking >= 200 ? 10 : 1;
   return Math.ceil(price / step) * step;
 }
 
@@ -85,9 +92,12 @@ function nextPrice(s: DealState, boost: number, offer: number | null): number {
   const gap = s.currentPrice - bottom;
   if (gap <= 0) return s.currentPrice;
   const left = s.currentPrice - s.floor;
-  if (s.concessions.length > 0 && left <= s.askingPrice * LAST_STEP) return Math.min(s.currentPrice, roundUp(bottom, s.askingPrice));
+  if (s.concessions.length > 0 && left <= s.askingPrice * LAST_STEP * squeeze(s.quantity)) return Math.min(s.currentPrice, roundUp(bottom, s));
   const share = Math.min(0.9, keeper.concession * keeper.decay ** s.concessions.length * boost);
-  return Math.min(s.currentPrice, Math.max(s.floor, roundUp(s.currentPrice - gap * share, s.askingPrice)));
+  const price = Math.min(s.currentPrice, Math.max(s.floor, roundUp(s.currentPrice - gap * share, s)));
+  // On a small rate, rounding would swallow the whole concession and make them say "final" with room left.
+  const step = s.quantity ? rateStep(s.askingPrice) : 0;
+  return step && gap >= step ? Math.min(price, s.currentPrice - step) : price;
 }
 
 /**
@@ -109,7 +119,7 @@ export function decide(prev: DealState, input: BuyerMove): { state: DealState; d
   const done = (d: Partial<Decision> & Pick<Decision, "action" | "reason">) => {
     const decision: Decision = { price: null, isFinal: false, tell: null, ...d };
     if ((d.action === "counter" || d.action === "hold") && d.reason !== "small_talk") {
-      const hasRoom = s.currentPrice - s.floor > s.askingPrice * CLOSE_ENOUGH;
+      const hasRoom = s.currentPrice - s.floor > s.askingPrice * CLOSE_ENOUGH * squeeze(s.quantity);
       // Every deal that lasts two concessions contains at least one "final".
       const due = s.claims.length === 0 && s.concessions.length >= 2;
       const bluffs = d.reason === "conceded" && (due || chance(s.seed, s.round) < keeper.bluffRate * (s.round === 1 ? FIRST_REPLY : 1));
@@ -148,7 +158,7 @@ export function decide(prev: DealState, input: BuyerMove): { state: DealState; d
     }
   }
 
-  const offer = move.offer !== null && Number.isFinite(move.offer) && move.offer > 0 ? Math.floor(move.offer) : null;
+  const offer = move.offer !== null && Number.isFinite(move.offer) && move.offer > 0 ? (s.quantity ? Math.floor(move.offer * 2) / 2 : Math.floor(move.offer)) : null;
 
   if (move.intent === "leave") {
     const last = nextPrice(s, 1.5, null);
@@ -183,11 +193,11 @@ export function decide(prev: DealState, input: BuyerMove): { state: DealState; d
   if (offer !== null) {
     const backwards = prev.lastOffer !== null && offer < prev.lastOffer;
     const repeated = prev.lastOffer !== null && offer === prev.lastOffer;
-    const insulting = offer < s.currentPrice * 0.5;
+    const insulting = offer < s.currentPrice * (1 - 0.5 * squeeze(s.quantity));
     s.lastOffer = offer;
 
     const next = nextPrice(s, boost, offer);
-    const near = s.currentPrice - offer <= s.askingPrice * CLOSE_ENOUGH;
+    const near = s.currentPrice - offer <= s.askingPrice * CLOSE_ENOUGH * squeeze(s.quantity);
     if (!backwards && offer >= s.floor && (offer >= next || near)) return close(offer, "good_offer");
 
     s.patience -= insulting || backwards ? 2 : 1;
@@ -205,6 +215,19 @@ export function decide(prev: DealState, input: BuyerMove): { state: DealState; d
     s.concessions.push(s.currentPrice - price);
     s.currentPrice = price;
     return done({ action: "counter", price, reason: "conceded", isFinal });
+  }
+
+  // "One rupee less": give what was asked, but never more than a normal step down.
+  if (s.quantity && move.takeOff) {
+    s.patience -= 1;
+    if (s.patience <= 0) return leave("out_of_patience");
+    if (s.round >= MAX_ROUNDS) return leave("out_of_rounds");
+    const last = s.patience === 1 || s.round === MAX_ROUNDS - 1;
+    const price = Math.max(s.currentPrice - move.takeOff, nextPrice(s, boost, null));
+    if (price >= s.currentPrice) return done({ action: "hold", price: s.currentPrice, reason: "at_limit", isFinal: last });
+    s.concessions.push(s.currentPrice - price);
+    s.currentPrice = price;
+    return done({ action: "counter", price, reason: "conceded", isFinal: last });
   }
 
   if (move.intent === "off_topic" || (move.intent === "ask_discount" && !newTactic)) s.patience -= 1;
@@ -235,6 +258,7 @@ export function publicView(s: DealState) {
     shopkeeperId: s.shopkeeperId,
     shopkeeperName: keeper.name,
     item: s.item,
+    quantity: s.quantity ?? null,
     askingPrice: s.askingPrice,
     targetPrice: s.targetPrice,
     currentPrice: s.currentPrice,

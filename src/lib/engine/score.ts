@@ -31,6 +31,8 @@ const MISTAKES: Record<Mistake, string> = {
 export interface Scorecard {
   score: number;
   parts: { price: number; reasons: number; bluffs: number; conduct: number };
+  /** Pieces ordered. The prices here are then for one piece. */
+  quantity?: number;
   askingPrice: number;
   targetPrice: number;
   finalPrice: number | null;
@@ -85,7 +87,7 @@ export function scoreDeal(s: DealState, turns: TurnRecord[], lang: Language = "h
   else if (!hitTarget && offers[0].offer! >= targetPrice) mistake = "opened_high";
   else if (!reasons.size) mistake = "no_reason";
 
-  const opening = nextOffer({ currentPrice: askingPrice, targetPrice, lastOffer: null, usedTactics: [] });
+  const opening = nextOffer({ currentPrice: askingPrice, targetPrice, lastOffer: null, usedTactics: [], quantity: s.quantity });
   const betterOffer = mistake === "none" ? null : mistake === "fell_for_bluff" ? targetPrice : opening;
   const p = betterOffer === null ? "" : formatRupees(betterOffer);
   const betterLine: Record<Mistake, string> = usesHindi(lang) ? {
@@ -108,7 +110,7 @@ export function scoreDeal(s: DealState, turns: TurnRecord[], lang: Language = "h
 
   return {
     score: parts.price + parts.reasons + parts.bluffs + parts.conduct,
-    parts, askingPrice, targetPrice, finalPrice, practiceSavings: saved, hitTarget,
+    parts, ...(s.quantity && { quantity: s.quantity }), askingPrice, targetPrice, finalPrice, practiceSavings: saved, hitTarget,
     bestLine: best, mistake, mistakeText: MISTAKES[mistake], betterOffer, betterLine: betterLine[mistake], claims,
   };
 }

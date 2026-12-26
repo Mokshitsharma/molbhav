@@ -130,7 +130,7 @@ const PRICE_PLACE = [
 ];
 
 /** She must not repeat the buyer's number, so she never sees it. Small numbers stay: they are counts. */
-const hideAmounts = (text: string) => text.replace(/₹?\s?\d[\d,]{2,}(\.\d+)?/g, " (some amount)").trim();
+const hideAmounts = (text: string, all = false) => text.replace(all ? /₹?\s?\d[\d,]*(\.\d+)?/g : /₹?\s?\d[\d,]{2,}(\.\d+)?/g, " (some amount)").trim();
 
 /** The prompt carries the engine's decision and never the floor. */
 export async function phrase(d: Decision, session: Session, keeperId: ShopkeeperId): Promise<string> {
@@ -138,10 +138,11 @@ export async function phrase(d: Decision, session: Session, keeperId: Shopkeeper
   const started = session.recent.filter((r) => r.who === "shopkeeper").slice(-3).map((r) => openingWord(r.text));
   const latest = session.recent.at(-1)?.who === "buyer" ? session.recent.at(-1)!.text : "";
   // No earlier lines are sent, his or hers: with them in view, the model answers an old point again.
+  const stock = session.deal.quantity !== undefined;
   const didi = keeperId === "friendly";
   const bargaining = d.price !== null && d.action !== "accept" && d.action !== "clarify";
   const rules = [
-    `You are ${k.name}, a ${k.gender === "f" ? "woman" : "man"} who keeps a shop in an Indian bazaar. Manner: ${usesHindi(session.lang) ? k.style : k.style.replace("बेटा", "beta")}.`,
+    `You are ${k.name}, a ${k.gender === "f" ? "woman" : "man"} who ${stock ? "sells a company's goods to small shops in India. The buyer owns a shop and is ordering stock in bulk. The price is the rate for one piece" : "keeps a shop in an Indian bazaar"}. Manner: ${usesHindi(session.lang) ? k.style : k.style.replace("बेटा", "beta")}.`,
     isRegional(session.lang)
       ? `Where verbs show gender, use ${k.gender === "f" ? "feminine" : "masculine"} forms for yourself. Never guess if the buyer is a man or a woman.`
       : session.lang === "en" ? "Reply only in English, in Latin letters. Never answer in Hindi, even if the buyer does."
@@ -154,6 +155,7 @@ export async function phrase(d: Decision, session: Session, keeperId: Shopkeeper
       ? "Speak to the buyer only with तुम and its verbs: बताओ, देखो, ले जाओ, तुम्हारे लिए, दोगे. Never use आप or its verbs: no बताइए, देखिए, चलिए, दीजिए. Call the buyer बेटा once."
       : "Speak to the buyer only with आप and its verbs: बताइए, देखिए, ले जाइए, आपके लिए. Never use तुम or its verbs: no बताओ, देखो, चलो, ले लो. Never call the buyer बेटा.",
     LANGUAGE_RULE[session.lang],
+    stock ? "This is a business order: talk about stock, rate and margin. The buyer is not taking one item home." : "",
     d.action === "clarify" ? "" : "First react, in a few words, to what the buyer said in buyer_just_said. React to nothing else, and never bring up an older point. If they name another shop, cash or UPI, a fault, a bigger order, being a regular, a fee, or ask for an extra, answer that exact point. If they ask a question, answer it only if you can without inventing a fact, otherwise ask them to look for themselves. If they only name an amount, react to it without saying the amount. Promise nothing: no repair, no free item, no guarantee, no deal on many pieces.",
     bargaining ? `Then give your price. ${PRICE_PLACE[session.deal.round % PRICE_PLACE.length]}` : "",
     d.reason === "conceded" || d.reason === "called_back" ? "You are lowering your price in this line. Never say that your price stays the same, does not change, or that you will not reduce it." : "",
@@ -176,7 +178,7 @@ export async function phrase(d: Decision, session: Session, keeperId: Shopkeeper
       max_tokens: 120,
       messages: [
         { role: "system", content: rules.filter(Boolean).join("\n") },
-        { role: "user", content: JSON.stringify({ item: session.deal.item, buyer_just_said: hideAmounts(latest), your_decision: SITUATION[d.reason] }) },
+        { role: "user", content: JSON.stringify({ item: session.deal.item, buyer_just_said: hideAmounts(latest, stock), your_decision: SITUATION[d.reason] }) },
       ],
     },
     3,
