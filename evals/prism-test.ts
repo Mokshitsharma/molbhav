@@ -9,8 +9,8 @@ import { BLUFF_QUESTION } from "@/lib/sarvam/prism";
 interface Row { bluff: boolean; keeper: string; tell: string; state: Record<string, unknown> & { conversation: { who: string; text: string }[] } }
 const { dev, test } = JSON.parse(readFileSync("evals/bluff-sim.json", "utf8")) as { dev: Row[]; test: Row[] };
 
-/** Keyword baseline: does the last line contain a pressure word? Rates learned on dev. */
-const PRESSURE = /(जल्दी|customer|ग्राहक|अभी|नुकसान|घाटा|loss|profit|मार्जिन|margin|कमाई|बचता|परिवार|घर|बेटा|beta|अपना|अपने|भाई|दीदी|jaldi|nuksan)/i;
+/** Keyword baseline: does the last line contain a pressure word? Rates learned on dev. बेटा is not one: Sunita didi always says it. */
+const PRESSURE = /(जल्दी|customer|ग्राहक|अभी|नुकसान|घाटा|loss|profit|मार्जिन|margin|कमाई|बचता|परिवार|घर|अपना|अपने|भाई|दीदी|jaldi|nuksan)/i;
 const last = (r: Row) => r.state.conversation.filter((t) => t.who === "shopkeeper").at(-1)?.text ?? "";
 const rate = (hit: boolean) => { const xs = dev.filter((r) => PRESSURE.test(last(r)) === hit); return (xs.filter((r) => r.bluff).length + 1) / (xs.length + 2); };
 
@@ -41,7 +41,7 @@ async function main() {
   const md = [
     "# Bluff meter, held-out test", "",
     `Run ${new Date().toISOString()}. ${test.length} times a simulated shopkeeper said "final", ${test.filter((r) => r.bluff).length} of them bluffs, from deals not used for tuning.`,
-    `The question wording was picked on ${dev.length} separate claims.`, "",
+    `The question wording was picked on 25 December, on 214 claims from the earlier engine. The keyword rule learned its rates on ${dev.length} separate claims from this engine.`, "",
     "| Method | Brier (lower is better) | Accuracy | Bluffs caught | Honest finals caught | AUC |", "|---|---|---|---|---|---|",
     ...rows.map((r) => `| ${r.name} | ${r.brier} | ${r.accuracy} | ${r.bluffsCaught} | ${r.honestCaught} | ${r.auc} |`), "",
     "These are the app's own shopkeepers, whose tells are designed into the game and described to Prism. This says nothing about real shopkeepers.", "",

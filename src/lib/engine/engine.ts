@@ -15,8 +15,13 @@ const CLOSE_ENOUGH = 0.02;
 const PRESSURE_IF_BLUFF = 0.85;
 const PRESSURE_IF_REAL = 0.2;
 
-/** With less than this share left, the next concession is the last one. */
-const LAST_STEP = 0.08;
+/**
+ * With less than this share left, the next concession is the last one. It decides how often a "final"
+ * is honest: at 0.08 85% of them were bluffs, at 0.11 62% (npm run eval:finals).
+ */
+const LAST_STEP = 0.11;
+/** "Final" on her very first reply is rare. The bluff rate is multiplied by this. */
+const FIRST_REPLY = 0.1;
 
 export interface NewDeal {
   shopkeeperId: ShopkeeperId;
@@ -107,7 +112,7 @@ export function decide(prev: DealState, input: BuyerMove): { state: DealState; d
       const hasRoom = s.currentPrice - s.floor > s.askingPrice * CLOSE_ENOUGH;
       // Every deal that lasts two concessions contains at least one "final".
       const due = s.claims.length === 0 && s.concessions.length >= 2;
-      const bluffs = d.reason === "conceded" && (due || chance(s.seed, s.round) < keeper.bluffRate);
+      const bluffs = d.reason === "conceded" && (due || chance(s.seed, s.round) < keeper.bluffRate * (s.round === 1 ? FIRST_REPLY : 1));
       decision.isFinal ||= !hasRoom || d.reason === "at_limit" || bluffs;
       if (decision.isFinal) {
         const pressed = chance(s.seed ^ 0x5bd1e995, s.round) < (hasRoom ? PRESSURE_IF_BLUFF : PRESSURE_IF_REAL);

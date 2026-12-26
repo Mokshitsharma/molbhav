@@ -40,8 +40,8 @@ async function main() {
     const { state, decision } = decide(deal, move);
     session.recent.push({ who: "buyer", text: heard });
     const said = await phrase(decision, session, "friendly");
-    const ok = checkReply(said, decision, "friendly");
-    const text = ok.ok ? said : templateReply(decision, "hinglish");
+    const ok = checkReply(said, decision, "friendly", [], { lang: "hinglish" });
+    const text = ok.ok ? said : templateReply(decision, "hinglish", "friendly");
     session.turns.push(recordTurn(deal, state, move, decision, heard));
     session.recent = [...session.recent, { who: "shopkeeper" as const, text }].slice(-6);
     session.deal = deal = state;

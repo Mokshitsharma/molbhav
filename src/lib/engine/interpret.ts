@@ -14,6 +14,9 @@ const TACTIC_WORDS: [Tactic, RegExp][] = [
   ["defect", /(scratch|kharab|defect|purana model|old model|dent|स्क्रैच|खराब|पुराना मॉडल|डेंट)/],
 ];
 
+/** Every reason a line touches, by keyword. */
+export const pointsIn = (text: string): Tactic[] => { const t = clean(text); return TACTIC_WORDS.filter(([, re]) => re.test(t)).map(([tactic]) => tactic); };
+
 export interface RawIntent {
   intent: Intent;
   tactic: Tactic;

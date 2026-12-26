@@ -131,19 +131,17 @@ const PRICE_PLACE = [
 
 /** She must not repeat the buyer's number, so she never sees it. Small numbers stay: they are counts. */
 const hideAmounts = (text: string) => text.replace(/₹?\s?\d[\d,]{2,}(\.\d+)?/g, " (some amount)").trim();
-/** Her old "final" is dropped, because the model copies it into lines that are not final. */
-const withoutFinal = (text: string) => text.split(/(?<=[।.!?])\s+/).filter((s) => !/final|फ़ाइनल|फाइनल|आख़िरी|आखिरी/i.test(s)).join(" ");
 
 /** The prompt carries the engine's decision and never the floor. */
 export async function phrase(d: Decision, session: Session, keeperId: ShopkeeperId): Promise<string> {
   const k = SHOPKEEPERS[keeperId];
   const started = session.recent.filter((r) => r.who === "shopkeeper").slice(-3).map((r) => openingWord(r.text));
   const latest = session.recent.at(-1)?.who === "buyer" ? session.recent.at(-1)!.text : "";
-  const before = session.recent.slice(0, latest ? -1 : undefined).slice(-4)
-    .map((r) => ({ who: r.who, text: hideAmounts(r.who === "shopkeeper" ? withoutFinal(r.text) : r.text) })).filter((r) => r.text);
+  // No earlier lines are sent, his or hers: with them in view, the model answers an old point again.
+  const didi = keeperId === "friendly";
   const bargaining = d.price !== null && d.action !== "accept" && d.action !== "clarify";
   const rules = [
-    `You are ${k.name}, a ${k.gender === "f" ? "woman" : "man"} who keeps a shop in an Indian bazaar. Manner: ${k.style}.`,
+    `You are ${k.name}, a ${k.gender === "f" ? "woman" : "man"} who keeps a shop in an Indian bazaar. Manner: ${usesHindi(session.lang) ? k.style : k.style.replace("बेटा", "beta")}.`,
     isRegional(session.lang)
       ? `Where verbs show gender, use ${k.gender === "f" ? "feminine" : "masculine"} forms for yourself. Never guess if the buyer is a man or a woman.`
       : session.lang === "en" ? "Reply only in English, in Latin letters. Never answer in Hindi, even if the buyer does."
@@ -152,8 +150,11 @@ export async function phrase(d: Decision, session: Session, keeperId: Shopkeeper
       : "In Hindi, use masculine verbs for yourself: दूँगा, सकता हूँ, रहा हूँ.",
     // One example only, for this decision: an example with "final" makes her say final when she should not.
     !usesHindi(session.lang) ? "" : `You sell, the buyer pays. ${d.isFinal ? "Say the price like this: \"मेरा final price ₹500 है\"." : "With a price say में before दूँगा or दूँगी: write \"₹500 में दूँगा\", never \"₹500 दूँगा\"."}`,
+    !usesHindi(session.lang) ? "" : didi
+      ? "Speak to the buyer only with तुम and its verbs: बताओ, देखो, ले जाओ, तुम्हारे लिए, दोगे. Never use आप or its verbs: no बताइए, देखिए, चलिए, दीजिए. Call the buyer बेटा once."
+      : "Speak to the buyer only with आप and its verbs: बताइए, देखिए, ले जाइए, आपके लिए. Never use तुम or its verbs: no बताओ, देखो, चलो, ले लो. Never call the buyer बेटा.",
     LANGUAGE_RULE[session.lang],
-    d.action === "clarify" ? "" : "First react, in a few words, to what the buyer said in buyer_just_said. Never go back to a point from said_before. If they name another shop, cash or UPI, a fault, a bigger order, being a regular, a fee, or ask for an extra, answer that exact point. If they ask a question, answer it only if you can without inventing a fact, otherwise ask them to look for themselves. If they only name an amount, react to it without saying the amount. Promise nothing: no repair, no free item, no guarantee, no deal on many pieces.",
+    d.action === "clarify" ? "" : "First react, in a few words, to what the buyer said in buyer_just_said. React to nothing else, and never bring up an older point. If they name another shop, cash or UPI, a fault, a bigger order, being a regular, a fee, or ask for an extra, answer that exact point. If they ask a question, answer it only if you can without inventing a fact, otherwise ask them to look for themselves. If they only name an amount, react to it without saying the amount. Promise nothing: no repair, no free item, no guarantee, no deal on many pieces.",
     bargaining ? `Then give your price. ${PRICE_PLACE[session.deal.round % PRICE_PLACE.length]}` : "",
     d.reason === "conceded" || d.reason === "called_back" ? "You are lowering your price in this line. Never say that your price stays the same, does not change, or that you will not reduce it." : "",
     `Do not start with any of these: ${started.map((w) => (w === "₹" ? "a price" : `"${w}"`)).join(", ")}. Start in a new way.`,
@@ -165,9 +166,9 @@ export async function phrase(d: Decision, session: Session, keeperId: Shopkeeper
     !bargaining
       ? ""
       : d.isFinal
-        ? `Say clearly that this is your final price. Use the ${isRegional(session.lang) ? "English " : ""}word "final". ${FINAL_MANNER[d.tell ?? "calm"]}${d.tell === "rapport" && usesHindi(session.lang) ? " Say \"तुम तो घर जैसे हो\" or \"आप तो घर जैसे हैं\", never \"अपने परिवार जैसे\"." : ""}`
+        ? `Say clearly that this is your final price. Use the ${isRegional(session.lang) ? "English " : ""}word "final". ${FINAL_MANNER[d.tell ?? "calm"]}${d.tell === "rapport" && usesHindi(session.lang) ? ` Say "${didi ? "तुम तो घर जैसे हो" : "आप तो घर जैसे हैं"}", never "अपने परिवार जैसे".` : ""}`
         : 'Do not call this price final, last or your lowest. Do not say you cannot go lower. Do not hurry the buyer or complain of losses.',
-    "Do not repeat a sentence you already said.",
+    didi && usesHindi(session.lang) ? "Your line must contain the word बेटा, for example \"देखो बेटा, ...\" or \"... बताओ बेटा\"." : "",
   ];
   const said = await complete(
     {
@@ -175,12 +176,13 @@ export async function phrase(d: Decision, session: Session, keeperId: Shopkeeper
       max_tokens: 120,
       messages: [
         { role: "system", content: rules.filter(Boolean).join("\n") },
-        { role: "user", content: JSON.stringify({ item: session.deal.item, said_before: before, buyer_just_said: hideAmounts(latest), your_decision: SITUATION[d.reason] }) },
+        { role: "user", content: JSON.stringify({ item: session.deal.item, buyer_just_said: hideAmounts(latest), your_decision: SITUATION[d.reason] }) },
       ],
     },
     3,
   );
-  return unquote(said);
+  // The voice reads the Latin spelling as "बीटा".
+  return usesHindi(session.lang) ? unquote(said).replace(/\bbeta\b/gi, "बेटा") : unquote(said);
 }
 
 /** One line the buyer could have said instead. The price comes from the scorecard. */

@@ -10,7 +10,7 @@ export const SHOPKEEPERS: Record<ShopkeeperId, Shopkeeper> = {
     gender: "f",
     bluffRate: 0.35,
     habit: "rapport",
-    style: "warm, chatty and motherly; calls the buyer beta; enjoys bargaining",
+    style: "warm, chatty and motherly; calls the buyer बेटा; enjoys bargaining",
     patience: 9,
     floorRange: [0.68, 0.78],
     concession: 0.34,

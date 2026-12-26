@@ -45,42 +45,42 @@
   {
    "keeper": "friendly",
    "strategy": "believe",
-   "discount": 13.7,
-   "lo": 13.5,
-   "hi": 13.9,
+   "discount": 12.8,
+   "lo": 12.7,
+   "hi": 12.9,
    "dealRate": 100,
-   "whenDeal": 13.7,
+   "whenDeal": 12.8,
    "turns": 3
   },
   {
    "keeper": "friendly",
    "strategy": "hold",
-   "discount": 16.9,
-   "lo": 16.6,
-   "hi": 17.1,
+   "discount": 19.1,
+   "lo": 18.8,
+   "hi": 19.5,
    "dealRate": 99.4,
-   "whenDeal": 17,
-   "turns": 8.4
+   "whenDeal": 19.3,
+   "turns": 6.6
   },
   {
    "keeper": "friendly",
    "strategy": "reasons",
-   "discount": 20.9,
-   "lo": 20.7,
-   "hi": 21.1,
+   "discount": 22.3,
+   "lo": 22.1,
+   "hi": 22.5,
    "dealRate": 100,
-   "whenDeal": 20.9,
-   "turns": 5.7
+   "whenDeal": 22.3,
+   "turns": 4.2
   },
   {
    "keeper": "friendly",
    "strategy": "walk",
-   "discount": 21.8,
-   "lo": 21.7,
-   "hi": 22,
-   "dealRate": 99.6,
-   "whenDeal": 21.9,
-   "turns": 4.3
+   "discount": 23.8,
+   "lo": 23.6,
+   "hi": 24,
+   "dealRate": 100,
+   "whenDeal": 23.8,
+   "turns": 4
   },
   {
    "keeper": "stubborn",
@@ -95,42 +95,42 @@
   {
    "keeper": "stubborn",
    "strategy": "believe",
-   "discount": 5.6,
-   "lo": 5.1,
-   "hi": 6.1,
-   "dealRate": 47.8,
-   "whenDeal": 11.7,
-   "turns": 3.5
+   "discount": 10.5,
+   "lo": 10,
+   "hi": 11,
+   "dealRate": 80.8,
+   "whenDeal": 13,
+   "turns": 3.9
   },
   {
    "keeper": "stubborn",
    "strategy": "hold",
-   "discount": 11.3,
-   "lo": 10.8,
-   "hi": 11.7,
-   "dealRate": 83.2,
-   "whenDeal": 13.5,
-   "turns": 6
+   "discount": 16.1,
+   "lo": 15.7,
+   "hi": 16.6,
+   "dealRate": 93.2,
+   "whenDeal": 17.3,
+   "turns": 5.8
   },
   {
    "keeper": "stubborn",
    "strategy": "reasons",
-   "discount": 15.2,
-   "lo": 14.8,
-   "hi": 15.6,
-   "dealRate": 92.6,
-   "whenDeal": 16.4,
-   "turns": 5.9
+   "discount": 18,
+   "lo": 17.7,
+   "hi": 18.4,
+   "dealRate": 98.2,
+   "whenDeal": 18.4,
+   "turns": 5.4
   },
   {
    "keeper": "stubborn",
    "strategy": "walk",
-   "discount": 16.8,
-   "lo": 16.4,
-   "hi": 17.3,
-   "dealRate": 95.4,
-   "whenDeal": 17.7,
-   "turns": 6.5
+   "discount": 17.5,
+   "lo": 17,
+   "hi": 18.1,
+   "dealRate": 91.8,
+   "whenDeal": 19.1,
+   "turns": 5.7
   },
   {
    "keeper": "fast",
@@ -145,42 +145,42 @@
   {
    "keeper": "fast",
    "strategy": "believe",
-   "discount": 12.5,
-   "lo": 12.3,
-   "hi": 12.8,
-   "dealRate": 97.6,
-   "whenDeal": 12.8,
-   "turns": 3.1
+   "discount": 13.1,
+   "lo": 12.8,
+   "hi": 13.4,
+   "dealRate": 99.2,
+   "whenDeal": 13.2,
+   "turns": 3.2
   },
   {
    "keeper": "fast",
    "strategy": "hold",
-   "discount": 14.7,
-   "lo": 14.3,
-   "hi": 15,
-   "dealRate": 95,
-   "whenDeal": 15.4,
-   "turns": 6.9
+   "discount": 18.6,
+   "lo": 18.2,
+   "hi": 19,
+   "dealRate": 97.4,
+   "whenDeal": 19.1,
+   "turns": 5.7
   },
   {
    "keeper": "fast",
    "strategy": "reasons",
-   "discount": 20.6,
-   "lo": 20.4,
-   "hi": 20.8,
-   "dealRate": 99.8,
-   "whenDeal": 20.7,
-   "turns": 5
+   "discount": 21.7,
+   "lo": 21.5,
+   "hi": 21.9,
+   "dealRate": 100,
+   "whenDeal": 21.7,
+   "turns": 4.2
   },
   {
    "keeper": "fast",
    "strategy": "walk",
-   "discount": 20.5,
-   "lo": 20,
-   "hi": 20.9,
-   "dealRate": 95.4,
-   "whenDeal": 21.5,
-   "turns": 5
+   "discount": 16.9,
+   "lo": 16,
+   "hi": 17.9,
+   "dealRate": 72.4,
+   "whenDeal": 23.4,
+   "turns": 3.2
   }
  ],
  "overall": [
@@ -192,32 +192,32 @@
   },
   {
    "strategy": "believe",
-   "discount": 10.6,
-   "lo": 10.3,
-   "hi": 10.9
+   "discount": 12.1,
+   "lo": 11.9,
+   "hi": 12.3
   },
   {
    "strategy": "hold",
-   "discount": 14.3,
-   "lo": 14,
-   "hi": 14.5
+   "discount": 18,
+   "lo": 17.7,
+   "hi": 18.2
   },
   {
    "strategy": "reasons",
-   "discount": 18.9,
-   "lo": 18.7,
-   "hi": 19.1
+   "discount": 20.7,
+   "lo": 20.5,
+   "hi": 20.8
   },
   {
    "strategy": "walk",
-   "discount": 19.7,
-   "lo": 19.5,
-   "hi": 20
+   "discount": 19.4,
+   "lo": 19,
+   "hi": 19.8
   }
  ],
  "bluffCost": {
-  "points": 3.7,
-  "lo": 3.4,
-  "hi": 3.9
+  "points": 5.8,
+  "lo": 5.6,
+  "hi": 6.1
  }
 }
