@@ -84,8 +84,7 @@ In nine languages Saaras hears each clip twice, and the price must agree both ti
 
 ## Results
 
-<!-- TODO (Mokshit): replace "5 to 10" and "9 out of 10" with the exact number of testers and their ratings from the Google Form. -->
-**First users** (December 2026): 5 to 10 people tried the app and rated it 9 out of 10 on average in a Google Form. This is a small early test, not a formal study.
+**First users** (December 2026): 19 people tried the app and rated it 9 out of 10 on average in a Google Form. This is a small early test, not a formal study.
 
 | What we measured | Result |
 |---|---|
