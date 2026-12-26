@@ -125,9 +125,11 @@ One line it misread: "sava do hazaar" (2,250) was heard as 2,500. When the model
 | Check | Before | After |
 |---|---|---|
 | Starts with the same word as one of her last 3 lines | 51% | 0% |
-| Answers the point the buyer made, by a blind Gemma 4 judge | 17/41 | 40/41 |
-| Replies replaced by a template | 25% | 17% |
-| Median delay, typed line to written reply | 191 ms | 233 ms |
+| Answers the point the buyer made, by a blind Gemma 4 judge | 17/41 | 35/41 |
+| Replies replaced by a template | 25% | 12% |
+| Median delay, typed line to written reply | 191 ms | 255 ms |
+
+The answers vary from run to run: with almost the same code, the run before this one scored 40/41 on answering the point.
 
 **Nine more languages** (`npm run eval:languages`), 54 spoken lines, 6 in each language, through the full chain of live models:
 

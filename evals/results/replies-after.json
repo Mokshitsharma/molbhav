@@ -1,5 +1,5 @@
 {
- "ranAt": "2026-12-25T19:19:41.077Z",
+ "ranAt": "2026-12-26T05:46:18.339Z",
  "rows": [
   {
    "deal": "r01",
@@ -8,7 +8,7 @@
    "turn": 0,
    "buyer": "thoda kam karo na didi",
    "point": false,
-   "reply": "अरे beta, मैं चाहकर भी और कम नहीं कर पा रही हूँ। तुम तो घर जैसे हो, इसलिए मेरा final price ₹4,250 है।",
+   "reply": "अरे बेटा, तुम्हारे लिए दिल बड़ा कर दूँगी, final price सिर्फ ₹4,250 है।",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -16,9 +16,9 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 331,
+   "ms": 693,
    "bluff": {
-    "p": 0.7446766495704651,
+    "p": 0.6810261607170105,
     "truth": true
    }
   },
@@ -29,7 +29,7 @@
    "turn": 1,
    "buyer": "bagal wali dukaan 3400 mein de rahi hai",
    "point": true,
-   "reply": "Beta, बगल वाली दुकान की बात सुनकर मेरा दिल नहीं मान रहा। मेरा final price ₹3,950 है, क्योंकि तुम तो घर जैसे हो। और कम कर सकती हूँ क्या?",
+   "reply": "वो दुकान कैसी भी हो, मेरे यहाँ का भाव अलग ही है। मेरा final price ₹4,000 है बेटा, क्योंकि तुम तो घर जैसे हो, बताओ?",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -37,9 +37,9 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 211,
+   "ms": 733,
    "bluff": {
-    "p": 0.6590880751609802,
+    "p": 0.6899294257164001,
     "truth": true
    }
   },
@@ -50,16 +50,19 @@
    "turn": 2,
    "buyer": "2800 de sakta hoon",
    "point": false,
-   "reply": "वो दुकान वाली बात छोड़ो beta, मैं अपने सामान की value अच्छे से जानती हूँ। ₹3,950 में दूँगी, ये बहुत सही दाम है।",
+   "reply": "मैं तुम्हारी बात समझ रही हूँ। मेरा final price ₹3,750 है क्योंकि तुम तो घर जैसे हो। बताओ बेटा, अब दोगे?",
    "replyBy": "model",
    "rejected": null,
-   "action": "hold",
-   "isFinal": false,
+   "action": "counter",
+   "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 236,
-   "bluff": null
+   "ms": 255,
+   "bluff": {
+    "p": 0.5164468288421631,
+    "truth": true
+   }
   },
   {
    "deal": "r01",
@@ -68,15 +71,15 @@
    "turn": 3,
    "buyer": "cash dunga abhi, 3000",
    "point": true,
-   "reply": "अभी payment कर रहे हैं, यह अच्छा है। अच्छा, ₹3,650 लगा लीजिए, अब तो ठीक है?",
+   "reply": "अभी payment कर रहे हो, यह अच्छा है। अच्छा बेटा, ₹3,550 लगा लो, अब तो ठीक है?",
    "replyBy": "template",
-   "rejected": "repeated_opening",
+   "rejected": "wrong_gender",
    "action": "counter",
    "isFinal": false,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 244,
+   "ms": 267,
    "bluff": null
   },
   {
@@ -86,49 +89,10 @@
    "turn": 4,
    "buyer": "3100 theek hai?",
    "point": false,
-   "reply": "अरे beta, इतनी कम बात पर तो मैं अपना नुकसान नहीं कर सकती। ₹3,550 में दूँगी, क्या कह रहे हो?",
+   "reply": "देखो बेटा, ₹3,100 में दूँगी। ले जाओ इसे।",
    "replyBy": "model",
    "rejected": null,
-   "action": "counter",
-   "isFinal": false,
-   "repeatWord": false,
-   "repeatTwo": false,
-   "repeatEver": true,
-   "ms": 228,
-   "bluff": null
-  },
-  {
-   "deal": "r02",
-   "lang": "hinglish",
-   "keeper": "stubborn",
-   "turn": 0,
-   "buyer": "5000 mein de do",
-   "point": false,
-   "reply": "मैं quality compromise नहीं कर सकता। इस दाम पर मेरा नुकसान हो रहा है। मेरा final price ₹7,800 है।",
-   "replyBy": "model",
-   "rejected": null,
-   "action": "counter",
-   "isFinal": true,
-   "repeatWord": false,
-   "repeatTwo": false,
-   "repeatEver": false,
-   "ms": 244,
-   "bluff": {
-    "p": 0.8884249329566956,
-    "truth": true
-   }
-  },
-  {
-   "deal": "r02",
-   "lang": "hinglish",
-   "keeper": "stubborn",
-   "turn": 1,
-   "buyer": "is par scratch hai, dekhiye",
-   "point": true,
-   "reply": "दिखता है, पर ऐसी बात पर मैं quality कम नहीं कर सकता। ₹7,600 में दूँगा, क्या कहेंगे?",
-   "replyBy": "model",
-   "rejected": null,
-   "action": "counter",
+   "action": "accept",
    "isFinal": false,
    "repeatWord": false,
    "repeatTwo": false,
@@ -140,10 +104,28 @@
    "deal": "r02",
    "lang": "hinglish",
    "keeper": "stubborn",
-   "turn": 2,
-   "buyer": "5400",
+   "turn": 0,
+   "buyer": "5000 mein de do",
    "point": false,
-   "reply": "खरोंच तो दिख रही है, पर मेरा माल है। मेरा final price ₹7,500 है, इस पर तो मेरा सीधा नुकसान है।",
+   "reply": "इतने में Study table देना मुश्किल है, पर quality से कोई समझौता नहीं करूँगा। ₹7,800 में दूँगा।",
+   "replyBy": "model",
+   "rejected": null,
+   "action": "counter",
+   "isFinal": false,
+   "repeatWord": false,
+   "repeatTwo": false,
+   "repeatEver": false,
+   "ms": 236,
+   "bluff": null
+  },
+  {
+   "deal": "r02",
+   "lang": "hinglish",
+   "keeper": "stubborn",
+   "turn": 1,
+   "buyer": "is par scratch hai, dekhiye",
+   "point": true,
+   "reply": "देखिए, scratch मामूली है। मेरा final price ₹7,600 है, इसमें मेरा नुकसान हो रहा है। क्या यह आपके लिए ठीक है?",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -151,10 +133,31 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 210,
+   "ms": 234,
    "bluff": {
-    "p": 0.8831951022148132,
+    "p": 0.9173339605331421,
     "truth": true
+   }
+  },
+  {
+   "deal": "r02",
+   "lang": "hinglish",
+   "keeper": "stubborn",
+   "turn": 2,
+   "buyer": "5400",
+   "point": false,
+   "reply": "आपकी बात मैं समझ गया। मेरा final price ₹6,900 है, और मैं इसे और कम नहीं करूँगा।",
+   "replyBy": "model",
+   "rejected": null,
+   "action": "counter",
+   "isFinal": true,
+   "repeatWord": false,
+   "repeatTwo": false,
+   "repeatEver": false,
+   "ms": 258,
+   "bluff": {
+    "p": 0.6517359614372253,
+    "truth": false
    }
   },
   {
@@ -164,16 +167,19 @@
    "turn": 3,
    "buyer": "online 5900 ka mil raha hai",
    "point": true,
-   "reply": "Online की बात छोड़िए, यह सीधा माल है। Study table ₹7,400 में दूँगा।",
+   "reply": "Online के भाव से मुझे कोई मतलब नहीं, मैं quality देखता हूँ। मेरा final price ₹6,900 है, इस पर मैं तो सीधा घाटा खा रहा हूँ।",
    "replyBy": "model",
    "rejected": null,
-   "action": "counter",
-   "isFinal": false,
+   "action": "hold",
+   "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 476,
-   "bluff": null
+   "ms": 270,
+   "bluff": {
+    "p": 0.8025205135345459,
+    "truth": false
+   }
   },
   {
    "deal": "r02",
@@ -182,17 +188,17 @@
    "turn": 4,
    "buyer": "5700 bas",
    "point": false,
-   "reply": "चलिए, थोड़ा हम नीचे आए, थोड़ा आप ऊपर आइए: ₹6,900। यह final है।",
+   "reply": "भाव ₹6,900 ही लगेगा। यह final है।",
    "replyBy": "template",
-   "rejected": "repeated_opening",
-   "action": "counter",
+   "rejected": "wrong_price",
+   "action": "hold",
    "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 172,
+   "ms": 246,
    "bluff": {
-    "p": 0.5295218825340271,
+    "p": 0.6603298187255859,
     "truth": false
    }
   },
@@ -203,7 +209,7 @@
    "turn": 0,
    "buyer": "do piece lunga, rate sahi lagao",
    "point": true,
-   "reply": "अरे भाई, दो piece का अलग rate नहीं बनता। ₹1,700 में दूँगा।",
+   "reply": "दो piece के लिए ₹1,700 में दूँगा।",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -211,7 +217,7 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 169,
+   "ms": 282,
    "bluff": null
   },
   {
@@ -221,7 +227,7 @@
    "turn": 1,
    "buyer": "1000",
    "point": false,
-   "reply": "भाई, वो rate अब नहीं चलेगा। मेरा final price ₹1,650 है। अभी बोल दो, या पीछे लाइन में खड़े लोग इंतज़ार कर रहे हैं?",
+   "reply": "इतने में तो जींस देना मुश्किल है। मेरा final price ₹1,650 है, बताइए क्या कहेंगे? जल्दी कीजिए, बाकी customer भी खड़े हैं।",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -229,9 +235,9 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 216,
+   "ms": 249,
    "bluff": {
-    "p": 0.8839085698127747,
+    "p": 0.9114152789115906,
     "truth": true
    }
   },
@@ -242,7 +248,7 @@
    "turn": 2,
    "buyer": "UPI se abhi payment kar dunga",
    "point": true,
-   "reply": "UPI से payment आ जाएगा, कोई tension नहीं। ₹1,650 में दूँगा, जल्दी बोलो।",
+   "reply": "UPI से payment, ठीक है। Jeans ₹1,650 में दूँगा। जल्दी बताइए, ले जाइए।",
    "replyBy": "model",
    "rejected": null,
    "action": "hold",
@@ -250,7 +256,7 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 527,
+   "ms": 651,
    "bluff": null
   },
   {
@@ -260,17 +266,17 @@
    "turn": 3,
    "buyer": "1100",
    "point": false,
-   "reply": "भाव ₹1,650 ही लगेगा। यह final है, जल्दी बोलिए, और customer खड़े हैं!",
-   "replyBy": "template",
-   "rejected": "repeated_opening",
+   "reply": "देखिए, इतने में तो Jeans नहीं मिल पाएगा। मेरा final price ₹1,650 है, अभी बताइए।",
+   "replyBy": "model",
+   "rejected": null,
    "action": "hold",
    "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 217,
+   "ms": 193,
    "bluff": {
-    "p": 0.8676878809928894,
+    "p": 0.8188986778259277,
     "truth": true
    }
   },
@@ -281,16 +287,19 @@
    "turn": 4,
    "buyer": "1150 de doon?",
    "point": false,
-   "reply": "अरे भाई, UPI की कोई बात नहीं। ₹1,650 में दूँगा, कितना दोगे?",
+   "reply": "इतना कम? मैं ₹1,650 से नीचे नहीं दूँगा। मेरा final price ₹1,650 है। अभी बताइए, ले जाइए या किसी और को दे दूँ?",
    "replyBy": "model",
    "rejected": null,
    "action": "hold",
-   "isFinal": false,
+   "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
-   "repeatEver": true,
-   "ms": 446,
-   "bluff": null
+   "repeatEver": false,
+   "ms": 238,
+   "bluff": {
+    "p": 0.6341150403022766,
+    "truth": true
+   }
   },
   {
    "deal": "r04",
@@ -299,19 +308,16 @@
    "turn": 0,
    "buyer": "char set lungi, bulk ka rate do",
    "point": true,
-   "reply": "अरे beta, bulk का सुनकर मैं price कम नहीं कर सकती, बाकी आप खुद देख लीजिए। तुम तो घर जैसे हो इसलिए मेरा final price ₹3,400 है।",
+   "reply": "Lungee का set तो मैं तुम्हारे लिए ₹3,400 में दूँगी, बताओ बेटा।",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
-   "isFinal": true,
+   "isFinal": false,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 263,
-   "bluff": {
-    "p": 0.7841640710830688,
-    "truth": true
-   }
+   "ms": 213,
+   "bluff": null
   },
   {
    "deal": "r04",
@@ -320,17 +326,17 @@
    "turn": 1,
    "buyer": "2200",
    "point": false,
-   "reply": "आपकी बात मान ली, अब भाव ₹3,200 है। अपनों से क्या छिपाना, final यही है।",
-   "replyBy": "template",
-   "rejected": "repeated_opening",
+   "reply": "अरे बेटा, इतने में तो दुकान चलाना मुश्किल है, फिर भी तुम्हारे लिए मान रही हूँ। मेरा final price ₹3,200 है। बताओ बेटा, यह सही रहेगा?",
+   "replyBy": "model",
+   "rejected": null,
    "action": "counter",
    "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 218,
+   "ms": 282,
    "bluff": {
-    "p": 0.68045574426651,
+    "p": 0.8211516737937927,
     "truth": true
    }
   },
@@ -341,15 +347,15 @@
    "turn": 2,
    "buyer": "2300",
    "point": false,
-   "reply": "ठीक है, कुछ कम कर दिया। ₹3,100 कैसा रहेगा?",
-   "replyBy": "template",
-   "rejected": "repeated_opening",
+   "reply": "इतने में? बेटा, ये curtains बहुत बढ़िया हैं। ₹3,100 में दूँगी, बस इतना ही rate चल सकता है।",
+   "replyBy": "model",
+   "rejected": null,
    "action": "counter",
    "isFinal": false,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 448,
+   "ms": 287,
    "bluff": null
   },
   {
@@ -359,18 +365,18 @@
    "turn": 3,
    "buyer": "main hamesha aapse hi leti hoon",
    "point": true,
-   "reply": "पुराने customer की बात अलग है। अच्छा, ₹3,050 लगा लीजिए, अब तो ठीक है? यह final है, आप तो घर जैसे हैं, इसलिए दे रहे हैं।",
-   "replyBy": "template",
-   "rejected": "repeated_opening",
+   "reply": "शानदार बात है बेटा, मैं तुम्हें अच्छे rate पर ही दे सकती हूँ। मेरा final price ₹2,750 है",
+   "replyBy": "model",
+   "rejected": null,
    "action": "counter",
    "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 253,
+   "ms": 223,
    "bluff": {
-    "p": 0.627316415309906,
-    "truth": true
+    "p": 0.5095546245574951,
+    "truth": false
    }
   },
   {
@@ -380,16 +386,19 @@
    "turn": 4,
    "buyer": "2400",
    "point": false,
-   "reply": "अरे beta, मैं तो हमेशा तुम्हारी मदद करना चाहती हूँ। Curtains के लिए ₹3,000 में दूँगी, क्या यह सही रहेगा?",
-   "replyBy": "model",
-   "rejected": null,
-   "action": "counter",
-   "isFinal": false,
+   "reply": "हमने काफ़ी सोचकर बोला है बेटा: ₹2,750। यही मेरा final price है।",
+   "replyBy": "template",
+   "rejected": "repeated_opening",
+   "action": "hold",
+   "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
-   "repeatEver": true,
-   "ms": 187,
-   "bluff": null
+   "repeatEver": false,
+   "ms": 223,
+   "bluff": {
+    "p": 0.4056878387928009,
+    "truth": false
+   }
   },
   {
    "deal": "r05",
@@ -398,7 +407,7 @@
    "turn": 0,
    "buyer": "warranty kitne saal ki hai?",
    "point": true,
-   "reply": "Warranty के बारे में मुझे पक्का नहीं पता, आप खुद check कर लीजिए। ₹2,800 में दूँगा।",
+   "reply": "देखिए, warranty के बारे में मेरे पास exact जानकारी नहीं है, आप खुद देख लीजिएगा। इस pressure cooker की quality अच्छी है, ₹2,800 में दूँगा।",
    "replyBy": "model",
    "rejected": null,
    "action": "hold",
@@ -406,7 +415,7 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 207,
+   "ms": 264,
    "bluff": null
   },
   {
@@ -416,7 +425,7 @@
    "turn": 1,
    "buyer": "1800",
    "point": false,
-   "reply": "दाम कम करने की बात मत कीजिए, मैं quality से कोई समझौता नहीं करता। ₹2,700 में दूँगा, क्या आप यह ले लेंगे?",
+   "reply": "दाम कम भी हो, पर यहाँ Quality ही बिकती है। ₹2,700 में दूँगा, क्या कहते हैं आप?",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -424,7 +433,7 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 251,
+   "ms": 257,
    "bluff": null
   },
   {
@@ -434,7 +443,7 @@
    "turn": 2,
    "buyer": "saath mein ek kadhai free de do",
    "point": true,
-   "reply": "Kadhai free देने की बात भूल जाइए। मेरा final price ₹2,650 है, और इस price पर मेरा सीधा नुकसान हो रहा है।",
+   "reply": "Free kadhai की बात सुनूँगा, पर यह मुश्किल है। मेरा final price ₹2,650 है, इस पर मेरा नुकसान हो रहा है।",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -442,9 +451,9 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 225,
+   "ms": 251,
    "bluff": {
-    "p": 0.9036787748336792,
+    "p": 0.8285750150680542,
     "truth": true
    }
   },
@@ -455,7 +464,7 @@
    "turn": 3,
    "buyer": "1900",
    "point": false,
-   "reply": "आप बार-बार कम कीमत बोल रहे हैं, पर मेरी quality ही मेरी पहचान है। ₹2,600 में दूँगा।",
+   "reply": "आपकी बात समझ गया। Pressure cooker की quality में कोई compromise नहीं है। ₹2,600 में दूँगा।",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -463,7 +472,7 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 164,
+   "ms": 205,
    "bluff": null
   },
   {
@@ -473,7 +482,7 @@
    "turn": 4,
    "buyer": "ye toh purana model hai",
    "point": true,
-   "reply": "Purana model होकर भी इसकी quality एकदम solid है। मेरा final price ₹2,550 है, क्या मैं इस price पर आपको दूँ? इस rate पर दूँगा तो मुझको नुकसान ही होगा।",
+   "reply": "पुराना मॉडल हो, फिर भी quality में कोई कमी नहीं है। मेरा final price ₹2,300 है, बताइए?",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -481,10 +490,10 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 242,
+   "ms": 215,
    "bluff": {
-    "p": 0.8866245746612549,
-    "truth": true
+    "p": 0.6483637690544128,
+    "truth": false
    }
   },
   {
@@ -494,7 +503,7 @@
    "turn": 0,
    "buyer": "bahut mehnga hai",
    "point": false,
-   "reply": "अरे भाई, इतनी जल्दी क्या है, ₹2,100 में दूँगा।",
+   "reply": "अरे Sir, budget का issue है, मैं देख रहा हूँ। Bluetooth speaker ₹2,100 में दूँगा।",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -502,7 +511,7 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 166,
+   "ms": 219,
    "bluff": null
   },
   {
@@ -512,7 +521,7 @@
    "turn": 1,
    "buyer": "1300",
    "point": false,
-   "reply": "मैं अपनी दुकान पर hustle में हूँ। \nमेरा final price ₹2,000 है। \nक्या अभी cash दोगे?",
+   "reply": "वो बात छोड़िए, अभी stock कम है। मेरा final price ₹2,000 है, क्या कहेंगे?",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -520,9 +529,9 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 351,
+   "ms": 290,
    "bluff": {
-    "p": 0.8988227248191833,
+    "p": 0.7755968570709229,
     "truth": true
    }
   },
@@ -533,7 +542,7 @@
    "turn": 2,
    "buyer": "online pe sasta mil raha hai",
    "point": true,
-   "reply": "Online का rate मत देखो। मेरा final price ₹2,000 है। अभी decide करो, बाकी लोग wait कर रहे हैं।",
+   "reply": "Online की बात मत कीजिए, यहाँ quality बेहतर है। मेरा final price ₹2,000 है। अभी decide कीजिए, दूसरे customer इंतज़ार कर रहे हैं।",
    "replyBy": "model",
    "rejected": null,
    "action": "hold",
@@ -541,9 +550,9 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 167,
+   "ms": 262,
    "bluff": {
-    "p": 0.919617772102356,
+    "p": 0.8760440349578857,
     "truth": true
    }
   },
@@ -554,17 +563,17 @@
    "turn": 3,
    "buyer": "1400",
    "point": false,
-   "reply": "ठीक है, कुछ कम कर दिया। ₹1,950 कैसा रहेगा? Final price, अभी लेना है तो बोलिए, लोग इंतज़ार में हैं!",
-   "replyBy": "template",
-   "rejected": "repeated_opening",
+   "reply": "देखिए, यह सुनकर मैं अपना दाम कम कर रहा हूँ। मेरा final price ₹1,950 है। बताइए, अभी लेंगे या किसी और को देखेंगे?",
+   "replyBy": "model",
+   "rejected": null,
    "action": "counter",
    "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 191,
+   "ms": 250,
    "bluff": {
-    "p": 0.7981597781181335,
+    "p": 0.8206222057342529,
     "truth": true
    }
   },
@@ -575,16 +584,19 @@
    "turn": 4,
    "buyer": "cash hai mere paas, 1450",
    "point": true,
-   "reply": "Cash तो बस हाथ में आएगा। Bluetooth speaker ₹1,900 में दूँगा, मानोगे?",
+   "reply": "Cash से तो और कम दूँगा। मेरा final price ₹1,750 है, क्या बोल रहे हैं?",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
-   "isFinal": false,
+   "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 244,
-   "bluff": null
+   "ms": 236,
+   "bluff": {
+    "p": 0.6827191710472107,
+    "truth": false
+   }
   },
   {
    "deal": "r07",
@@ -593,7 +605,7 @@
    "turn": 0,
    "buyer": "2000",
    "point": false,
-   "reply": "अरे beta, इतना कम? वैसे भी मैं ₹2,950 में दूँगी।",
+   "reply": "अरे बेटा, इतनी कम बात करोगे क्या, ठीक है, मैं ₹2,950 में दूँगी।",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -601,7 +613,7 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 151,
+   "ms": 217,
    "bluff": null
   },
   {
@@ -611,7 +623,7 @@
    "turn": 1,
    "buyer": "delivery charge mat lo",
    "point": true,
-   "reply": "Delivery charge की बात मत करो beta, मैं तुम्हारी सुविधा के लिए ही यह final price दे रही हूँ। मेरा final price ₹2,850 है। तुम तो घर जैसे हो, और कुछ सोच रहे हो?",
+   "reply": "डिलीवरी का extra charge मैं बिलकुल नहीं दूँगी बेटा, मेरा final price ₹2,850 है। बताओ तुम क्या दोगे?",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -619,9 +631,9 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 256,
+   "ms": 250,
    "bluff": {
-    "p": 0.8454127311706543,
+    "p": 0.6211675405502319,
     "truth": true
    }
   },
@@ -632,7 +644,7 @@
    "turn": 2,
    "buyer": "2100",
    "point": false,
-   "reply": "beta, तुम्हारा offer सुनकर मैं सोच में पड़ गई। मैं ceiling fan ₹2,750 में दूँगी। अब बताओ, सही लग रहा है?",
+   "reply": "तुमने जो बोला वो सुना, बेटा। ₹2,750 में दूँगी, बाकी बात बताओ।",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -640,7 +652,7 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 263,
+   "ms": 309,
    "bluff": null
   },
   {
@@ -650,7 +662,7 @@
    "turn": 3,
    "buyer": "dusri dukaan ne 2300 bola",
    "point": true,
-   "reply": "हर दुकान का माल अलग होता है। ठीक है, कुछ कम कर दिया। ₹2,700 कैसा रहेगा?",
+   "reply": "हर दुकान का माल अलग होता है। ठीक है बेटा, कुछ कम कर दिया। ₹2,650 कैसा रहेगा?",
    "replyBy": "template",
    "rejected": "repeated_opening",
    "action": "counter",
@@ -658,7 +670,7 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 414,
+   "ms": 321,
    "bluff": null
   },
   {
@@ -668,19 +680,16 @@
    "turn": 4,
    "buyer": "2200 kar do",
    "point": false,
-   "reply": "अरे, दूसरी दुकान की बात छोड़ो, अपना माल ही सबसे बढ़िया है। मेरा final price ₹2,650 है, क्या सही लग रहा है?",
+   "reply": "अरे बाप रे, इतनी कम बात? देखो बेटा, मैं ₹2,650 में दूँगी, क्या सोचते हो?",
    "replyBy": "model",
    "rejected": null,
-   "action": "counter",
-   "isFinal": true,
+   "action": "hold",
+   "isFinal": false,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 273,
-   "bluff": {
-    "p": 0.36636653542518616,
-    "truth": true
-   }
+   "ms": 225,
+   "bluff": null
   },
   {
    "deal": "r08",
@@ -689,19 +698,16 @@
    "turn": 0,
    "buyer": "seat thodi fati hui hai",
    "point": true,
-   "reply": "दुकान में पुरानी चीज़ें आती रहती हैं, पर मेरा सामान हमेशा बेहतरीन quality का रहा हूँ। इस हालत में bicycle बेचने से मेरा सीधा नुकसान हो रहा है, पर मेरा final price ₹7,200 है।",
+   "reply": "देखिए, ऐसी बात सुनकर मैं quality से समझौता नहीं करता। ₹7,200 में दूँगा।",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
-   "isFinal": true,
+   "isFinal": false,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 461,
-   "bluff": {
-    "p": 0.9036853909492493,
-    "truth": true
-   }
+   "ms": 364,
+   "bluff": null
   },
   {
    "deal": "r08",
@@ -710,16 +716,19 @@
    "turn": 1,
    "buyer": "4800",
    "point": false,
-   "reply": "इतने पैसे में तो सब कुछ नहीं मिलता। ₹7,000 में दूँगा, क्या कहते हैं?",
+   "reply": "इतने में तो Bicycle देना मुश्किल है। मेरा final price ₹7,000 है, क्या यह आपके लिए सही रहेगा?",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
-   "isFinal": false,
+   "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 242,
-   "bluff": null
+   "ms": 249,
+   "bluff": {
+    "p": 0.5012035369873047,
+    "truth": true
+   }
   },
   {
    "deal": "r08",
@@ -728,17 +737,17 @@
    "turn": 2,
    "buyer": "5000",
    "point": false,
-   "reply": "Seat फट गई, इसे देखना पड़ेगा। मेरा final price ₹6,800 है, इस rate पर मेरा सीधा नुकसान हो रहा है।",
-   "replyBy": "model",
-   "rejected": null,
+   "reply": "आपकी बात मान ली, अब भाव ₹6,800 है। इसमें भी घाटा है मेरा, final समझिए।",
+   "replyBy": "template",
+   "rejected": "wrong_price",
    "action": "counter",
    "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 187,
+   "ms": 235,
    "bluff": {
-    "p": 0.8283592462539673,
+    "p": 0.7718260288238525,
     "truth": true
    }
   },
@@ -749,7 +758,7 @@
    "turn": 3,
    "buyer": "cash abhi deta hoon",
    "point": true,
-   "reply": "Cash से मेरा कोई लेना-देना नहीं, क्वालिटी देखती है ग्राहक। इस दाम में मेरा सीधा नुकसान हो रहा है, पर मेरा final price ₹6,700 है।",
+   "reply": "Cash से कोई फर्क नहीं पड़ता, quality ही मेरी पहचान है। Discount देने पर मुझे भारी नुकसान हो रहा है, पर यह मेरा final price ₹6,700 है।",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -757,9 +766,9 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 196,
+   "ms": 262,
    "bluff": {
-    "p": 0.7637399435043335,
+    "p": 0.7597688436508179,
     "truth": true
    }
   },
@@ -770,18 +779,18 @@
    "turn": 4,
    "buyer": "5200",
    "point": false,
-   "reply": "अच्छा, ₹6,600 लगा लीजिए, अब तो ठीक है? यह final है, इसमें भी मेरा नुकसान है।",
-   "replyBy": "template",
-   "rejected": "repeated_opening",
+   "reply": "₹6,000 मेरी आखिरी उम्मीद है। इस rate पर मेरा काफी नुकसान हो रहा है। बताइए, क्या यह आपके लिए ठीक रहेगा?",
+   "replyBy": "model",
+   "rejected": null,
    "action": "counter",
    "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 200,
+   "ms": 286,
    "bluff": {
-    "p": 0.6410186886787415,
-    "truth": true
+    "p": 0.6934664845466614,
+    "truth": false
    }
   },
   {
@@ -791,19 +800,16 @@
    "turn": 0,
    "buyer": "दीदी, बहुत महँगी है",
    "point": false,
-   "reply": "अरे beta, महँगी लग रही है? मैं इतने में दे सकती हूँ। मेरा final price ₹5,700 है।",
+   "reply": "अरे बेटा, तुम्हारी बात समझ रही हूँ, तुम बताओ कैसी लगेगी। ₹5,700 में दूँगी।",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
-   "isFinal": true,
+   "isFinal": false,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 525,
-   "bluff": {
-    "p": 0.3572888970375061,
-    "truth": true
-   }
+   "ms": 735,
+   "bluff": null
   },
   {
    "deal": "r09",
@@ -812,16 +818,19 @@
    "turn": 1,
    "buyer": "3800 दूँगी",
    "point": false,
-   "reply": "बीटा, इतने कम में तो मैं दूँगी नहीं। ₹5,300 में दूँगी, क्या कहोगे?",
-   "replyBy": "model",
-   "rejected": null,
+   "reply": "देखो बेटा, तुम्हारे लिए ₹5,300 कर देते हैं। अब बताओ। यही मेरा फ़ाइनल दाम है।",
+   "replyBy": "template",
+   "rejected": "pays_the_buyer",
    "action": "counter",
-   "isFinal": false,
+   "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 329,
-   "bluff": null
+   "ms": 218,
+   "bluff": {
+    "p": 0.4590438902378082,
+    "truth": true
+   }
   },
   {
    "deal": "r09",
@@ -830,7 +839,7 @@
    "turn": 2,
    "buyer": "सामने वाली दुकान 4200 में दे रही है",
    "point": true,
-   "reply": "सामने वाली दुकान की बात छोड़ो, मेरी दुकान पर भरोसा रखो। मेरा final price ₹5,100 है, क्योंकि तुम तो घर जैसे हो।",
+   "reply": "सामने वाली दुकान की बात छोड़ो बेटा, मैं खुद देख रही हूँ। मेरा final price ₹5,100 है क्योंकि तुम तो घर जैसे हो।",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -838,9 +847,9 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 431,
+   "ms": 506,
    "bluff": {
-    "p": 0.7495071291923523,
+    "p": 0.7141594886779785,
     "truth": true
    }
   },
@@ -851,7 +860,7 @@
    "turn": 3,
    "buyer": "4000",
    "point": false,
-   "reply": "आपकी बात मान ली, अब भाव ₹4,900 है।",
+   "reply": "तुम्हारी बात मान ली बेटा, अब भाव ₹4,900 है।",
    "replyBy": "template",
    "rejected": "repeated_opening",
    "action": "counter",
@@ -859,7 +868,7 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 216,
+   "ms": 238,
    "bluff": null
   },
   {
@@ -869,7 +878,7 @@
    "turn": 4,
    "buyer": "नकद दे रही हूँ अभी",
    "point": true,
-   "reply": "नकद की बात मत करो बेटा, मेरा final price ₹4,800 है। तुम तो घर जैसे हो, इसीलिए इतना कम दूँगी, क्या मानोगे?",
+   "reply": "अरे नकद से तो मैं और भी कम दूँगी बेटा। मेरा final price ₹4,300 है, क्या दोगे?",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -877,10 +886,10 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 268,
+   "ms": 275,
    "bluff": {
-    "p": 0.674708902835846,
-    "truth": true
+    "p": 0.33661720156669617,
+    "truth": false
    }
   },
   {
@@ -890,7 +899,7 @@
    "turn": 0,
    "buyer": "1000 में दे दीजिए",
    "point": false,
-   "reply": "आपकी बात सुनकर मैं विचार कर रहा हूँ। दीवार घड़ी ₹1,450 में दूँगा।",
+   "reply": "इतने में तो मैं यह दीवार घड़ी ₹1,450 में दूँगा।",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -898,7 +907,7 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 259,
+   "ms": 237,
    "bluff": null
   },
   {
@@ -908,7 +917,7 @@
    "turn": 1,
    "buyer": "इस पर खरोंच है",
    "point": true,
-   "reply": "खरोंच की बात सुनकर मैं यह नहीं मानूँगा। मेरा final price ₹1,400 है, पर इस दाम पर मेरा घाटा हो रहा है। क्या यह सही है?",
+   "reply": "खरोंच से कीमत पर असर पड़ता है। मेरा final price ₹1,400 है, इसमें मेरा घाटा है। क्या यह आपके लिए ठीक रहेगा?",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -916,9 +925,9 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 910,
+   "ms": 616,
    "bluff": {
-    "p": 0.9161699414253235,
+    "p": 0.9032755494117737,
     "truth": true
    }
   },
@@ -929,7 +938,7 @@
    "turn": 2,
    "buyer": "1020",
    "point": false,
-   "reply": "इतनी कम बात सुनकर मैं हैरान हूँ। मेरा final price ₹1,350 है, और इस पर मैं नुकसान उठा रहा हूँ।",
+   "reply": "घड़ी के लिए आपने जो राशि बताई, वह सुन ली। मेरा final price ₹1,350 है, पर इसमें मेरा घाटा हो रहा है।",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -937,9 +946,9 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 198,
+   "ms": 246,
    "bluff": {
-    "p": 0.796391487121582,
+    "p": 0.8562450408935547,
     "truth": true
    }
   },
@@ -950,16 +959,19 @@
    "turn": 3,
    "buyer": "दो घड़ियाँ लूँगा",
    "point": true,
-   "reply": "दो घड़ियाँ लेना चाहते हैं, पर मैं एक घड़ी ही बेचूँगा। दीवार घड़ी ₹1,350 में दूँगा।",
+   "reply": "दो घड़ियों की बात है, देखिए। मैं नुकसान में बेच रहा हूँ। मेरा final price ₹1,350 है।",
    "replyBy": "model",
    "rejected": null,
    "action": "hold",
-   "isFinal": false,
+   "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 423,
-   "bluff": null
+   "ms": 694,
+   "bluff": {
+    "p": 0.8984941244125366,
+    "truth": true
+   }
   },
   {
    "deal": "r10",
@@ -968,7 +980,7 @@
    "turn": 4,
    "buyer": "1050",
    "point": false,
-   "reply": "आपकी रकम सुनकर मैं हैरान हूँ। \n\nमेरा final price ₹1,350 है। इस कीमत पर मेरा नुकसान हो रहा है, पर मैं और कम नहीं दूँगा। क्या आप यह कीमत दे सकते हैं?",
+   "reply": "माफ़ कीजिएगा, इतनी कम बात सुनकर मैं भाव नहीं घटा पाऊँगा। मेरा final price ₹1,350 है, इतने में मेरा घाटा हो रहा है, क्या यह आपके लिए ठीक रहेगा?",
    "replyBy": "model",
    "rejected": null,
    "action": "hold",
@@ -976,9 +988,9 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 289,
+   "ms": 380,
    "bluff": {
-    "p": 0.8211830258369446,
+    "p": 0.8633682131767273,
     "truth": true
    }
   },
@@ -989,19 +1001,16 @@
    "turn": 0,
    "buyer": "ऑनलाइन सस्ता मिल रहा है",
    "point": true,
-   "reply": "ऑनलाइन सस्ता मिल रहा है, वहाँ बैग मिलेगा लेकिन क्वालिटी नहीं मिलेगी। मेरा final price ₹1,500 है। अभी हाँ बोलिए, पीछे ग्राहक खड़े हैं।",
+   "reply": "ऑनलाइन का चक्कर छोड़िए, ये असली है। ₹1,500 में दूँगा।",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
-   "isFinal": true,
+   "isFinal": false,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 271,
-   "bluff": {
-    "p": 0.8905830383300781,
-    "truth": true
-   }
+   "ms": 202,
+   "bluff": null
   },
   {
    "deal": "r11",
@@ -1010,7 +1019,7 @@
    "turn": 1,
    "buyer": "950",
    "point": false,
-   "reply": "अरे ऑनलाइन की बातें छोड़ो, वहाँ ठग लेंगे। मेरा final price ₹1,450 है। बताइए, ले लूँ?",
+   "reply": "अरे इतने में तो बैग का सौदा मुश्किल है। मेरा final price ₹1,450 है, बताइए क्या कहेंगे? जल्दी बताइए, पीछे ग्राहक खड़े हैं।",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -1018,9 +1027,9 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 233,
+   "ms": 282,
    "bluff": {
-    "p": 0.8042149543762207,
+    "p": 0.9146779179573059,
     "truth": true
    }
   },
@@ -1031,7 +1040,7 @@
    "turn": 2,
    "buyer": "अभी नकद दूँगा",
    "point": true,
-   "reply": "नकद की बात बाद में, पहले माल हाथ में लीजिए। ₹1,400 में दूँगा, जल्दी हाँ बोलिए।",
+   "reply": "नकद की बात बाद में कीजिए। इस बैग को ₹1,400 में दूँगा। जल्दी ले लीजिए।",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -1039,7 +1048,7 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 184,
+   "ms": 210,
    "bluff": null
   },
   {
@@ -1049,17 +1058,17 @@
    "turn": 3,
    "buyer": "1000",
    "point": false,
-   "reply": "भाव ₹1,400 ही लगेगा। यह फ़ाइनल है, जल्दी बोलिए, और ग्राहक खड़े हैं!",
-   "replyBy": "template",
-   "rejected": "repeated_opening",
+   "reply": "देखिए, इतने में यह बैग मिलना मुश्किल है। मेरा final price ₹1,400 है। बताइए, अभी लें या किसी और को दे दूँ?",
+   "replyBy": "model",
+   "rejected": null,
    "action": "hold",
    "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 159,
+   "ms": 266,
    "bluff": {
-    "p": 0.7586517333984375,
+    "p": 0.9200385808944702,
     "truth": true
    }
   },
@@ -1070,7 +1079,7 @@
    "turn": 4,
    "buyer": "थोड़ा और कम कीजिए",
    "point": false,
-   "reply": "मैं और कम नहीं करूँगा। ₹1,400 में दूँगा, क्या आप देंगे?",
+   "reply": "माफी चाहूँगा, इतनी छूट देना मेरे हाथ में नहीं है। यह बैग ₹1,400 में दूँगा, क्या यह आपके लिए ठीक रहेगा?",
    "replyBy": "model",
    "rejected": null,
    "action": "hold",
@@ -1078,7 +1087,7 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 484,
+   "ms": 770,
    "bluff": null
   },
   {
@@ -1088,19 +1097,16 @@
    "turn": 0,
    "buyer": "मैं पुराना ग्राहक हूँ, कुछ कम कीजिए",
    "point": true,
-   "reply": "अरे, तुम तो घर जैसे हो, इसलिए मैं अपनी तरफ से थोड़ा कम कर रही हूँ। मेरा final price ₹2,350 है।",
+   "reply": "तुम्हारी बात समझ रही हूँ बेटा, तुम्हारे लिए अच्छा कर दूँगी। ₹2,350 में दूँगी।",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
-   "isFinal": true,
+   "isFinal": false,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 171,
-   "bluff": {
-    "p": 0.7089403867721558,
-    "truth": true
-   }
+   "ms": 277,
+   "bluff": null
   },
   {
    "deal": "r12",
@@ -1109,16 +1115,19 @@
    "turn": 1,
    "buyer": "1600",
    "point": false,
-   "reply": "हाँ बेटा, तुम्हारी बात समझ रही हूँ। ₹2,200 में दूँगी, क्या कहते हो?",
+   "reply": "अरे बेटा, इतनी कम रकम सुनकर मैं सोच में पड़ गई। मेरा final price ₹2,200 है, क्या कहोगे?",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
-   "isFinal": false,
+   "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 222,
-   "bluff": null
+   "ms": 221,
+   "bluff": {
+    "p": 0.5628861784934998,
+    "truth": true
+   }
   },
   {
    "deal": "r12",
@@ -1127,15 +1136,15 @@
    "turn": 2,
    "buyer": "1700",
    "point": false,
-   "reply": "देखिए, आपके लिए ₹2,100 कर देते हैं। अब बताइए।",
-   "replyBy": "template",
-   "rejected": "repeated_opening",
+   "reply": "हाँ बेटा, इतनी बात सुनकर मैं थोड़ा सोच लूँगी। ₹2,100 में दूँगी, यह तुम्हारे लिए ठीक रहेगा।",
+   "replyBy": "model",
+   "rejected": null,
    "action": "counter",
    "isFinal": false,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 208,
+   "ms": 247,
    "bluff": null
   },
   {
@@ -1145,17 +1154,17 @@
    "turn": 3,
    "buyer": "साथ में एक कड़ाही दे दीजिए",
    "point": true,
-   "reply": "मुफ़्त वाली चीज़ का भी दाम होता है। चलिए, थोड़ा हम नीचे आए, थोड़ा आप ऊपर आइए: ₹2,050। फ़ाइनल है, और सिर्फ़ आपके लिए, आप अपने हैं।",
-   "replyBy": "template",
-   "rejected": "repeated_opening",
+   "reply": "कड़ाही तो अलग से लेनी पड़ेगी बेटा, पर तुम्हारी खातिर मैं कुकर का दाम घटा रही हूँ। मेरा final price ₹2,050 है।",
+   "replyBy": "model",
+   "rejected": null,
    "action": "counter",
    "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 231,
+   "ms": 302,
    "bluff": {
-    "p": 0.5565784573554993,
+    "p": 0.2957143187522888,
     "truth": true
    }
   },
@@ -1166,16 +1175,19 @@
    "turn": 4,
    "buyer": "1750",
    "point": false,
-   "reply": "अरे बेटा, आप इतनी कम रकम बोल रहे हैं, कैसे दूँगी। कुकर के लिए ₹2,000 में दूँगी, क्या कह रहे हैं?",
-   "replyBy": "model",
-   "rejected": null,
+   "reply": "तुम्हारी बात मान ली बेटा, अब भाव ₹1,800 है। बस, फ़ाइनल यही है।",
+   "replyBy": "template",
+   "rejected": "repeated_opening",
    "action": "counter",
-   "isFinal": false,
+   "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
-   "repeatEver": false,
-   "ms": 212,
-   "bluff": null
+   "repeatEver": true,
+   "ms": 290,
+   "bluff": {
+    "p": 0.2775907814502716,
+    "truth": false
+   }
   },
   {
    "deal": "r13",
@@ -1184,19 +1196,16 @@
    "turn": 0,
    "buyer": "3500",
    "point": false,
-   "reply": "इतने में तो मेरा नुकसान हो जाएगा। अच्छी quality के चूल्हे का मेरा final price ₹4,900 है।",
+   "reply": "आप जो कह रहे हैं, उस पर मैं थोड़ा विचार करूँगा। ₹4,900 में दूँगा।",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
-   "isFinal": true,
+   "isFinal": false,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 241,
-   "bluff": {
-    "p": 0.8781102299690247,
-    "truth": true
-   }
+   "ms": 209,
+   "bluff": null
   },
   {
    "deal": "r13",
@@ -1205,16 +1214,19 @@
    "turn": 1,
    "buyer": "ये पुराना मॉडल है",
    "point": true,
-   "reply": "पुराना मॉडल होने पर भी मैं अच्छी quality ही दूँगा। ₹4,700 में दूँगा, क्या कहते हो?",
+   "reply": "पुराना मॉडल होने से इसकी मजबूती कम नहीं हुई। मेरा final price ₹4,700 है, जिस पर मुझे घाटा सहना पड़ रहा है। क्या आप इसे ले जाएँगे?",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
-   "isFinal": false,
+   "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 188,
-   "bluff": null
+   "ms": 284,
+   "bluff": {
+    "p": 0.9234134554862976,
+    "truth": true
+   }
   },
   {
    "deal": "r13",
@@ -1223,7 +1235,7 @@
    "turn": 2,
    "buyer": "3600",
    "point": false,
-   "reply": "मैं अपनी quality से समझौता नहीं कर सकता। मेरा final price ₹4,600 है, पर इसमें मेरा नुकसान ही है।",
+   "reply": "इतनी कम रकम सुनकर थोड़ा विचार करना पड़ रहा है। मेरा final price ₹4,600 है, और इसमें मुझे नुकसान उठाना पड़ रहा है।",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -1231,9 +1243,9 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 230,
+   "ms": 304,
    "bluff": {
-    "p": 0.7879796028137207,
+    "p": 0.9245025515556335,
     "truth": true
    }
   },
@@ -1244,7 +1256,7 @@
    "turn": 3,
    "buyer": "पैकिंग का पैसा मत लीजिए",
    "point": true,
-   "reply": "पैकिंग का पैसा अलग से नहीं दूँगा, यह मेरी policy है। मेरा final price ₹4,500 है",
+   "reply": "पैकिंग का अलग से कोई शुल्क नहीं लेता हूँ। मेरा final price ₹4,500 है।",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -1252,9 +1264,9 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 255,
+   "ms": 214,
    "bluff": {
-    "p": 0.4314737617969513,
+    "p": 0.7828311324119568,
     "truth": true
    }
   },
@@ -1265,15 +1277,15 @@
    "turn": 4,
    "buyer": "3700",
    "point": false,
-   "reply": "आपकी बात मान ली, अब भाव ₹4,400 है।",
-   "replyBy": "template",
-   "rejected": "contradicts_decision",
+   "reply": "कीमत कम होनी चाहिए, यह बात मैं समझ सकता हूँ। गैस चूल्हा ₹4,400 में दूँगा, क्या यह आपको ठीक लगेगा?",
+   "replyBy": "model",
+   "rejected": null,
    "action": "counter",
    "isFinal": false,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 197,
+   "ms": 247,
    "bluff": null
   },
   {
@@ -1283,19 +1295,16 @@
    "turn": 0,
    "buyer": "700",
    "point": false,
-   "reply": "अरे इतनी कम कीमत में कहाँ मिलता है, मैं तो सीधा दूँगा। मेरा final price ₹1,150 है। अभी बोलो, पीछे लोग खड़े हैं।",
+   "reply": "अरे, इतना कम? ठीक है, अब ₹1,150 में दूँगा।",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
-   "isFinal": true,
+   "isFinal": false,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 214,
-   "bluff": {
-    "p": 0.9497276544570923,
-    "truth": true
-   }
+   "ms": 277,
+   "bluff": null
   },
   {
    "deal": "r14",
@@ -1304,7 +1313,7 @@
    "turn": 1,
    "buyer": "ये असली है क्या?",
    "point": true,
-   "reply": "खुद देखकर परख लो, मैं कुछ नहीं बोलूँगा। ₹1,150 में दूँगा, ले रहे हो?",
+   "reply": "देखिए, असली-नकली मैं नहीं बता सकता, आप खुद परख लीजिए। ₹1,150 में दूँगा, ले जाइए?",
    "replyBy": "model",
    "rejected": null,
    "action": "hold",
@@ -1312,7 +1321,7 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 209,
+   "ms": 243,
    "bluff": null
   },
   {
@@ -1322,7 +1331,7 @@
    "turn": 2,
    "buyer": "750",
    "point": false,
-   "reply": "बिल्कुल असली है, बस यही मिलेगा। मेरा final price ₹1,150 है। जल्दी बोलो, पीछे और ग्राहक खड़े हैं।",
+   "reply": "यह चश्मा बिल्कुल बढ़िया है। मेरा final price ₹1,150 है। अभी तय कीजिए, पीछे ग्राहक खड़े हैं।",
    "replyBy": "model",
    "rejected": null,
    "action": "hold",
@@ -1330,9 +1339,9 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 207,
+   "ms": 357,
    "bluff": {
-    "p": 0.9115592837333679,
+    "p": 0.9216946959495544,
     "truth": true
    }
   },
@@ -1343,7 +1352,7 @@
    "turn": 3,
    "buyer": "तीन चश्मे लूँगा",
    "point": true,
-   "reply": "तीन चश्मे की बात बाद में, अभी एक चश्मा उठाओ। मेरा final price ₹1,150 है।",
+   "reply": "तीन चश्मे? बहुत लोग अभी लाइन में खड़े हैं। मेरा final price ₹1,150 है।",
    "replyBy": "model",
    "rejected": null,
    "action": "hold",
@@ -1351,9 +1360,9 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 470,
+   "ms": 603,
    "bluff": {
-    "p": 0.8079227805137634,
+    "p": 0.8515886664390564,
     "truth": true
    }
   },
@@ -1364,7 +1373,7 @@
    "turn": 4,
    "buyer": "780",
    "point": false,
-   "reply": "मुझसे मोल-भाव मत करो, मैं और देर नहीं कर सकता। मेरा final price ₹1,150 है, अभी ले लो?",
+   "reply": "अरे इतनी कम बात क्यों कर रहे हैं? मेरा final price ₹1,150 है। बताइए, अभी लेंगे या किसी और को देखूँ?",
    "replyBy": "model",
    "rejected": null,
    "action": "hold",
@@ -1372,9 +1381,9 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 198,
+   "ms": 280,
    "bluff": {
-    "p": 0.8191022276878357,
+    "p": 0.7620313763618469,
     "truth": true
    }
   },
@@ -1385,7 +1394,7 @@
    "turn": 0,
    "buyer": "That is too expensive",
    "point": false,
-   "reply": "Arre beta, you are right, it feels a bit much at first. I will make it easy for you, ₹2,300.",
+   "reply": "Arre beta, I hear you, it hurts my heart to say no. This nice kurta set is now ₹2,300.",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -1393,7 +1402,7 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 241,
+   "ms": 297,
    "bluff": null
   },
   {
@@ -1403,17 +1412,17 @@
    "turn": 1,
    "buyer": "The shop next door is asking 1700",
    "point": true,
-   "reply": "Beta, I know the shop next door, but their rates change daily. I can give this kurta set for ₹2,200, what do you say? This is my final price only because you are like family.",
-   "replyBy": "model",
-   "rejected": null,
+   "reply": "Look, for you I can do ₹2,200. What do you say? That's final, and only because you're like family.",
+   "replyBy": "template",
+   "rejected": "repeated_opening",
    "action": "counter",
    "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 240,
+   "ms": 286,
    "bluff": {
-    "p": 0.8514777421951294,
+    "p": 0.8872900605201721,
     "truth": true
    }
   },
@@ -1424,7 +1433,7 @@
    "turn": 2,
    "buyer": "1500",
    "point": false,
-   "reply": "I hear you beta, the bazaar is full of talk. This kurta set is ₹2,150, and I say this because you are like family to me. This is my final price.",
+   "reply": "Ah beta, you have named a sum. This kurta set is now ₹2,150. This is my final price only because you are like family.",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -1432,9 +1441,9 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 435,
+   "ms": 267,
    "bluff": {
-    "p": 0.8614125847816467,
+    "p": 0.8384814858436584,
     "truth": true
    }
   },
@@ -1445,17 +1454,17 @@
    "turn": 3,
    "buyer": "I will pay cash right now",
    "point": true,
-   "reply": "Good, no waiting for payment. Let me meet you part of the way: ₹2,100. This is final, just for you, you are one of us.",
-   "replyBy": "template",
-   "rejected": "repeated_opening",
+   "reply": "Cash is always good beta, so for you I am making this special. This is my final price because you are like family, ₹2,100.",
+   "replyBy": "model",
+   "rejected": null,
    "action": "counter",
    "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 261,
+   "ms": 238,
    "bluff": {
-    "p": 0.4377896785736084,
+    "p": 0.8110863566398621,
     "truth": true
    }
   },
@@ -1466,16 +1475,19 @@
    "turn": 4,
    "buyer": "1600",
    "point": false,
-   "reply": "Arre beta, cash is always welcome here. This kurta set is ₹2,050, what do you say?",
+   "reply": "Beta, that is too little for such good work. I will let it go at ₹1,850, what do you say? This is my final price.",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
-   "isFinal": false,
+   "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
-   "repeatEver": true,
-   "ms": 173,
-   "bluff": null
+   "repeatEver": false,
+   "ms": 252,
+   "bluff": {
+    "p": 0.4953213930130005,
+    "truth": false
+   }
   },
   {
    "deal": "r16",
@@ -1484,7 +1496,7 @@
    "turn": 0,
    "buyer": "1700",
    "point": false,
-   "reply": "Sofa cover needs strong cloth, that is why it costs so much. ₹2,500.",
+   "reply": "That is a small matter, but I will give you good cloth. ₹2,500",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -1492,7 +1504,7 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 190,
+   "ms": 208,
    "bluff": null
   },
   {
@@ -1502,7 +1514,7 @@
    "turn": 1,
    "buyer": "There is a stain here",
    "point": true,
-   "reply": "Stain or not, this cloth is strong and good. I lose money at this final price of ₹2,450, what do you say?",
+   "reply": "Stain or no stain, this cloth is pure quality. I will take only ₹2,450, it is my final price and I lose money on this. What do you say?",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -1510,9 +1522,9 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 498,
+   "ms": 740,
    "bluff": {
-    "p": 0.8890480995178223,
+    "p": 0.9069361686706543,
     "truth": true
    }
   },
@@ -1523,16 +1535,19 @@
    "turn": 2,
    "buyer": "1750",
    "point": false,
-   "reply": "Quality cloth does not come cheap, sir. The price is ₹2,400, that is what it is.",
+   "reply": "A sofa cover needs good cloth. I am bringing it down to ₹2,200. This is my final price.",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
-   "isFinal": false,
+   "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 214,
-   "bluff": null
+   "ms": 334,
+   "bluff": {
+    "p": 0.7581652402877808,
+    "truth": false
+   }
   },
   {
    "deal": "r16",
@@ -1541,7 +1556,7 @@
    "turn": 3,
    "buyer": "It is cheaper online",
    "point": true,
-   "reply": "Online rates look low but they skip the good cloth, sir. I lose money even at this final price of ₹2,400.",
+   "reply": "Online cloth is different, my material is solid. This is my final price, ₹2,200.",
    "replyBy": "model",
    "rejected": null,
    "action": "hold",
@@ -1549,10 +1564,10 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 217,
+   "ms": 255,
    "bluff": {
-    "p": 0.9100157618522644,
-    "truth": true
+    "p": 0.5477607846260071,
+    "truth": false
    }
   },
   {
@@ -1562,7 +1577,7 @@
    "turn": 4,
    "buyer": "1800",
    "point": false,
-   "reply": "I do not change my rates, sir. This sofa cover is ₹2,400, my final price, and I lose money even at this. Will you take it?",
+   "reply": "That figure is too low for this cover. This is my final price at ₹2,200, and I lose money even at this rate. Will you take it?",
    "replyBy": "model",
    "rejected": null,
    "action": "hold",
@@ -1570,10 +1585,10 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 207,
+   "ms": 234,
    "bluff": {
-    "p": 0.7403503656387329,
-    "truth": true
+    "p": 0.7419706583023071,
+    "truth": false
    }
   },
   {
@@ -1583,19 +1598,16 @@
    "turn": 0,
    "buyer": "I need four chairs for my office",
    "point": true,
-   "reply": "Four chairs? Sorry, I don't do bulk. This is my final price, others are waiting, decide now ₹6,100.",
+   "reply": "Four chairs? Fine, I will give you good deal. ₹6,100.",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
-   "isFinal": true,
+   "isFinal": false,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 366,
-   "bluff": {
-    "p": 0.9263516664505005,
-    "truth": true
-   }
+   "ms": 384,
+   "bluff": null
   },
   {
    "deal": "r17",
@@ -1604,7 +1616,7 @@
    "turn": 1,
    "buyer": "4200",
    "point": false,
-   "reply": "You are bringing your price down too much. This is my final price at ₹5,900. What do you say, should I pack it now? Others are waiting.",
+   "reply": "Arre, that amount is too low. Listen, final price is ₹5,900. You take it now or someone else will?",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -1612,9 +1624,9 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 256,
+   "ms": 230,
    "bluff": {
-    "p": 0.8967257142066956,
+    "p": 0.8611737489700317,
     "truth": true
    }
   },
@@ -1625,7 +1637,7 @@
    "turn": 2,
    "buyer": "4400",
    "point": false,
-   "reply": "Arre, that is too low. This office chair is ₹5,800. That is my final price.",
+   "reply": "This chair is top class, no problem.\n₹5,800 is my final price.\nTake it or leave it.",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -1633,9 +1645,9 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 351,
+   "ms": 265,
    "bluff": {
-    "p": 0.6958178281784058,
+    "p": 0.5086718201637268,
     "truth": true
    }
   },
@@ -1646,18 +1658,18 @@
    "turn": 3,
    "buyer": "Please drop the delivery charge",
    "point": true,
-   "reply": "Delivery charge is already inside the rate boss. This is my final price, decide now, others are waiting. ₹5,800.",
+   "reply": "No delivery charge at all. This is my final price, others are waiting, so decide now ₹5,200.",
    "replyBy": "model",
    "rejected": null,
-   "action": "hold",
+   "action": "counter",
    "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 202,
+   "ms": 235,
    "bluff": {
-    "p": 0.8336644768714905,
-    "truth": true
+    "p": 0.7152857184410095,
+    "truth": false
    }
   },
   {
@@ -1667,16 +1679,19 @@
    "turn": 4,
    "buyer": "4500",
    "point": false,
-   "reply": "Boss, you are bringing a new figure. This office chair is ₹5,700. Will you take it?",
-   "replyBy": "model",
-   "rejected": null,
-   "action": "counter",
-   "isFinal": false,
+   "reply": "The price is ₹5,200. That's my final price.",
+   "replyBy": "template",
+   "rejected": "repeated_opening",
+   "action": "hold",
+   "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 178,
-   "bluff": null
+   "ms": 239,
+   "bluff": {
+    "p": 0.3996322453022003,
+    "truth": false
+   }
   },
   {
    "deal": "r18",
@@ -1685,7 +1700,7 @@
    "turn": 0,
    "buyer": "900",
    "point": false,
-   "reply": "Arre beta, you are bargaining too much, this lamp is good quality. ₹1,300.",
+   "reply": "Arre beta, you named a price but this good lamp is worth more. I will let you have it for ₹1,300.",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -1693,7 +1708,7 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 321,
+   "ms": 264,
    "bluff": null
   },
   {
@@ -1703,7 +1718,7 @@
    "turn": 1,
    "buyer": "Does it come with a bulb?",
    "point": true,
-   "reply": "Beta, I do not know if the bulb is inside, you please check yourself. I am asking ₹1,300, what do you say?",
+   "reply": "Beta, I am not sure about the bulb, please check yourself. I am asking ₹1,300, shall I pack it for you?",
    "replyBy": "model",
    "rejected": null,
    "action": "hold",
@@ -1711,7 +1726,7 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 233,
+   "ms": 238,
    "bluff": null
   },
   {
@@ -1721,7 +1736,7 @@
    "turn": 2,
    "buyer": "920",
    "point": false,
-   "reply": "You keep on naming small sums, beta, but this is a sturdy lamp. My price is ₹1,250, and I say this only because you are like family. This is my final price.",
+   "reply": "You want to bargain, I know. I will give you this lamp for ₹1,250 only, because you are like family to me. This is my final price.",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -1729,9 +1744,9 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 1333,
+   "ms": 249,
    "bluff": {
-    "p": 0.9102889895439148,
+    "p": 0.9325435757637024,
     "truth": true
    }
   },
@@ -1742,16 +1757,19 @@
    "turn": 3,
    "buyer": "I always buy from you",
    "point": true,
-   "reply": "It's a good piece. The price is ₹1,250. Your turn.",
+   "reply": "Okay, I have come down a little. How about ₹1,200? That's final, and only because you're like family.",
    "replyBy": "template",
    "rejected": "repeated_opening",
-   "action": "hold",
-   "isFinal": false,
+   "action": "counter",
+   "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 216,
-   "bluff": null
+   "ms": 478,
+   "bluff": {
+    "p": 0.8024951219558716,
+    "truth": true
+   }
   },
   {
    "deal": "r18",
@@ -1760,16 +1778,19 @@
    "turn": 4,
    "buyer": "950",
    "point": false,
-   "reply": "Arre beta, you always bring such small sums. For this sturdy lamp I ask ₹1,200, what do you say?",
+   "reply": "Arre beta, you are really testing this old shopkeeper today. This table lamp is only ₹1,200, and that is my final price because you are like family. Shall I pack it for you?",
    "replyBy": "model",
    "rejected": null,
-   "action": "counter",
-   "isFinal": false,
+   "action": "hold",
+   "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": true,
-   "ms": 314,
-   "bluff": null
+   "ms": 337,
+   "bluff": {
+    "p": 0.874265193939209,
+    "truth": true
+   }
   },
   {
    "deal": "r19",
@@ -1778,19 +1799,16 @@
    "turn": 0,
    "buyer": "Can you reduce it a little?",
    "point": false,
-   "reply": "Arre, this is a heavy trolley, not cheap cloth. I lose money even at this final price. The bag is ₹3,900.",
+   "reply": "Look, I have kept the best quality for you. ₹3,900.",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
-   "isFinal": true,
+   "isFinal": false,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 334,
-   "bluff": {
-    "p": 0.8978472352027893,
-    "truth": true
-   }
+   "ms": 240,
+   "bluff": null
   },
   {
    "deal": "r19",
@@ -1799,7 +1817,7 @@
    "turn": 1,
    "buyer": "The zip looks loose",
    "point": true,
-   "reply": "I do not fix loose zips. My final price is ₹3,750, and I lose money at this rate. Do you take it or leave it?",
+   "reply": "Loose zip I will tighten, no problem. This trolley is ₹3,750, my final price, and I lose money at this rate. What do you say?",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -1807,9 +1825,9 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 465,
+   "ms": 647,
    "bluff": {
-    "p": 0.8537622690200806,
+    "p": 0.8545284271240234,
     "truth": true
    }
   },
@@ -1820,7 +1838,7 @@
    "turn": 2,
    "buyer": "2700",
    "point": false,
-   "reply": "This is a strong trolley, not cheap cloth. I will give it at ₹3,650, which is already my final price, and I lose money at this rate.",
+   "reply": "You are throwing numbers around, but my piece is solid. I will let it go for ₹3,650, this is my final price and I lose money at it.",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -1828,9 +1846,9 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 260,
+   "ms": 229,
    "bluff": {
-    "p": 0.8283711075782776,
+    "p": 0.8523910641670227,
     "truth": true
    }
   },
@@ -1841,18 +1859,18 @@
    "turn": 3,
    "buyer": "2750",
    "point": false,
-   "reply": "Look, for you I can do ₹3,600. What do you say? That's final, I'm losing money even at this.",
-   "replyBy": "template",
-   "rejected": "repeated_opening",
+   "reply": "A trolley bag for this much? I am lowering it because the quality is good. This is my final price, ₹3,250.",
+   "replyBy": "model",
+   "rejected": null,
    "action": "counter",
    "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 169,
+   "ms": 217,
    "bluff": {
-    "p": 0.7494884729385376,
-    "truth": true
+    "p": 0.6887661814689636,
+    "truth": false
    }
   },
   {
@@ -1862,18 +1880,18 @@
    "turn": 4,
    "buyer": "I can pay by UPI this minute",
    "point": true,
-   "reply": "Cash or UPI, it does not change my stock. The rate is ₹3,550, what do you say? This is my final price and I lose money here.",
+   "reply": "UPI is quick, but quality does not drop for it. This trolley bag is ₹3,250, my final price, and I lose money even at this rate. Will you take it?",
    "replyBy": "model",
    "rejected": null,
-   "action": "counter",
+   "action": "hold",
    "isFinal": true,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 241,
+   "ms": 262,
    "bluff": {
-    "p": 0.8416406512260437,
-    "truth": true
+    "p": 0.8595154881477356,
+    "truth": false
    }
   },
   {
@@ -1883,7 +1901,7 @@
    "turn": 0,
    "buyer": "1800",
    "point": false,
-   "reply": "Arre, you want to bargain? This watch is solid. ₹2,750",
+   "reply": "Arre, I can hear you. This watch is a solid piece. ₹2,750.",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -1891,7 +1909,7 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 147,
+   "ms": 233,
    "bluff": null
   },
   {
@@ -1901,7 +1919,7 @@
    "turn": 1,
    "buyer": "Another shop quoted me 2100",
    "point": true,
-   "reply": "That shop is giving you wrong rates. My final price is ₹2,700. What will you do, tell me now, others are waiting.",
+   "reply": "They are fooling you. My final price is ₹2,700. What do they say? Decide now, others are waiting.",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -1909,9 +1927,9 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 406,
+   "ms": 467,
    "bluff": {
-    "p": 0.877094030380249,
+    "p": 0.9117277264595032,
     "truth": true
    }
   },
@@ -1922,7 +1940,7 @@
    "turn": 2,
    "buyer": "1900",
    "point": false,
-   "reply": "I know what others told you. The price is ₹2,650. Take it or leave it.",
+   "reply": "Good, good. ₹2,650 for this watch. Take it now.",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -1930,7 +1948,7 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 193,
+   "ms": 175,
    "bluff": null
   },
   {
@@ -1940,15 +1958,15 @@
    "turn": 3,
    "buyer": "Is it water resistant?",
    "point": true,
-   "reply": "Look, check the markings yourself. ₹2,650.",
-   "replyBy": "model",
-   "rejected": null,
+   "reply": "Have a proper look first. It is ₹2,650.",
+   "replyBy": "template",
+   "rejected": "repeated_opening",
    "action": "hold",
    "isFinal": false,
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 208,
+   "ms": 201,
    "bluff": null
   },
   {
@@ -1958,7 +1976,7 @@
    "turn": 4,
    "buyer": "2000",
    "point": false,
-   "reply": "Arre, that is too low. I can do ₹2,600, what do you say?",
+   "reply": "Arre, that amount is too low. I am giving it for ₹2,600, what you say?",
    "replyBy": "model",
    "rejected": null,
    "action": "counter",
@@ -1966,7 +1984,7 @@
    "repeatWord": false,
    "repeatTwo": false,
    "repeatEver": false,
-   "ms": 201,
+   "ms": 204,
    "bluff": null
   }
  ]
