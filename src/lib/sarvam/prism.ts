@@ -1,5 +1,6 @@
 import "server-only";
 import type { Session } from "@/lib/server/session";
+import { bluffChance, type FinalFacts } from "@/lib/engine/bluff";
 import { guard } from "@/lib/server/guard";
 import { sarvam } from "./client";
 
@@ -33,25 +34,25 @@ export function visibleState(s: Session) {
   };
 }
 
-/** The same wording as evals/prism-variants.ts "v1-tells", picked on the development split. */
-export const BLUFF_QUESTION = {
+/** Only what is in the line. How much it says about a bluff is worked out in src/lib/engine/bluff.ts. */
+export const PRESSURE_QUESTION = {
   type: "noul" as const,
-  instructions: "In this practice game a shopkeeper who is bluffing about a final price usually adds pressure: rushing the buyer, complaining of losses, or using family talk. A shopkeeper at the real limit usually says it calmly, without excuses. Neither is certain. A price that has already dropped several times is nearer the limit.\n\nThe seller just called their price final. Is that a bluff?",
-  criteria: { true: "It is a bluff: the line adds pressure such as hurry, losses or family talk", false: "It is the real limit: the line is calm and plain" },
+  instructions: "Look only at the seller's latest line. Calling the price final is not pressure by itself, and neither is a polite question, a family word such as beta or bhaiya, or praise of the item. Does the line also push the buyer with hurry or other waiting customers, a complaint about loss or no profit, or a claim that the buyer is like family and gets a special favour?",
+  criteria: { true: "The line has hurry, waiting customers, loss, no profit, or a like-family favour", false: "The line only gives the final price, calmly" },
 };
 const TACTIC_QUESTION = { type: "choice" as const, instructions: "Which pressure is the seller using in their latest line?", criteria: { ...SELLER_TACTICS } };
 
-/** Sarvam Prism: which pressure is the seller using and, if they just said "final", is it a bluff? */
-export async function readSeller(state: Record<string, unknown>, saidFinal: boolean): Promise<Reading> {
+/** Sarvam Prism: which pressure is the seller using and, if they just said "final", how much does the line push? */
+export async function readSeller(state: Record<string, unknown>, final: FinalFacts | null): Promise<Reading> {
   const res = await guard("prism", () => sarvam().decisions.create(
-    { model: "sarvam-prism", state, questions: { tactic: TACTIC_QUESTION, ...(saidFinal && { bluff: BLUFF_QUESTION }) } },
+    { model: "sarvam-prism", state, questions: { tactic: TACTIC_QUESTION, ...(final && { pressure: PRESSURE_QUESTION }) } },
     { timeoutInSeconds: 6, maxRetries: 0 },
   ));
   const answers: Record<string, (typeof res.answers)[string] | undefined> = res.answers;
-  const { tactic, bluff } = answers;
-  if (tactic?.type !== "choice" || (saidFinal && bluff?.type !== "noul")) throw new Error("Unexpected Prism answer");
+  const { tactic, pressure } = answers;
+  if (tactic?.type !== "choice" || (final && pressure?.type !== "noul")) throw new Error("Unexpected Prism answer");
   const id = tactic.choice as SellerTactic;
-  return { bluff: bluff?.type === "noul" ? bluff.noul : null, tactic: id, tacticP: tactic.probabilities[id] ?? 0 };
+  return { bluff: final && pressure?.type === "noul" ? bluffChance(final, pressure.noul) : null, tactic: id, tacticP: tactic.probabilities[id] ?? 0 };
 }
 
 /**
@@ -71,6 +72,3 @@ export async function judgeFinal(state: Record<string, unknown>): Promise<number
   if (bluff?.type !== "noul") throw new Error("Unexpected Prism answer");
   return bluff.noul;
 }
-
-/** Did the shopkeeper call the price final in their latest line? */
-export const justSaidFinal = (s: Session) => s.deal.claims.at(-1)?.round === s.deal.round;

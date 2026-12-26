@@ -1,6 +1,6 @@
 import { publicView } from "@/lib/engine/engine";
 import { scoreDeal } from "@/lib/engine/score";
-import { justSaidFinal } from "@/lib/sarvam/prism";
+import { finalFacts } from "@/lib/engine/bluff";
 import { fail, limited } from "@/lib/server/http";
 import { SESSION_TTL, SPEECH_TTL, type Session, type SpeechTicket } from "@/lib/server/session";
 import { open, seal } from "@/lib/server/token";
@@ -21,7 +21,7 @@ export async function POST(req: Request) {
 
   const said = then.deal.claims.at(-1);
   const missed = done.deal.status !== "open" && said !== undefined && done.call !== undefined && done.call === then.call
-    && then.deal.status === "open" && justSaidFinal(then)
+    && then.deal.status === "open" && finalFacts(then.deal) !== null
     && done.deal.claims.some((c) => c.round === said.round && c.price === said.price)
     && scoreDeal(done.deal, done.turns, done.lang).claims.some((c) => c.bluff && !c.caught && c.price === said.price);
   const last = then.recent.at(-1);

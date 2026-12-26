@@ -1,7 +1,8 @@
+import { finalFacts } from "@/lib/engine/bluff";
 import { hint } from "@/lib/engine/coach";
 import { isRegional } from "@/lib/engine/languages";
 import { fromEnglish } from "@/lib/sarvam/translate";
-import { justSaidFinal, readSeller, visibleState } from "@/lib/sarvam/prism";
+import { readSeller, visibleState } from "@/lib/sarvam/prism";
 import { fail, limited, sarvamFailure } from "@/lib/server/http";
 import type { Session } from "@/lib/server/session";
 import { open } from "@/lib/server/token";
@@ -20,7 +21,7 @@ export async function POST(req: Request) {
   };
   const t0 = performance.now();
   try {
-    const reading = await readSeller(visibleState(session), justSaidFinal(session));
+    const reading = await readSeller(visibleState(session), finalFacts(session.deal));
     const ms = Math.round(performance.now() - t0);
     return Response.json({ ...reading, hint: await advise(reading.bluff), ms });
   } catch (e) {

@@ -1,52 +1,51 @@
 /**
- * The held-out test for the bluff meter. The wording was
- * chosen on the development split; run this once per frozen choice.
+ * The held-out test for the bluff meter. No calls: it reads the Prism answers saved by `npm run eval:pressure -- test`.
+ * The weights in src/lib/engine/bluff.ts were frozen before those answers were collected.
  */
 import { readFileSync, writeFileSync } from "node:fs";
-import { sarvam } from "@/lib/sarvam/client";
-import { BLUFF_QUESTION } from "@/lib/sarvam/prism";
+import { bluffChance, features } from "@/lib/engine/bluff";
+import { chanceOf, factsOf, fit, type Row } from "./bluff-rows";
 
-interface Row { bluff: boolean; keeper: string; tell: string; state: Record<string, unknown> & { conversation: { who: string; text: string }[] } }
-const { dev, test } = JSON.parse(readFileSync("evals/bluff-sim.json", "utf8")) as { dev: Row[]; test: Row[] };
+const read = (f: string) => JSON.parse(readFileSync(f, "utf8"));
+const { dev, test } = read("evals/bluff-sim.json") as { dev: Row[]; test: Row[] };
+const pressure = read("evals/results/pressure-test.json") as number[];
+const before = (read("evals/results/bluff-meter-before.json") as { raw: { p: number }[] }).raw.map((r) => r.p);
 
-/** Keyword baseline: does the last line contain a pressure word? Rates learned on dev. बेटा is not one: Sunita didi always says it. */
+/** Keyword rival: does the last line contain a pressure word? बेटा is not one: Sunita didi always says it. */
 const PRESSURE = /(जल्दी|customer|ग्राहक|अभी|नुकसान|घाटा|loss|profit|मार्जिन|margin|कमाई|बचता|परिवार|घर|अपना|अपने|भाई|दीदी|jaldi|nuksan)/i;
-const last = (r: Row) => r.state.conversation.filter((t) => t.who === "shopkeeper").at(-1)?.text ?? "";
-const rate = (hit: boolean) => { const xs = dev.filter((r) => PRESSURE.test(last(r)) === hit); return (xs.filter((r) => r.bluff).length + 1) / (xs.length + 2); };
+const word = (r: Row) => Number(PRESSURE.test(r.state.conversation.filter((t) => t.who === "shopkeeper").at(-1)?.text ?? ""));
+const ys = dev.map((r) => r.bluff);
+/** Every rival learns on the same tuning claims as the app's own weights. */
+const rival = (x: (r: Row) => number[]) => { const w = fit(dev.map(x), ys); return test.map((r) => chanceOf(x(r), w)); };
 
 function score(name: string, ps: number[]) {
-  const ys = test.map((r) => Number(r.bluff));
-  const brier = ps.reduce((a, p, i) => a + (p - ys[i]) ** 2, 0) / ps.length;
-  const recall = (y: number) => ps.filter((p, i) => ys[i] === y && (p >= 0.5) === (y === 1)).length / ys.filter((v) => v === y).length;
+  const truth = test.map((r) => Number(r.bluff));
+  const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  const right = ps.map((p, i) => Number((p >= 0.5) === (truth[i] === 1)));
+  const recall = (y: number) => mean(right.filter((_, i) => truth[i] === y));
   let auc = 0, n = 0;
-  ps.forEach((a, i) => ps.forEach((b, j) => { if (ys[i] === 1 && ys[j] === 0) { n++; auc += a > b ? 1 : a === b ? 0.5 : 0; } }));
-  return { name, brier: +brier.toFixed(3), accuracy: +(ps.filter((p, i) => (p >= 0.5) === (ys[i] === 1)).length / ps.length).toFixed(3), bluffsCaught: +recall(1).toFixed(3), honestCaught: +recall(0).toFixed(3), auc: +(auc / n).toFixed(3) };
+  ps.forEach((a, i) => ps.forEach((b, j) => { if (truth[i] && !truth[j]) { n++; auc += a > b ? 1 : a === b ? 0.5 : 0; } }));
+  const r3 = (v: number) => +v.toFixed(3);
+  return { name, brier: r3(mean(ps.map((p, i) => (p - truth[i]) ** 2))), accuracy: r3(mean(right)), bluffsCaught: r3(recall(1)), honestCaught: r3(recall(0)), auc: r3(auc / n) };
 }
 
-async function main() {
-  const raw = await Promise.all(test.map(async (r, i) => {
-    await new Promise((d) => setTimeout(d, i * 520));
-    const res = await sarvam().decisions.create({ model: "sarvam-prism", state: r.state, questions: { bluff: BLUFF_QUESTION } }, { timeoutInSeconds: 20, maxRetries: 2 });
-    if (res.answers.bluff.type !== "noul") throw new Error("Unexpected Prism answer");
-    return res.answers.bluff.noul;
-  }));
-  const base = dev.filter((r) => r.bluff).length / dev.length;
-  const [hit, miss] = [rate(true), rate(false)];
-  const rows = [
-    score("Always the average rate", test.map(() => base)),
-    score("Keyword rule", test.map((r) => (PRESSURE.test(last(r)) ? hit : miss))),
-    score("Prism, as returned (used in the app)", raw),
-  ];
-  console.table(rows);
-  const md = [
-    "# Bluff meter, held-out test", "",
-    `Run ${new Date().toISOString()}. ${test.length} times a simulated shopkeeper said "final", ${test.filter((r) => r.bluff).length} of them bluffs, from deals not used for tuning.`,
-    `The question wording was picked on 25 December, on 214 claims from the earlier engine. The keyword rule learned its rates on ${dev.length} separate claims from this engine.`, "",
-    "| Method | Brier (lower is better) | Accuracy | Bluffs caught | Honest finals caught | AUC |", "|---|---|---|---|---|---|",
-    ...rows.map((r) => `| ${r.name} | ${r.brier} | ${r.accuracy} | ${r.bluffsCaught} | ${r.honestCaught} | ${r.auc} |`), "",
-    "These are the app's own shopkeepers, whose tells are designed into the game and described to Prism. This says nothing about real shopkeepers.", "",
-  ].join("\n");
-  writeFileSync("evals/results/bluff-meter.md", md);
-  writeFileSync("evals/results/bluff-meter.json", JSON.stringify({ rows, raw: raw.map((p, i) => ({ p, bluff: test[i].bluff, tell: test[i].tell })) }));
-}
-main().catch((e) => { console.error(e instanceof Error ? e.message.slice(0, 400) : e); process.exitCode = 1; });
+const rows = [
+  score("Always the average rate", test.map(() => ys.filter(Boolean).length / ys.length)),
+  score("Prism asked for the bluff directly (the meter before)", before),
+  score("Keyword rule", rival((r) => [1, word(r)])),
+  score("Price facts only, no Prism", rival((r) => features(factsOf(r), 0))),
+  score("Keyword rule with price facts", rival((r) => features(factsOf(r), word(r)))),
+  score("Prism with price facts (used in the app)", test.map((r, i) => bluffChance(factsOf(r), pressure[i]))),
+];
+console.table(rows);
+const heard = test.filter((r, i) => (pressure[i] >= 0.5) === (r.tell !== "calm")).length;
+console.log("pressure heard correctly", heard, "of", test.length);
+writeFileSync("evals/results/bluff-meter.md", [
+  "# Bluff meter, held-out test", "",
+  `${test.length} times a simulated shopkeeper said "final", ${test.filter((r) => r.bluff).length} of them bluffs, from deals not used for tuning.`,
+  `Prism says how much the line pushes the buyer, and was right about that in ${heard} of ${test.length}. Code adds how far the price has come down and who is selling. The weights were fitted on ${dev.length} other claims and frozen before this test.`, "",
+  "| Method | Brier (lower is better) | Accuracy | Bluffs caught | Honest finals caught | AUC |", "|---|---|---|---|---|---|",
+  ...rows.map((r) => `| ${r.name} | ${r.brier} | ${r.accuracy} | ${r.bluffsCaught} | ${r.honestCaught} | ${r.auc} |`), "",
+  "These are the app's own shopkeepers, whose habits and price ranges are part of the game. The weights learn those ranges, so this says nothing about real shopkeepers.", "",
+].join("\n"));
+writeFileSync("evals/results/bluff-meter.json", JSON.stringify({ rows, heard }) + "\n");

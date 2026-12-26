@@ -3,13 +3,14 @@
  * spoken by Bulbul; everything the shopkeeper does comes from the live app.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
+import { finalFacts } from "@/lib/engine/bluff";
 import { createDeal, decide, publicView } from "@/lib/engine/engine";
 import { toMove } from "@/lib/engine/interpret";
 import { checkReply, openingLine, templateReply } from "@/lib/engine/reply";
 import { recordTurn, scoreDeal } from "@/lib/engine/score";
 import type { ShopkeeperId } from "@/lib/engine/types";
 import { phrase, readIntent } from "@/lib/sarvam/chat";
-import { justSaidFinal, readSeller, visibleState } from "@/lib/sarvam/prism";
+import { readSeller, visibleState } from "@/lib/sarvam/prism";
 import { transcribe } from "@/lib/sarvam/stt";
 import { speak } from "@/lib/sarvam/tts";
 import type { Session } from "@/lib/server/session";
@@ -46,7 +47,7 @@ async function main() {
     session.recent = [...session.recent, { who: "shopkeeper" as const, text }].slice(-6);
     session.deal = deal = state;
     await say(text, "friendly", `${i + 1}s.mp3`);
-    const bluff = deal.status === "open" ? (await readSeller(visibleState(session), justSaidFinal(session))).bluff : null;
+    const bluff = deal.status === "open" ? (await readSeller(visibleState(session), finalFacts(session.deal))).bluff : null;
     const v = publicView(deal);
     steps.push({ who: "buyer", text: heard, audio: `${i + 1}b.mp3` });
     steps.push({ who: "shopkeeper", text, audio: `${i + 1}s.mp3`, price: v.currentPrice, patience: v.patience, bluff, final: decision.isFinal });

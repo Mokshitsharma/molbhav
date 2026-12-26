@@ -8,7 +8,8 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createDeal } from "@/lib/engine/engine";
 import { openingLine } from "@/lib/engine/reply";
 import { sarvam } from "@/lib/sarvam/client";
-import { justSaidFinal, readSeller, visibleState } from "@/lib/sarvam/prism";
+import { finalFacts } from "@/lib/engine/bluff";
+import { readSeller, visibleState } from "@/lib/sarvam/prism";
 import type { Session } from "@/lib/server/session";
 import { takeTurn, type Timed } from "@/lib/server/turn";
 import { REPLY_DEALS } from "./reply-deals";
@@ -44,8 +45,9 @@ async function run(name: string) {
         const last3 = said.slice(-3);
         session = t.next;
         let bluff: Row["bluff"] = null;
-        if (justSaidFinal(session)) {
-          const r = await readSeller(visibleState(session), true).catch(() => null);
+        const final = finalFacts(session.deal);
+        if (final) {
+          const r = await readSeller(visibleState(session), final).catch(() => null);
           if (r?.bluff != null) bluff = { p: r.bluff, truth: session.deal.claims.at(-1)!.bluff };
         }
         rows.push({

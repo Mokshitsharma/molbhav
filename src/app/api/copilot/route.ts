@@ -129,7 +129,7 @@ export async function POST(req: Request) {
 
   // No bluff percentage here: the meter was only tested on this game's shopkeepers.
   const reading: Promise<Reading | null> = text
-    ? readSeller({ setting: "A real shop in India. Prices in rupees.", item: s.item, first_price: s.quoted, price_now: s.current, buyer_last_offer: s.lastOffer, seller_lines: s.heard }, false).catch((e) => { sarvamFailure("prism", e); return null; })
+    ? readSeller({ setting: "A real shop in India. Prices in rupees.", item: s.item, first_price: s.quoted, price_now: s.current, buyer_last_offer: s.lastOffer, seller_lines: s.heard }, null).catch((e) => { sarvamFailure("prism", e); return null; })
     : Promise.resolve(null);
   const [advice, means] = await Promise.all([advise(s), meaning]);
   const tip = await Promise.race([reading, new Promise<null>((r) => setTimeout(() => r(null), TIP_MS))]);
