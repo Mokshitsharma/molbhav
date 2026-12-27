@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { dealFace } from "@/lib/client/face";
 import { formatRupees } from "@/lib/engine/numbers";
 import type { Scorecard } from "@/lib/engine/score";
 import data from "./demo.json";
@@ -51,11 +52,13 @@ export function Demo({ onStart, onBack }: { onStart: () => void; onBack: () => v
   }
   const shown = STEPS.slice(0, at + 1);
   const seller = shown.filter((s) => s.who === "shopkeeper").at(-1) ?? STEPS[0];
+  const before = shown.filter((s) => s.who === "shopkeeper").at(-2);
+  const face = dealFace({ status: "open", final: seller.final, dropped: (seller.price ?? 0) < (before?.price ?? 0) });
   const p = seller.bluff ?? null;
   return (
     <Frame>{label}
       <section className="stage flex items-end justify-between gap-3 px-5 pt-3">
-        <div className="h-28"><Keeper id="friendly" mood={at < 0 ? "idle" : STEPS[at].who === "shopkeeper" ? "speaking" : "listening"} /></div>
+        <div className="h-28"><Keeper id="friendly" mood={at < 0 ? "idle" : STEPS[at].who === "shopkeeper" ? "speaking" : "listening"} face={face} /></div>
         <div className="tag mb-3 px-5 py-2.5 text-right"><p className="text-xs font-semibold">{data.item}</p><p className="font-display text-4xl leading-none font-medium">{formatRupees(seller.price ?? 0)}</p></div>
       </section>
       <p className="counter flex justify-between px-5 py-2 text-sm font-semibold"><span>Patience {seller.patience} of {data.maxPatience}</span><span>{p === null ? "Bluff meter" : `Bluff? ${Math.round(p * 100)}% (estimate)`}</span></p>

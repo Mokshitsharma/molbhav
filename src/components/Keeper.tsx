@@ -1,3 +1,4 @@
+import type { Face as Feeling } from "@/lib/client/face";
 import type { ShopkeeperId } from "@/lib/engine/types";
 
 export type Mood = "idle" | "listening" | "thinking" | "speaking";
@@ -75,21 +76,32 @@ function Extras({ id }: { id: Face }) {
   return <path d="M86 89q14-6 28 0-7 3-14 2-7 1-14-2z" fill={INK} />;
 }
 
-/** The shopkeeper behind the counter. The face follows the turn state. */
-export function Keeper({ id, mood }: { id: Face; mood: Mood }) {
+const BROWS: Record<Exclude<Feeling, "calm">, string> = {
+  firm: "M78 54l15 6M107 60l15-6", soft: "M79 60q6-6 14-7M107 53q8 1 14 7", happy: "M79 57q7-7 14-2M107 55q7-5 14 2",
+  sorry: "M79 61l14-7M107 54l14 7", sly: "M79 61h14M107 54q7-6 14-1", caught: "M79 56q6-8 14-5M107 51q8-3 14 5",
+};
+const MOUTHS: Record<Exclude<Feeling, "calm">, string> = {
+  firm: "M90 99h20", soft: "M91 97q9 4 18 0", happy: "M86 94q14 15 28 0z", sorry: "M90 101q10-7 20 0", sly: "M89 97q13 6 22-4", caught: "M88 98q4-4 8 0t8 0 8 0",
+};
+
+/** The shopkeeper behind the counter. The eyes and voice follow the turn, the brows and mouth follow the deal. */
+export function Keeper({ id, mood, face = "calm" }: { id: Face; mood: Mood; face?: Feeling }) {
+  const brows = face !== "calm" ? BROWS[face] : mood === "listening" ? "M80 56q7-6 13-2M107 54q6-4 13 2" : id === "stubborn" ? "M80 56l13 3M107 59l13-3" : "M80 60q7-5 13-2M107 58q6-3 13 2";
+  const mouth = face !== "calm" ? MOUTHS[face] : id === "stubborn" ? "M91 98h18" : "M89 95q11 9 22 0";
   return (
     <svg viewBox="0 0 200 170" className="h-full w-auto" role="img" aria-label={id === "buyer" ? "Kavita, the buyer" : `${KEEPER_NAMES[id]}, the shopkeeper`}>
       <Behind id={id} />
       <path d="M88 96h24v22c-6 9-18 9-24 0z" fill="#8d5630" />
       <ellipse cx="100" cy="72" rx="32" ry="38" fill={SKIN[id]} />
       <Hair id={id} />
-      <g fill={INK} className={mood === "thinking" ? "look" : "blink"}><ellipse cx="87" cy="70" rx="3.6" ry="4.4" /><ellipse cx="113" cy="70" rx="3.6" ry="4.4" /></g>
-      <path d={mood === "listening" ? "M80 56q7-6 13-2M107 54q6-4 13 2" : id === "stubborn" ? "M80 56l13 3M107 59l13-3" : "M80 60q7-5 13-2M107 58q6-3 13 2"} stroke={INK} strokeWidth="2.6" strokeLinecap="round" fill="none" />
+      <g transform={face === "sly" ? "translate(3 0)" : undefined}><g fill={INK} className={mood === "thinking" ? "look" : "blink"}><ellipse cx="87" cy="70" rx="3.6" ry="4.4" /><ellipse cx="113" cy="70" rx="3.6" ry="4.4" /></g></g>
+      <path key={face} className="react" d={brows} stroke={INK} strokeWidth="2.6" strokeLinecap="round" fill="none" />
       <path d="M100 74l-4 11h7" fill="none" stroke="#8d5630" strokeWidth="2" strokeLinecap="round" />
       {mood === "speaking"
         ? <ellipse cx="100" cy="97" rx="8" ry="5" fill="#5c1420" className="talk" />
-        : <path d={id === "stubborn" ? "M91 98h18" : "M89 95q11 9 22 0"} fill="none" stroke="#5c1420" strokeWidth="3" strokeLinecap="round" />}
+        : <path d={mouth} fill={face === "happy" ? "#fff6e6" : "none"} stroke="#5c1420" strokeWidth="3" strokeLinecap="round" />}
       <Extras id={id} />
+      {face === "caught" && <path d="M127 44c5 7 6 13 0 14-6-1-5-7 0-14z" fill="#7fb4e8" />}
     </svg>
   );
 }

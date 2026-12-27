@@ -192,7 +192,6 @@
  "More ways to practise and save": "പരിശീലിക്കാനും സേവ് ചെയ്യാനുമുള്ള കൂടുതൽ വഴികൾ",
  "My {year} savings goal": "എന്റെ {year} സേവിങ്സ് ലക്ഷ്യം",
  "Set a New Year savings goal": "ഒരു പുതിയ വർഷത്തെ സേവിങ്സ് ലക്ഷ്യം വെക്കൂ",
- "You reported saving {amount} so far": "ഇതുവരെ {amount} ലാഭിച്ചതായി നിങ്ങൾ റിപ്പോർട്ട് ചെയ്തു",
  "Track what you really save, and see which tricks you fall for": "നിങ്ങൾ ശരിക്കും എത്ര സേവ് ചെയ്യുന്നുണ്ടെന്ന് ട്രാക്ക് ചെയ്യൂ, ഏതൊക്കെ തന്ത്രങ്ങളിൽ നിങ്ങൾ വീഴുന്നുണ്ടെന്ന് കാണൂ",
  "8 shopkeeper tricks": "8 കടക്കാരന്റെ തന്ത്രങ്ങൾ",
  "What they say, and a polite reply with your price": "അവർ പറയുന്നത്, പിന്നെ വിലയെക്കുറിച്ചുള്ള നിങ്ങളുടെ മാന്യമായ മറുപടി",
@@ -425,5 +424,7 @@
  "Below your target, so you have room to move up.": "ഇത് നിങ്ങളുടെ ടാർഗെറ്റിന് താഴെയാണ്, അതിനാൽ നിങ്ങൾക്ക് വില കൂട്ടാൻ അവസരമുണ്ട്.",
  "Above your target but within your maximum.": "ഇത് നിങ്ങളുടെ ടാർഗെറ്റിന് മുകളിലാണെങ്കിലും പരമാവധി പരിധിക്കുള്ളിലാണ്.",
  "Within your maximum. Your call.": "പരമാവധി പരിധിക്കുള്ളിലാണ്. ഇനി നിങ്ങളുടെ തീരുമാനം.",
- "Still above your maximum. Walking away is a good move.": "ഇപ്പോഴും പരമാവധി പരിധിക്ക് മുകളിലാണ്. പിന്മാറുന്നത് ഒരു നല്ല നീക്കമാണ്."
+ "Still above your maximum. Walking away is a good move.": "ഇപ്പോഴും പരമാവധി പരിധിക്ക് മുകളിലാണ്. പിന്മാറുന്നത് ഒരു നല്ല നീക്കമാണ്.",
+ "In {year}, stop overpaying": "{year}-ൽ അധികവില കൊടുക്കുന്നത് നിർത്തൂ",
+ "Saved on real purchases": "യഥാർത്ഥ വാങ്ങലുകളിൽ ലാഭിച്ചത്"
 }

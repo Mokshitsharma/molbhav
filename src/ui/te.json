@@ -192,7 +192,6 @@
  "More ways to practise and save": "ప్రాక్టీస్ చేయడానికి, సేవ్ చేయడానికి మరిన్ని మార్గాలు",
  "My {year} savings goal": "నా {year} పొదుపు లక్ష్యం",
  "Set a New Year savings goal": "కొత్త సంవత్సరం పొదుపు లక్ష్యాన్ని సెట్ చేయండి",
- "You reported saving {amount} so far": "మీరు ఇప్పటివరకు {amount} ఆదా చేసినట్లు రిపోర్ట్ చేశారు",
  "Track what you really save, and see which tricks you fall for": "మీరు నిజంగా ఎంత ఆదా చేస్తున్నారో ట్రాక్ చేయండి, మరియు మీరు ఏ ట్రిక్స్‌కు పడిపోతున్నారో చూడండి",
  "8 shopkeeper tricks": "8 షాపువాళ్ళ ట్రిక్స్",
  "What they say, and a polite reply with your price": "వాళ్లు ఏమంటారు, అలాగే మీ ధరకి ఒక మర్యాదపూర్వకమైన సమాధానం",
@@ -425,5 +424,7 @@
  "Below your target, so you have room to move up.": "మీ టార్గెట్ కంటే తక్కువలో ఉంది, కాబట్టి మీరు ధరను పెంచుకోవడానికి అవకాశం ఉంది.",
  "Above your target but within your maximum.": "మీ టార్గెట్ కంటే ఎక్కువే కానీ, మీ గరిష్ట పరిమితిలోపు ఉంది.",
  "Within your maximum. Your call.": "మీ గరిష్ట పరిమితిలోపు ఉంది. నిర్ణయం మీదే.",
- "Still above your maximum. Walking away is a good move.": "ఇంకా మీ గరిష్ట పరిమితి కంటే ఎక్కువే ఉంది. వెళ్లిపోవడం మంచి నిర్ణయం."
+ "Still above your maximum. Walking away is a good move.": "ఇంకా మీ గరిష్ట పరిమితి కంటే ఎక్కువే ఉంది. వెళ్లిపోవడం మంచి నిర్ణయం.",
+ "In {year}, stop overpaying": "{year}లో ఎక్కువ ధర చెల్లించడం ఆపండి",
+ "Saved on real purchases": "నిజమైన కొనుగోళ్లపై ఆదా"
 }

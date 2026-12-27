@@ -4,6 +4,9 @@
 A voice bargaining coach for Indian shoppers, in 10 Indian languages, Hinglish and English.<br/>
 Built on Sarvam AI for the Sarvam Year-End Hackathon, track: Save More Money.</p>
 
+<p align="center"><b>New Year resolution: in 2027, stop overpaying.</b><br/>
+Set a savings goal, practise the bargain, then log what you really saved in the shop.</p>
+
 <p align="center">
   <a href="https://molbhav-six.vercel.app"><b>Open the live app</b></a> (no login) ·
   <a href="https://youtu.be/sLsf9yYDIbo"><b>Watch the video, 2:06</b></a> ·
@@ -13,7 +16,7 @@ Built on Sarvam AI for the Sarvam Year-End Hackathon, track: Save More Money.</p
 
 <p align="center">
   <a href="https://github.com/Mokshitsharma/molbhav/actions/workflows/checks.yml"><img alt="Checks" src="https://github.com/Mokshitsharma/molbhav/actions/workflows/checks.yml/badge.svg" /></a>
-  <img alt="364 tests" src="https://img.shields.io/badge/tests-364_passing-2E6A45" />
+  <img alt="367 tests" src="https://img.shields.io/badge/tests-367_passing-2E6A45" />
   <img alt="11 Sarvam products" src="https://img.shields.io/badge/Sarvam_products-11-4453b8" />
   <img alt="12 language choices" src="https://img.shields.io/badge/languages-12-ff7a0e" />
   <img alt="19 testers, 9 out of 10" src="https://img.shields.io/badge/19_testers-9%2F10-bf3f0c" />
@@ -80,20 +83,25 @@ That one key runs everything except **Practise on a call (beta)**, which needs a
 
 ## What it does
 
+1. **Practise.** Bargain by voice with three shopkeepers who bluff, in 12 language choices. You can interrupt, and every deal has its own secret lowest price. Afterwards you see which "finals" were bluffs, your best line and your biggest mistake.
+2. **Use it in a real shop.** In **At the shop now**, with permission, tap to hear the shopkeeper and get one line to say back. It never goes above your maximum and never suggests a lie. The phone can say it in the shopkeeper's language.
+3. **Keep your New Year goal.** Set a savings goal on the home page and add what you really paid. Practice deals never count. The app remembers which tricks you fall for, and gives you those to practise next.
+
+<details>
+<summary><b>More tools</b>: price check, bill check, shop owners, challenges and more</summary>
+
 | | |
 |---|---|
-| **Bargain by voice** | Three shopkeepers, 12 language choices, and you can interrupt. Every deal has its own secret lowest price |
-| **See the bluffs** | A meter during the deal, and the truth after it, with your best line and biggest mistake |
 | **Challenge a friend** | They get the same shopkeeper and the same secret price, in their own language |
-| **At the shop now** | With permission, tap to hear a real shopkeeper and get one line to say back. It never goes above your maximum and never suggests a lie. The phone can say it in the shopkeeper's language |
 | **Check the price online** | A search agent finds what the item costs today, with links. It found prices for 10 of 10 everyday items, and none for two nonsense ones |
 | **Check a bill** | Photograph it. Finds add-on charges and adding mistakes, and gives you three things to say |
 | **[For shop owners](https://molbhav-six.vercel.app/supply)** | Practise with a company salesman over the rate of your stock. Say "one rupee less" or "50 paise less", and see what it saves on the whole order: ₹1 on 500 pieces is ₹500 |
 | **You be the shopkeeper** | Swap sides, say "final price" in your own voice, and see if you can fool the AI buyer |
 | **Practise on a call (beta)** | A hands-free call with Gupta ji, in Hindi, Hinglish or English |
-| **Keep a savings goal** | Report what you really paid. Practice deals never count. The app remembers which tricks you fall for |
 
 There is also a [phrasebook of 8 shopkeeper tricks](https://molbhav-six.vercel.app/tricks), a 26-second lesson, and a [Strategy Lab](https://molbhav-six.vercel.app/lab) with 7,500 simulated bargains.
+
+</details>
 
 ## How it works
 
@@ -144,7 +152,7 @@ In nine languages Saaras hears each clip twice, and the price must agree both ti
 
 | What we measured | Result |
 |---|---|
-| Automatic tests, run by GitHub on every push | 364, all pass |
+| Automatic tests, run by GitHub on every push | 367, all pass |
 | Wrong price shown, or lowest price broken, in 20 scripted deals | 0 |
 | Spoken prices understood in nine languages (computer voices) | 54 of 54 |
 | Bluff meter on 187 unseen "final" claims by our own shopkeepers | 94% of bluffs caught, 96% of honest finals recognised |

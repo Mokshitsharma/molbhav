@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { dealFace } from "@/lib/client/face";
 import { codeOf, errorText, OUTAGE, post, warmUp, type Line, type Moment, type ReadReply, type SessionReply, type TurnReply } from "@/lib/client/api";
 import { soundsFinished } from "@/lib/client/endpoint";
 import { meter } from "@/lib/client/meter";
@@ -39,8 +40,10 @@ export function Deal({ first, back, focus, player, onClosed, onQuit, onDemo }: {
   const [log, setLog] = useState<TurnLog[]>([]);
   const [read, setRead] = useState<ReadReply | null>(null);
   const [lastFinal, setLastFinal] = useState<number | null>(null);
+  const [dropped, setDropped] = useState(false);
   const [showHint, setShowHint] = useState(false);
 
+  const price = useRef(first.view.currentPrice);
   const token = useRef(first.token);
   const said = useRef(lines);
   const moments = useRef<Moment[]>(back ?? []);
@@ -143,6 +146,8 @@ export function Deal({ first, back, focus, player, onClosed, onQuit, onDemo }: {
       setLines(said.current);
       if (data.saidFinal && data.view.status === "open") moments.current = [...moments.current, { price: data.view.currentPrice, token: data.token, lines: said.current }];
       setView(data.view);
+      setDropped(data.view.currentPrice < price.current);
+      price.current = data.view.currentPrice;
       const d = data.debug;
       const note = `${d.intent}${d.tactic === "none" ? "" : ` + ${d.tactic}`} (${d.intentBy}), reply by ${d.replyBy}${d.rejected ? ` [${d.rejected}]` : ""}${d.guessed ? ", started early on a guess" : ""}`;
       const ms = data.ms;
@@ -221,7 +226,7 @@ export function Deal({ first, back, focus, player, onClosed, onQuit, onDemo }: {
     <Frame>
       <section className="stage flex items-end justify-between gap-3 px-5 pt-3">
         <div className="relative h-28 shrink-0">
-          <Keeper id={view.shopkeeperId} mood={phase === "ready" ? "idle" : phase} />
+          <Keeper id={view.shopkeeperId} mood={phase === "ready" ? "idle" : phase} face={dealFace({ status: view.status, final: Boolean(lines.at(-1)?.final), dropped, knownBluff })} />
           <span className="absolute bottom-1.5 left-1/2 -translate-x-1/2 rounded-full border border-ink/25 bg-white px-2 py-0.5 text-xs font-semibold whitespace-nowrap">{t("AI voice")}</span>
         </div>
         <div className="tag mb-3 px-5 py-2.5 text-right" aria-live="polite">

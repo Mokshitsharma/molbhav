@@ -71,6 +71,8 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 @keyframes look { 0%, 100% { transform: translate(-2px, -3px); } 50% { transform: translate(3px, -3px); } }
 .talk { transform-origin: 100px 95px; animation: talk 0.28s infinite; }
 .blink { transform-origin: 100px 70px; animation: blink 4s infinite; }
+.react { animation: react 0.35s ease-out; }
+@keyframes react { from { transform: translateY(6px); } 60% { transform: translateY(-2px); } }
 .look { animation: look 1.6s ease-in-out infinite; }
 .reading { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #ff7a0e 0 40%, #0000 40%) 0 / 250% 100%, #1e20331a; animation: slide 1.2s linear infinite; }
 @keyframes slide { from { background-position: 100% 0, 0 0; } to { background-position: -66% 0, 0 0; } }

@@ -3,13 +3,10 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { Filled, Quote } from "@/lib/client/api";
-import { useHistory } from "@/lib/client/history";
 import { isRegional } from "@/lib/engine/languages";
 import { formatRupees } from "@/lib/engine/numbers";
 import type { ShopkeeperId } from "@/lib/engine/types";
-import { totalSaved } from "@/lib/engine/progress";
 import { FEEDBACK_ON } from "./Feedback";
-import { GoalBar } from "./GoalBar";
 import { Keeper, KEEPER_NAMES } from "./Keeper";
 import { LanguagePicker } from "./LanguagePicker";
 import { PriceTags } from "./PriceTags";
@@ -17,6 +14,7 @@ import { QuickFill } from "./QuickFill";
 import { useLang } from "./lang";
 import { Lesson } from "./Lesson";
 import { MarketCheck } from "./MarketCheck";
+import { SavedCard } from "./SavedCard";
 import { Wordmark } from "./ui";
 
 export const SAMPLE: Quote = { item: "Mixer grinder", askingPrice: 4500, targetPrice: 3600, shopkeeperId: "friendly", lang: "hinglish" };
@@ -32,8 +30,6 @@ export function Landing({ initial, starting, error, onStart, onCall, onDemo, onB
   const [item, setItem] = useState(initial.item);
   const [asking, setAsking] = useState(String(initial.askingPrice));
   const [target, setTarget] = useState(String(initial.targetPrice));
-
-  const { goal, real } = useHistory();
 
   const a = Number(asking), t = Number(target);
   const problem = !item.trim() ? "Enter the item." : !Number.isInteger(a) || a < 10 || a > 10_000_000 ? "Enter a quoted price from ₹10 to ₹1,00,00,000."
@@ -112,6 +108,8 @@ export function Landing({ initial, starting, error, onStart, onCall, onDemo, onB
       </form>
       <button type="button" onClick={onDemo} className="mx-auto mt-5 block px-5 font-semibold underline underline-offset-4">{tr("Can't talk right now? Play the recorded demo")}</button>
 
+      <SavedCard onOpen={onSavings} />
+
       <section className="mx-auto mt-16 grid max-w-6xl gap-4 px-5 sm:mt-24 sm:px-8 md:grid-cols-2">
         <button type="button" onClick={onShop} className="counter flex min-h-52 flex-col justify-end rounded-3xl p-7 text-left md:row-span-2 md:p-10">
           {/* What the phone does: your line, then the same line in the shopkeeper's language. */}
@@ -148,10 +146,6 @@ export function Landing({ initial, starting, error, onStart, onCall, onDemo, onB
       <section className="mx-auto mt-16 max-w-6xl px-5 sm:mt-24 sm:px-8">
         <h2 className="font-display text-3xl font-normal sm:text-4xl">{tr("More ways to practise and save")}</h2>
         <div className="mt-6 grid items-start gap-3 md:grid-cols-2">
-          <button type="button" onClick={onSavings} className={ROW}>
-            <b>{goal ? tr("My {year} savings goal", { year: goal.year }) : tr("Set a New Year savings goal")}</b>
-            {goal ? <GoalBar /> : <span className="block text-ink/75">{real.length ? tr("You reported saving {amount} so far", { amount: formatRupees(totalSaved(real)) }) : tr("Track what you really save, and see which tricks you fall for")}</span>}
-          </button>
           <Link href="/tricks" className={ROW}><b>{tr("8 shopkeeper tricks")}</b><span className="block text-ink/75">{tr("What they say, and a polite reply with your price")}</span></Link>
           <Lesson />
           <Link href="/lab" className={ROW}><b>{tr("Which way of bargaining works? See the Strategy Lab")}</b></Link>

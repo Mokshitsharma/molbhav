@@ -6,6 +6,7 @@ import { codeOf, errorText, post, type Moment, type SessionReply } from "@/lib/c
 import { remember, type Attempt } from "@/lib/client/history";
 import { shareScore } from "@/lib/client/share";
 import { played, type Played } from "@/lib/engine/challenge";
+import { revealFace } from "@/lib/client/face";
 import { formatRupees } from "@/lib/engine/numbers";
 import type { Scorecard } from "@/lib/engine/score";
 import type { ShopkeeperId } from "@/lib/engine/types";
@@ -116,7 +117,7 @@ export function Card({ card, item, keeper, earlier, rival = null, replay = false
   return (
     <div className="flex flex-1 flex-col gap-4 px-5 pt-4 pb-8">
       <div className="flex items-end justify-between gap-4 stage -mx-5 px-5 pt-3">
-        <div className="h-28 shrink-0"><Keeper id={keeper} mood="idle" /></div>
+        <div className="h-28 shrink-0"><Keeper id={keeper} mood="idle" face={revealFace(card.claims, card.finalPrice)} /></div>
         <div className="pb-2 text-right">
           <p className="text-6xl leading-none font-medium tracking-tight tabular-nums">{card.score}<span className="text-2xl">/100</span></p>
           <p className="text-sm font-semibold">

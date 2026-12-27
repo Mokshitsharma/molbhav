@@ -192,7 +192,6 @@
  "More ways to practise and save": "অনুশীলন এবং সেভ করার আরও উপায়",
  "My {year} savings goal": "আমার {year} সঞ্চয়ের লক্ষ্য",
  "Set a New Year savings goal": "নতুন বছরের সঞ্চয়ের লক্ষ্য নির্ধারণ করুন",
- "You reported saving {amount} so far": "আপনি এখন পর্যন্ত {amount} সেভ করেছেন বলে জানিয়েছেন",
  "Track what you really save, and see which tricks you fall for": "আপনি আসলে কত সঞ্চয় করেন তা ট্র্যাক করুন, এবং দেখুন কোন ফাঁদে আপনি পা দেন",
  "8 shopkeeper tricks": "দোকানদারের 8টি কৌশল",
  "What they say, and a polite reply with your price": "তারা কী বলে, আর আপনার দামের সাথে একটা ভদ্র উত্তর",
@@ -425,5 +424,7 @@
  "Below your target, so you have room to move up.": "আপনার লক্ষ্যের নিচে, তাই আপনি দাম বাড়ানোর সুযোগ পাবেন।",
  "Above your target but within your maximum.": "আপনার লক্ষ্যের ওপরে কিন্তু সর্বোচ্চ সীমার মধ্যে।",
  "Within your maximum. Your call.": "আপনার সর্বোচ্চ সীমার মধ্যে। সিদ্ধান্ত আপনার।",
- "Still above your maximum. Walking away is a good move.": "এখনো আপনার সর্বোচ্চ সীমার ওপরে। চলে যাওয়া একটি ভালো পদক্ষেপ।"
+ "Still above your maximum. Walking away is a good move.": "এখনো আপনার সর্বোচ্চ সীমার ওপরে। চলে যাওয়া একটি ভালো পদক্ষেপ।",
+ "In {year}, stop overpaying": "{year}-এ বেশি দাম দেওয়া বন্ধ",
+ "Saved on real purchases": "আসল কেনাকাটায় সঞ্চয়"
 }

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ConversationAgent } from "@sarvam/voice-agents-sdk/browser";
+import { dealFace } from "@/lib/client/face";
 import { errorText, post, type SessionReply } from "@/lib/client/api";
 import { formatRupees } from "@/lib/engine/numbers";
 import { Keeper } from "./Keeper";
@@ -127,7 +128,7 @@ export function Call({ first, onClosed, onQuit }: { first: SessionReply; onClose
     <Frame>
       <section className="stage flex items-end justify-between gap-3 px-5 pt-3">
         <div className="relative h-28 shrink-0">
-          <Keeper id={view.shopkeeperId} mood={phase === "speaking" ? "speaking" : phase === "listening" ? "listening" : "idle"} />
+          <Keeper id={view.shopkeeperId} mood={phase === "speaking" ? "speaking" : phase === "listening" ? "listening" : "idle"} face={dealFace({ status: view.status })} />
           <span className="absolute bottom-1.5 left-1/2 -translate-x-1/2 rounded-full border border-ink/25 bg-white px-2 py-0.5 text-xs font-semibold whitespace-nowrap">{t("AI voice")}</span>
         </div>
         <div className="tag mb-3 px-5 py-2.5 text-right" aria-live="polite">
