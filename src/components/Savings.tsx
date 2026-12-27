@@ -11,7 +11,7 @@ import { useLang } from "./lang";
 import { Frame } from "./ui";
 
 const digits = (s: string) => s.replace(/\D/g, "").slice(0, 8);
-const IDEAS = [5000, 10_000, 25_000];
+export const IDEAS = [5000, 10_000, 25_000];
 
 export function Savings({ starting, error, onPractice, onBack }: {
   starting: boolean; error: string | null; onPractice: (from: Practice, keeper: ShopkeeperId, tip: string) => void; onBack: () => void;
