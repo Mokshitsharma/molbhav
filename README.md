@@ -13,7 +13,7 @@ Built on Sarvam AI for the Sarvam Year-End Hackathon, track: Save More Money.</p
 
 <p align="center">
   <a href="https://github.com/Mokshitsharma/molbhav/actions/workflows/checks.yml"><img alt="Checks" src="https://github.com/Mokshitsharma/molbhav/actions/workflows/checks.yml/badge.svg" /></a>
-  <img alt="361 tests" src="https://img.shields.io/badge/tests-361_passing-2E6A45" />
+  <img alt="364 tests" src="https://img.shields.io/badge/tests-364_passing-2E6A45" />
   <img alt="11 Sarvam products" src="https://img.shields.io/badge/Sarvam_products-11-4453b8" />
   <img alt="12 language choices" src="https://img.shields.io/badge/languages-12-ff7a0e" />
   <img alt="19 testers, 9 out of 10" src="https://img.shields.io/badge/19_testers-9%2F10-bf3f0c" />
@@ -41,6 +41,17 @@ Built on Sarvam AI for the Sarvam Year-End Hackathon, track: Save More Money.</p
 5. Scroll down to **Who did what in this deal** to see which Sarvam product did which job.
 
 No microphone and no time? Tap the price tags at the top to hear a recorded bargain.
+
+## For judges: run it with your own key
+
+You need Node.js 22.12 or newer and one Sarvam API key.
+
+1. `git clone https://github.com/Mokshitsharma/molbhav`, then `cd molbhav` and `npm install`
+2. Copy `.env.example` to `.env.local` and paste your key after `SARVAM_API_KEY=`
+3. `npm run price-agent`, once. It puts the agent behind **Check the price online** into your own Sarvam account
+4. `npm run dev`, then open http://localhost:3000
+
+That one key runs everything except **Practise on a call (beta)**, which needs a separate [Voice Agents](docs/voice-agent.md) key.
 
 ## Screens
 
@@ -133,7 +144,7 @@ In nine languages Saaras hears each clip twice, and the price must agree both ti
 
 | What we measured | Result |
 |---|---|
-| Automatic tests, run by GitHub on every push | 361, all pass |
+| Automatic tests, run by GitHub on every push | 364, all pass |
 | Wrong price shown, or lowest price broken, in 20 scripted deals | 0 |
 | Spoken prices understood in nine languages (computer voices) | 54 of 54 |
 | Bluff meter on 187 unseen "final" claims by our own shopkeepers | 94% of bluffs caught, 96% of honest finals recognised |
@@ -166,7 +177,7 @@ The full tables, the failures and what we have not tested are in [docs/results.m
 ## Run it
 
 1. `npm install`
-2. Copy `.env.example` to `.env.local`. Fill in `SARVAM_API_KEY` and `SESSION_SECRET`. The third key is only for the hands-free call. `FEEDBACK_FORM` is optional: without it, the feedback screen stays hidden.
+2. Copy `.env.example` to `.env.local`. Fill in `SARVAM_API_KEY`. `SESSION_SECRET` is needed only on a live site. `SARVAM_VOICE_AGENTS_KEY` is only for the hands-free call. `FEEDBACK_FORM` is optional: without it, the feedback screen stays hidden.
 3. `npm run dev`, then open http://localhost:3000
 
 | Command | What it does |

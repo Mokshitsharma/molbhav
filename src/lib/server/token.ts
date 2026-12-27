@@ -1,11 +1,21 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
 
 /**
+ * With `npm run dev` nobody has to make a secret: one is made for this run and kept across reloads.
+ * A live site gets none, because each of its servers would make a different one.
+ */
+function localSecret(): string | undefined {
+  if (process.env.NODE_ENV !== "development") return undefined;
+  const shared = globalThis as { molbhavSecret?: string };
+  return (shared.molbhavSecret ??= randomBytes(32).toString("hex"));
+}
+
+/**
  * Encrypted, tamper-proof state held by the browser. There is no database, so
  * this is how the hidden floor stays hidden.
  */
 function key(): Buffer {
-  const secret = process.env.SESSION_SECRET;
+  const secret = process.env.SESSION_SECRET || localSecret();
   if (!secret || secret.length < 32) throw new Error("SESSION_SECRET must be set to at least 32 characters");
   return createHash("sha256").update(secret).digest();
 }
