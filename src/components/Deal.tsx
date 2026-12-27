@@ -13,6 +13,7 @@ import { Latency, type TurnLog } from "./Latency";
 import { useLang } from "./lang";
 import { fill } from "@/lib/engine/languages";
 import { Bubble, Frame, SendIcon } from "./ui";
+import type { DealWork } from "./Work";
 
 type Phase = "ready" | "listening" | "thinking" | "speaking";
 /** A reply started during a pause. Dropped if the buyer keeps talking. */
@@ -27,7 +28,7 @@ const TACTIC_TEXT: Record<string, string> = {
 };
 
 export function Deal({ first, back, focus, player, onClosed, onQuit, onDemo }: {
-  first: SessionReply; /** Set in a replay: the earlier "finals". The last one is where it starts. */ back?: Moment[]; /** What to practise, from earlier deals. */ focus: string | null; player: Player; onClosed: (token: string, moments: Moment[]) => void; onQuit: () => void; onDemo: () => void;
+  first: SessionReply; /** Set in a replay: the earlier "finals". The last one is where it starts. */ back?: Moment[]; /** What to practise, from earlier deals. */ focus: string | null; player: Player; onClosed: (token: string, moments: Moment[], work: DealWork) => void; onQuit: () => void; onDemo: () => void;
 }) {
   const { t } = useLang();
   const [view, setView] = useState(first.view);
@@ -48,11 +49,13 @@ export function Deal({ first, back, focus, player, onClosed, onQuit, onDemo }: {
   const humAt = useRef<number | null>(null);
   const opening = useRef(false);
   const alive = useRef(true);
+  const count = useRef({ spoken: 0, read: 0 });
   const end = useRef<HTMLDivElement>(null);
 
   const speak = useCallback((ticket: string, endedAt: number | null) => {
     void player.play(ticket, {
       start: () => {
+        count.current.spoken++;
         setPhase("speaking");
         if (endedAt === null) return;
         const firstAudio = Math.round(performance.now() - endedAt);
@@ -70,6 +73,7 @@ export function Deal({ first, back, focus, player, onClosed, onQuit, onDemo }: {
     post<ReadReply>("/api/read", () => JSON.stringify({ token: from }))
       .then((r) => { if (!alive.current || token.current !== from) return;
         setRead(r);
+        if (r.ms !== null) count.current.read++;
         if (r.bluff !== null) setLastFinal(Math.round(r.bluff * 100));
       })
       .catch(() => {});
@@ -142,7 +146,7 @@ export function Deal({ first, back, focus, player, onClosed, onQuit, onDemo }: {
       const d = data.debug;
       const note = `${d.intent}${d.tactic === "none" ? "" : ` + ${d.tactic}`} (${d.intentBy}), reply by ${d.replyBy}${d.rejected ? ` [${d.rejected}]` : ""}${d.guessed ? ", started early on a guess" : ""}`;
       const ms = data.ms;
-      setLog((l) => [...l, { ...ms, firstSound: null, firstAudio: null, note }]);
+      setLog((l) => [...l, { ...ms, firstSound: null, firstAudio: null, note, intentBy: d.intentBy, replyBy: d.replyBy, rejected: d.rejected }]);
       setPhase("ready");
       speak(data.speech, endedAt);
       if (data.view.status === "open") readSeller(data.token);
@@ -276,7 +280,7 @@ export function Deal({ first, back, focus, player, onClosed, onQuit, onDemo }: {
             <p className="font-display text-2xl font-medium">
               {view.finalPrice !== null ? t("Deal at {price}", { price: formatRupees(view.finalPrice) }) : view.status === "buyer_left" ? t("You walked away") : t("{name} ended the talk", { name: view.shopkeeperName })}
             </p>
-            <button onClick={() => onClosed(token.current, moments.current)} className="btn mt-2 w-full py-3 text-lg">{t("See my scorecard")}</button>
+            <button onClick={() => onClosed(token.current, moments.current, { log, ...count.current })} className="btn mt-2 w-full py-3 text-lg">{t("See my scorecard")}</button>
           </div>
         ) : (
           <>

@@ -15,9 +15,10 @@ import { Keeper, KEEPER_NAMES } from "./Keeper";
 import lab from "./lab.json";
 import { useLang } from "./lang";
 import { Frame } from "./ui";
+import { Work, type DealWork } from "./Work";
 
-export function Result({ token, moments, onReplay, item, keeper, onRetry, onChange, onSavings, onShop, rival }: {
-  token: string; moments: Moment[]; onReplay: (first: SessionReply, back: Moment[]) => void; item: string; keeper: ShopkeeperId; onRetry: () => void; onChange: () => void; onSavings: () => void; onShop: () => void; /** The friend's result, when this deal came from their link. */ rival: Played | null;
+export function Result({ token, moments, work, onReplay, item, keeper, onRetry, onChange, onSavings, onShop, rival }: {
+  token: string; moments: Moment[]; work?: DealWork; onReplay: (first: SessionReply, back: Moment[]) => void; item: string; keeper: ShopkeeperId; onRetry: () => void; onChange: () => void; onSavings: () => void; onShop: () => void; /** The friend's result, when this deal came from their link. */ rival: Played | null;
 }) {
   const { t } = useLang();
   const [card, setCard] = useState<Scorecard | null>(null);
@@ -89,7 +90,7 @@ export function Result({ token, moments, onReplay, item, keeper, onRetry, onChan
       </Frame>
     );
   }
-  return <Frame scroll><Card card={card} item={item} keeper={keeper} earlier={earlier} rival={replay ? null : rival} replay={replay} onReplay={(price) => (at(price) < 0 ? null : () => void goBack(price))} problem={error}>{actions}</Card></Frame>;
+  return <Frame scroll><Card card={card} item={item} keeper={keeper} earlier={earlier} rival={replay ? null : rival} replay={replay} onReplay={(price) => (at(price) < 0 ? null : () => void goBack(price))} problem={error}>{actions}{work && <Work work={work} />}</Card></Frame>;
 }
 
 /** The Strategy Lab's winning ways, as full sentences so they can be translated. */

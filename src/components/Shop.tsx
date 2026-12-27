@@ -13,13 +13,14 @@ import { LangProvider, useLang } from "./lang";
 import { STOCK, Supply } from "./Supply";
 import { Savings } from "./Savings";
 import { Result } from "./Result";
+import type { DealWork } from "./Work";
 
 const Demo = dynamic(() => import("./Demo").then((m) => m.Demo));
 const BillFlow = dynamic(() => import("./BillFlow").then((m) => m.BillFlow));
 const Call = dynamic(() => import("./Call").then((m) => m.Call));
 const Copilot = dynamic(() => import("./Copilot").then((m) => m.Copilot));
 
-type Screen = { at: "landing" } | { at: "supply" } | { at: "demo" } | { at: "savings" } | { at: "bill" } | { at: "copilot"; from: FromBill | null } | { at: "deal" | "call"; first: SessionReply; back?: Moment[] } | { at: "result"; token: string; moments: Moment[] };
+type Screen = { at: "landing" } | { at: "supply" } | { at: "demo" } | { at: "savings" } | { at: "bill" } | { at: "copilot"; from: FromBill | null } | { at: "deal" | "call"; first: SessionReply; back?: Moment[] } | { at: "result"; token: string; moments: Moment[]; work?: DealWork };
 
 export const Shop = ({ start = "landing" }: { start?: "landing" | "supply" }) => <LangProvider><Screens open={start} /></LangProvider>;
 
@@ -82,10 +83,10 @@ function Screens({ open }: { open: "landing" | "supply" }) {
   if (screen.at === "supply") return <Supply initial={quote} starting={starting} error={error} onStart={(q) => start(q)} onBack={() => { setError(null); if (open === "supply") history.replaceState(null, "", "/"); home(); }} />;
   if (screen.at === "demo") return <Demo onStart={() => start(SAMPLE)} onBack={home} />;
   if (screen.at === "deal" && player) {
-    return <Deal key={screen.first.token} first={screen.first} back={screen.back} focus={focus} player={player} onQuit={dare ? home : change} onDemo={demo} onClosed={(token, moments) => setScreen({ at: "result", token, moments })} />;
+    return <Deal key={screen.first.token} first={screen.first} back={screen.back} focus={focus} player={player} onQuit={dare ? home : change} onDemo={demo} onClosed={(token, moments, work) => setScreen({ at: "result", token, moments, work })} />;
   }
   if (screen.at === "call") return <Call key={screen.first.token} first={screen.first} onQuit={home} onClosed={(token) => setScreen({ at: "result", token, moments: [] })} />;
-  if (screen.at === "result") return <Result key={screen.token} token={screen.token} moments={screen.moments} onReplay={(first, back) => { player?.unlock(); setScreen({ at: "deal", first, back }); }} item={quote.item} keeper={quote.shopkeeperId} rival={dare?.played ?? null} onRetry={() => start(quote, focus, "deal", dare)} onShop={() => shop({ item: quote.item, askingPrice: quote.askingPrice, targetPrice: quote.targetPrice })} onSavings={() => setScreen({ at: "savings" })} onChange={dare ? leave : change} />;
+  if (screen.at === "result") return <Result key={screen.token} token={screen.token} moments={screen.moments} work={screen.work} onReplay={(first, back) => { player?.unlock(); setScreen({ at: "deal", first, back }); }} item={quote.item} keeper={quote.shopkeeperId} rival={dare?.played ?? null} onRetry={() => start(quote, focus, "deal", dare)} onShop={() => shop({ item: quote.item, askingPrice: quote.askingPrice, targetPrice: quote.targetPrice })} onSavings={() => setScreen({ at: "savings" })} onChange={dare ? leave : change} />;
   if (link && !left) return <Challenge token={link} starting={starting} error={error} onHome={leave} onStart={({ played, ...q }) => start({ ...q, lang }, null, "deal", { token: link, played })} />;
   return <Landing initial={goods} starting={starting} error={error} onStart={(q) => start(q)} onCall={(q) => start({ ...q, shopkeeperId: "stubborn" }, null, "call")} onDemo={demo} onBill={() => setScreen({ at: "bill" })} onShop={() => shop(null)} onSupply={() => { setError(null); setScreen({ at: "supply" }); }} onSavings={() => { setError(null); setScreen({ at: "savings" }); }} />;
 }

@@ -1,4 +1,4 @@
-export interface TurnLog { stt: number | null; intent: number | null; engine: number | null; phrase: number | null; firstSound: number | null; firstAudio: number | null; note: string }
+export interface TurnLog { stt: number | null; intent: number | null; engine: number | null; phrase: number | null; firstSound: number | null; firstAudio: number | null; note: string; intentBy: string; replyBy: string; rejected: string | null }
 
 /** Nearest-rank percentile. */
 const pick = (xs: number[], p: number) => [...xs].sort((a, b) => a - b)[Math.max(0, Math.ceil(xs.length * p) - 1)];

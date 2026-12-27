@@ -1,18 +1,36 @@
-# MolBhav (मोलभाव)
+<h1 align="center">MolBhav (मोलभाव)</h1>
 
-**Practise the bargain before you pay.** A voice bargaining coach for Indian shoppers in 10 Indian languages, Hinglish and English, built on Sarvam AI for the Sarvam Year-End Hackathon, track: Save More Money.
+<p align="center"><b>Practise the bargain before you pay.</b><br/>
+A voice bargaining coach for Indian shoppers, in 10 Indian languages, Hinglish and English.<br/>
+Built on Sarvam AI for the Sarvam Year-End Hackathon, track: Save More Money.</p>
 
-Try it: https://molbhav-six.vercel.app (no login; tap **Bargain now** and speak)
+<p align="center">
+  <a href="https://molbhav-six.vercel.app"><b>Open the live app</b></a> (no login) ·
+  <a href="https://youtu.be/sLsf9yYDIbo"><b>Watch the video, 2:06</b></a> ·
+  <a href="#try-it-in-one-minute">Try it in one minute</a> ·
+  <a href="#how-it-works">How Sarvam is used</a>
+</p>
 
-[![The home page. Three price tags hang on a string: first price 4,500 rupees, "final price" 4,100, which was a bluff, and "final price" 3,550, which was true](docs/home.jpg)](https://molbhav-six.vercel.app)
+<p align="center">
+  <a href="https://github.com/Mokshitsharma/molbhav/actions/workflows/checks.yml"><img alt="Checks" src="https://github.com/Mokshitsharma/molbhav/actions/workflows/checks.yml/badge.svg" /></a>
+  <img alt="361 tests" src="https://img.shields.io/badge/tests-361_passing-2E6A45" />
+  <img alt="11 Sarvam products" src="https://img.shields.io/badge/Sarvam_products-11-4453b8" />
+  <img alt="12 language choices" src="https://img.shields.io/badge/languages-12-ff7a0e" />
+  <img alt="19 testers, 9 out of 10" src="https://img.shields.io/badge/19_testers-9%2F10-bf3f0c" />
+</p>
 
-Shopkeepers say "final price" all the time. Often it is not final. MolBhav lets you practise against a shopkeeper who bluffs, shows you afterwards which "finals" were bluffs, and then helps you in a real shop.
-
-**[Watch the video, 2:06](https://youtu.be/sLsf9yYDIbo)**: the real app, recorded on 26 December 2026. Some waits are trimmed, and all voices are AI-generated. The home page and the bluff meter have improved since.
-
-![Four screens. A bargain at 4,000 rupees with the bluff meter at 97%. The scorecard, 73 of 100, with the bluff reveal. Three online prices with links. A bill whose total is 200 rupees too high](docs/screens.jpg)
-
-*Real runs: the bargain, the bluff reveal, today's prices online, and our sample bill, whose total is ₹200 too high.*
+<table>
+  <tr>
+    <td width="300"><a href="https://molbhav-six.vercel.app"><img src="docs/shots/demo.webp" width="280" alt="A real bargain, sped up. The price of a mixer grinder falls from 4,500 rupees to 3,700, she says final twice, the bluff meter moves, and the scorecard shows that both finals were bluffs" /></a></td>
+    <td>
+      <h3>"Final price" is not always final</h3>
+      <p>Shopkeepers say it all the time, and most of us believe it, or feel too shy to ask again. So we pay more than we had to.</p>
+      <p>MolBhav lets you practise against a shopkeeper who bluffs, shows you afterwards which "finals" were bluffs, and then helps you in a real shop.</p>
+      <p><b>In this run:</b> ₹4,500 came down to ₹3,700. She said "final" twice. Both were bluffs, and the buyer caught one.</p>
+      <p><sub>The real app, typed instead of spoken, at about twice the speed. It has no sound: the <a href="https://youtu.be/sLsf9yYDIbo">video</a> has the voices, which are all AI-generated. The app has gained features since that video was made.</sub></p>
+    </td>
+  </tr>
+</table>
 
 ## Try it in one minute
 
@@ -20,8 +38,34 @@ Shopkeepers say "final price" all the time. Often it is not final. MolBhav lets 
 2. Say "दीदी, तीन हज़ार में दे दो", or type it.
 3. When she says "final", look at the bluff meter and offer a little more. Close the deal.
 4. The scorecard shows which "finals" were bluffs. Tap **Replay this moment** to answer one again.
+5. Scroll down to **Who did what in this deal** to see which Sarvam product did which job.
 
 No microphone and no time? Tap the price tags at the top to hear a recorded bargain.
+
+## Screens
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="25%"><img src="docs/shots/bargain.webp" width="190" alt="The bargain: She says final. The meter says 80% bluff" /><br/><sub><b>The bargain</b><br/>She says "final". The meter says 80% bluff</sub></td>
+    <td align="center" valign="top" width="25%"><img src="docs/shots/reveal.webp" width="190" alt="The bluff reveal: Which finals were bluffs, and what to say next time" /><br/><sub><b>The bluff reveal</b><br/>Which "finals" were bluffs, and what to say next time</sub></td>
+    <td align="center" valign="top" width="25%"><img src="docs/shots/work.webp" width="190" alt="Who did what: Each Sarvam product, counted in every deal" /><br/><sub><b>Who did what</b><br/>Each Sarvam product, counted in every deal</sub></td>
+    <td align="center" valign="top" width="25%"><img src="docs/shots/market.webp" width="190" alt="Prices online today: Found by a Sarvam agent, checked by code" /><br/><sub><b>Prices online today</b><br/>Found by a Sarvam agent, checked by code</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="25%"><img src="docs/shots/bill.webp" width="190" alt="Check a bill: A ₹200 adding mistake, and add-on charges" /><br/><sub><b>Check a bill</b><br/>A ₹200 adding mistake, and add-on charges</sub></td>
+    <td align="center" valign="top" width="25%"><img src="docs/shots/shop.webp" width="190" alt="At the shop now: One line to say, in the shopkeeper's language" /><br/><sub><b>At the shop now</b><br/>One line to say, in the shopkeeper's language</sub></td>
+    <td align="center" valign="top" width="25%"><img src="docs/shots/sell.webp" width="190" alt="You be the shopkeeper: Say final. Can you fool the AI buyer?" /><br/><sub><b>You be the shopkeeper</b><br/>Say "final". Can you fool the AI buyer?</sub></td>
+    <td align="center" valign="top" width="25%"><img src="docs/shots/supply.webp" width="190" alt="For shop owners: ₹1 less on 500 pieces is ₹500" /><br/><sub><b>For shop owners</b><br/>₹1 less on 500 pieces is ₹500</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="25%"><img src="docs/shots/tricks.webp" width="190" alt="8 shopkeeper tricks: What they say, and a polite reply" /><br/><sub><b>8 shopkeeper tricks</b><br/>What they say, and a polite reply</sub></td>
+    <td align="center" valign="top" width="25%"><img src="docs/shots/lab.webp" width="190" alt="Strategy Lab: 7,500 simulated bargains" /><br/><sub><b>Strategy Lab</b><br/>7,500 simulated bargains</sub></td>
+    <td align="center" valign="top" width="25%"><img src="docs/shots/hindi.webp" width="190" alt="Hindi: The whole app, not only the voice" /><br/><sub><b>Hindi</b><br/>The whole app, not only the voice</sub></td>
+    <td align="center" valign="top" width="25%"><img src="docs/shots/home.webp" width="190" alt="The home page: No login, tap the price tags to hear a bargain" /><br/><sub><b>The home page</b><br/>No login. Tap the tags to hear a bargain</sub></td>
+  </tr>
+</table>
+
+*Real screens from 27 December 2026. The bill is our own sample, and its total is ₹200 too high.*
 
 ## What it does
 
