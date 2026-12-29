@@ -194,6 +194,7 @@ The full tables, the failures and what we have not tested are in [docs/results.m
 | `npm run lab` | Strategy Lab. No key needed |
 | `npm run load` | Load and outage test. No key needed, run `npm run build` first |
 | `npm run smoke` | One live call to each model used in a turn |
+| `npm run live-check` | Uses the features of the live site once each, and says which work. Add `-- http://localhost:3000` for your own copy |
 | `npm run eval:languages` | 54 spoken lines in nine languages against the live models |
 | `npm run ui-text` | Translates new screen text into the ten languages |
 | `npm run native-lines` | Rewrites the backup lines for those languages |

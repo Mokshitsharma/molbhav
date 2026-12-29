@@ -24,7 +24,8 @@
     "cowork": "tsx scripts/cowork-tricks.ts",
     "price-agent": "tsx --env-file=.env.local scripts/price-agent.ts",
     "load": "tsx scripts/load-test.ts",
-    "smoke": "tsx --conditions=react-server --env-file=.env.local scripts/smoke.ts"
+    "smoke": "tsx --conditions=react-server --env-file=.env.local scripts/smoke.ts",
+    "live-check": "tsx scripts/live-check.ts"
   },
   "dependencies": {
     "@sarvam/voice-agents-sdk": "^0.0.42",
