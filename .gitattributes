@@ -1,0 +1,2 @@
+# Captions are checked byte by byte
+*.vtt text eol=lf
